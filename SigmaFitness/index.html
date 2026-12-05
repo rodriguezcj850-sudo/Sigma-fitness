@@ -294,6 +294,9 @@
       padding: 0.6rem 1rem;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
     }
 
     .sigma-btn:hover {
@@ -304,6 +307,11 @@
       background-color: var(--bg-elevated);
       color: var(--text-main);
       border: 1px solid var(--border);
+    }
+
+    .sigma-btn.recording {
+      background-color: #b91c1c;
+      outline: 2px solid #fca5a5;
     }
 
     .sigma-badge {
@@ -326,11 +334,28 @@
       color: var(--ok);
     }
 
-    .sigma-media-inputs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.75rem;
+    /* Barra de Cámara y Galería */
+    .sigma-media-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
       margin-bottom: 0.75rem;
+    }
+
+    .sigma-camera-box {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .sigma-camera-box video {
+      width: 100%;
+      max-height: 340px;
+      border-radius: 10px;
+      background-color: #090b0e;
+      display: block;
     }
 
     .sigma-draft-preview {
@@ -552,13 +577,13 @@
           </div>
         </div>
         <div class="sigma-btn-row">
-          <button type="submit" class="sigma-btn" style="flex: 1;">Iniciar sesión</button>
+          <button type="submit" class="sigma-btn" style="flex: 1; justify-content: center;">Iniciar sesión</button>
         </div>
         <div class="sigma-btn-row">
-          <button type="button" class="sigma-btn secondary" id="sigma-btn-bio-login" style="flex: 1;">
+          <button type="button" class="sigma-btn secondary" id="sigma-btn-bio-login" style="flex: 1; justify-content: center;">
             Entrar con huella
           </button>
-          <button type="button" class="sigma-btn secondary" id="sigma-btn-bio-register" style="flex: 1;">
+          <button type="button" class="sigma-btn secondary" id="sigma-btn-bio-register" style="flex: 1; justify-content: center;">
             Vincular huella
           </button>
         </div>
@@ -596,7 +621,7 @@
           </div>
         </div>
         <div class="sigma-btn-row">
-          <button type="submit" class="sigma-btn" style="flex: 1;">Crear cuenta</button>
+          <button type="submit" class="sigma-btn" style="flex: 1; justify-content: center;">Crear cuenta</button>
         </div>
       </form>
 
@@ -631,7 +656,7 @@
           </div>
         </div>
         <div class="sigma-btn-row">
-          <button type="submit" class="sigma-btn" style="flex: 1;">Cambiar contraseña</button>
+          <button type="submit" class="sigma-btn" style="flex: 1; justify-content: center;">Cambiar contraseña</button>
         </div>
       </form>
 
@@ -673,22 +698,42 @@
           ></textarea>
         </div>
 
-        <div class="sigma-media-inputs">
-          <div class="sigma-field" style="margin-bottom: 0;">
-            <label for="sigma-post-image">Foto</label>
-            <input id="sigma-post-image" type="file" accept="image/*" />
+        <!-- Botones rápidos de Cámara y Galería -->
+        <div class="sigma-media-picker">
+          <button type="button" class="sigma-btn secondary" id="sigma-open-camera-btn" title="Abrir cámara">
+            <span>📷</span>
+            <span>Cámara</span>
+          </button>
+
+          <button type="button" class="sigma-btn secondary" id="sigma-open-gallery-btn" title="Elegir de la galería">
+            <span>🖼️</span>
+            <span>Galería</span>
+          </button>
+
+          <input
+            id="sigma-gallery-input"
+            type="file"
+            accept="image/*,video/*"
+            class="sigma-hidden"
+          />
+        </div>
+
+        <!-- Captura en vivo desde cámara -->
+        <div class="sigma-camera-box sigma-hidden" id="sigma-camera-box">
+          <video id="sigma-camera-video" autoplay playsinline muted></video>
+          <div class="sigma-btn-row">
+            <button type="button" class="sigma-btn" id="sigma-take-photo-btn">📸 Tomar foto</button>
+            <button type="button" class="sigma-btn secondary" id="sigma-record-video-btn">🎥 Grabar video</button>
+            <button type="button" class="sigma-btn secondary" id="sigma-close-camera-btn">Cerrar cámara</button>
           </div>
-          <div class="sigma-field" style="margin-bottom: 0;">
-            <label for="sigma-post-video">Video</label>
-            <input id="sigma-post-video" type="file" accept="video/*" />
-          </div>
+          <canvas id="sigma-camera-canvas" class="sigma-hidden"></canvas>
         </div>
 
         <div class="sigma-draft-preview" id="sigma-draft-preview"></div>
 
         <div class="sigma-btn-row">
           <button type="submit" class="sigma-btn">Publicar</button>
-          <button type="button" class="sigma-btn secondary" id="sigma-clear-media">Quitar foto/video</button>
+          <button type="button" class="sigma-btn secondary" id="sigma-clear-media">Quitar multimedia</button>
         </div>
 
         <p class="sigma-feedback" id="sigma-post-msg"></p>
@@ -745,6 +790,10 @@
     let activeSearchFilter = "all";
     let openCommentMap = {};
     let draftMedia = { imageDataUrl: null, videoDataUrl: null };
+    let cameraStream = null;
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let isRecordingVideo = false;
 
     function renderEyeButtons() {
       document.querySelectorAll("[data-toggle-password]").forEach((btn) => {
@@ -857,6 +906,119 @@
       setAuthMsg("");
     }
 
+    function stopCameraStream() {
+      if (mediaRecorder && isRecordingVideo) {
+        try { mediaRecorder.stop(); } catch {}
+      }
+      isRecordingVideo = false;
+      const recBtn = document.getElementById("sigma-record-video-btn");
+      if (recBtn) {
+        recBtn.classList.remove("recording");
+        recBtn.textContent = "🎥 Grabar video";
+      }
+      if (cameraStream) {
+        cameraStream.getTracks().forEach((t) => t.stop());
+        cameraStream = null;
+      }
+      const videoEl = document.getElementById("sigma-camera-video");
+      if (videoEl) videoEl.srcObject = null;
+      document.getElementById("sigma-camera-box")?.classList.add("sigma-hidden");
+    }
+
+    async function openCamera() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setPostMsg("Tu navegador no soporta cámara en vivo. Usa el botón de Galería.");
+        return;
+      }
+      try {
+        stopCameraStream();
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "environment" },
+          audio: true
+        });
+        const box = document.getElementById("sigma-camera-box");
+        const videoEl = document.getElementById("sigma-camera-video");
+        if (videoEl) videoEl.srcObject = cameraStream;
+        box?.classList.remove("sigma-hidden");
+        setPostMsg("Cámara lista. Toma una foto o graba un video.", true);
+      } catch {
+        try {
+          cameraStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          const box = document.getElementById("sigma-camera-box");
+          const videoEl = document.getElementById("sigma-camera-video");
+          if (videoEl) videoEl.srcObject = cameraStream;
+          box?.classList.remove("sigma-hidden");
+          setPostMsg("Cámara de video lista.", true);
+        } catch (err) {
+          setPostMsg(`No se pudo abrir la cámara: ${err.message || err}`);
+        }
+      }
+    }
+
+    function takePhotoFromCamera() {
+      const videoEl = document.getElementById("sigma-camera-video");
+      const canvasEl = document.getElementById("sigma-camera-canvas");
+      if (!videoEl || !canvasEl || !cameraStream) return;
+
+      const w = videoEl.videoWidth || 640;
+      const h = videoEl.videoHeight || 480;
+      canvasEl.width = w;
+      canvasEl.height = h;
+      const ctx = canvasEl.getContext("2d");
+      ctx.drawImage(videoEl, 0, 0, w, h);
+
+      draftMedia.imageDataUrl = canvasEl.toDataURL("image/jpeg", 0.85);
+      renderDraftMedia();
+      stopCameraStream();
+      setPostMsg("Foto tomada desde la cámara.", true);
+    }
+
+    function toggleVideoRecording() {
+      const recBtn = document.getElementById("sigma-record-video-btn");
+      if (!cameraStream) return;
+
+      if (!window.MediaRecorder) {
+        setPostMsg("Tu navegador no soporta grabación de video directa. Usa Galería.");
+        return;
+      }
+
+      if (!isRecordingVideo) {
+        recordedChunks = [];
+        try {
+          mediaRecorder = new MediaRecorder(cameraStream);
+        } catch {
+          setPostMsg("No se pudo iniciar la grabación de video en este dispositivo.");
+          return;
+        }
+
+        mediaRecorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || "video/webm" });
+          const reader = new FileReader();
+          reader.onload = () => {
+            draftMedia.videoDataUrl = reader.result;
+            renderDraftMedia();
+            stopCameraStream();
+            setPostMsg("Video grabado desde la cámara.", true);
+          };
+          reader.readAsDataURL(blob);
+        };
+
+        mediaRecorder.start();
+        isRecordingVideo = true;
+        if (recBtn) {
+          recBtn.classList.add("recording");
+          recBtn.textContent = "⏹ Detener grabación";
+        }
+        setPostMsg("Grabando video...", true);
+      } else {
+        mediaRecorder.stop();
+      }
+    }
+
     function syncScreens() {
       const session = getStore(SIGMA_STORAGE.session, null);
       const loginScreen = document.getElementById("sigma-login-screen");
@@ -874,6 +1036,7 @@
         renderSearchResults();
         renderFeed();
       } else {
+        stopCameraStream();
         loginScreen?.classList.remove("sigma-hidden");
         socialScreen?.classList.add("sigma-hidden");
         searchBtn?.classList.add("sigma-hidden");
@@ -1020,10 +1183,8 @@
 
     function clearDraftMedia() {
       draftMedia = { imageDataUrl: null, videoDataUrl: null };
-      const i = document.getElementById("sigma-post-image");
-      const v = document.getElementById("sigma-post-video");
-      if (i) i.value = "";
-      if (v) v.value = "";
+      const gInput = document.getElementById("sigma-gallery-input");
+      if (gInput) gInput.value = "";
       renderDraftMedia();
     }
 
@@ -1308,31 +1469,34 @@
       syncScreens();
     });
 
-    document.getElementById("sigma-post-image")?.addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        draftMedia.imageDataUrl = await readFileDataUrl(file);
-        renderDraftMedia();
-        setPostMsg("Foto cargada.", true);
-      } catch (err) {
-        setPostMsg(err.message);
-      }
+    document.getElementById("sigma-open-camera-btn")?.addEventListener("click", openCamera);
+    document.getElementById("sigma-take-photo-btn")?.addEventListener("click", takePhotoFromCamera);
+    document.getElementById("sigma-record-video-btn")?.addEventListener("click", toggleVideoRecording);
+    document.getElementById("sigma-close-camera-btn")?.addEventListener("click", stopCameraStream);
+
+    document.getElementById("sigma-open-gallery-btn")?.addEventListener("click", () => {
+      document.getElementById("sigma-gallery-input")?.click();
     });
 
-    document.getElementById("sigma-post-video")?.addEventListener("change", async (e) => {
+    document.getElementById("sigma-gallery-input")?.addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       try {
-        draftMedia.videoDataUrl = await readFileDataUrl(file);
+        const dataUrl = await readFileDataUrl(file);
+        if (file.type.startsWith("video/")) {
+          draftMedia.videoDataUrl = dataUrl;
+        } else {
+          draftMedia.imageDataUrl = dataUrl;
+        }
         renderDraftMedia();
-        setPostMsg("Video cargado.", true);
+        setPostMsg("Archivo seleccionado desde la galería.", true);
       } catch (err) {
         setPostMsg(err.message);
       }
     });
 
     document.getElementById("sigma-clear-media")?.addEventListener("click", () => {
+      stopCameraStream();
       clearDraftMedia();
       setPostMsg("Multimedia quitada.");
     });
@@ -1343,7 +1507,7 @@
       const text = (textEl?.value || "").trim();
 
       if (!text && !draftMedia.imageDataUrl && !draftMedia.videoDataUrl) {
-        setPostMsg("Escribe algo o adjunta foto/video para publicar.");
+        setPostMsg("Escribe algo o usa la cámara o galería para publicar.");
         return;
       }
 
@@ -1369,6 +1533,7 @@
       }
 
       if (textEl) textEl.value = "";
+      stopCameraStream();
       clearDraftMedia();
       renderFeed();
       setPostMsg("Publicado en el muro.", true);
