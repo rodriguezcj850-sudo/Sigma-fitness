@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIGMA FITNESS — Plataforma de Entrenamiento y Coaching</title>
+  <title>SIGMA FITNESS — Comunidad y Entrenamiento</title>
   <style>
     :root {
       --bg-main: #0f1115;
@@ -29,6 +29,10 @@
       color: var(--text-main);
       min-height: 100vh;
       line-height: 1.5;
+    }
+
+    .sigma-hidden {
+      display: none !important;
     }
 
     header.sigma-header {
@@ -90,8 +94,54 @@
       background-color: #2a1d21;
     }
 
-    main#sigma-app {
-      max-width: 1100px;
+    /* Vista exclusiva de Acceso (antes de la red social) */
+    .sigma-login-screen {
+      min-height: calc(100vh - 64px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+    }
+
+    .sigma-login-box {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .sigma-auth-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem;
+      margin: 1.1rem 0;
+      background-color: var(--bg-elevated);
+      padding: 0.3rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .sigma-auth-tab {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-radius: 8px;
+      padding: 0.45rem 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sigma-auth-tab.active {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Vista principal de la red social */
+    main#sigma-social-screen {
+      max-width: 960px;
       margin: 1.5rem auto;
       padding: 0 1rem 3rem;
     }
@@ -102,41 +152,6 @@
       border-radius: 12px;
       padding: 1.25rem;
       margin-bottom: 1rem;
-    }
-
-    .sigma-hidden {
-      display: none !important;
-    }
-
-    .sigma-auth-gate {
-      max-width: 560px;
-      margin: 1.5rem auto;
-    }
-
-    .sigma-tabs {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin: 1rem 0;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.75rem;
-    }
-
-    .sigma-tab-btn {
-      background-color: var(--bg-elevated);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.48rem 0.9rem;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .sigma-tab-btn.active {
-      background-color: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
     }
 
     .sigma-search-panel {
@@ -193,7 +208,7 @@
     .sigma-results-list {
       margin-top: 0.85rem;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 0.65rem;
     }
 
@@ -212,7 +227,7 @@
     }
 
     .sigma-field label {
-      font-size: 0.875rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
     }
 
@@ -228,15 +243,46 @@
       font-family: inherit;
     }
 
+    .sigma-password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .sigma-password-wrap input {
+      width: 100%;
+      padding-right: 2.6rem;
+    }
+
+    .sigma-eye-btn {
+      position: absolute;
+      right: 0.45rem;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0.25rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      transition: color 0.15s, background-color 0.15s;
+    }
+
+    .sigma-eye-btn:hover {
+      color: var(--text-main);
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+
     .sigma-field textarea {
-      min-height: 86px;
+      min-height: 84px;
       resize: vertical;
     }
 
     .sigma-btn-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
+      gap: 0.55rem;
       margin-top: 0.5rem;
     }
 
@@ -272,7 +318,7 @@
 
     .sigma-feedback {
       margin-top: 0.75rem;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
     }
 
@@ -282,7 +328,7 @@
 
     .sigma-media-inputs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 0.75rem;
       margin-bottom: 0.75rem;
     }
@@ -290,7 +336,7 @@
     .sigma-draft-preview {
       margin-top: 0.65rem;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 0.75rem;
     }
 
@@ -310,7 +356,7 @@
       display: flex;
       flex-direction: column;
       gap: 1rem;
-      margin-top: 0.85rem;
+      margin-top: 0.9rem;
     }
 
     .sigma-post-card {
@@ -321,11 +367,6 @@
     }
 
     .sigma-post-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      flex-wrap: wrap;
       margin-bottom: 0.55rem;
     }
 
@@ -339,11 +380,9 @@
       color: var(--text-muted);
     }
 
-    /* Reacciones en la parte superior de cada post */
     .sigma-reactions-top {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       gap: 0.45rem;
       margin-bottom: 0.75rem;
       padding-bottom: 0.6rem;
@@ -355,13 +394,12 @@
       color: var(--text-main);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 0.28rem 0.7rem;
-      font-size: 0.84rem;
+      padding: 0.25rem 0.68rem;
+      font-size: 0.83rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      transition: border-color 0.15s, background-color 0.15s;
+      gap: 0.32rem;
     }
 
     .sigma-reaction-btn:hover,
@@ -378,7 +416,7 @@
 
     .sigma-post-media {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 0.75rem;
       margin-bottom: 0.8rem;
     }
@@ -397,12 +435,9 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0.42rem 0.8rem;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
     }
 
     .sigma-action-btn:hover {
@@ -438,7 +473,7 @@
 
     .sigma-comment-form input {
       flex: 1;
-      min-width: 180px;
+      min-width: 170px;
       background-color: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border);
@@ -464,242 +499,262 @@
     </div>
 
     <div class="sigma-header-right">
-      <span class="sigma-badge" id="sigma-session-status">Acceso requerido</span>
+      <span class="sigma-badge" id="sigma-header-user">Iniciar sesión</span>
       <button type="button" class="sigma-btn secondary sigma-hidden" id="sigma-logout-btn">
-        Cerrar Sesión
+        Salir
       </button>
     </div>
   </header>
 
-  <main id="sigma-app">
-    <!-- PUERTA DE ACCESO ANTES DE ENTRAR A LA RED SOCIAL -->
-    <section class="sigma-card sigma-auth-gate" id="sigma-auth-gate">
+  <!-- PANTALLA 1: ACCESO (INICIAR SESIÓN / REGISTRARSE / RECUPERAR CONTRASEÑA) -->
+  <section class="sigma-login-screen" id="sigma-login-screen">
+    <div class="sigma-login-box">
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
-        <div>
-          <h2>Bienvenido a SIGMA FITNESS</h2>
-          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.2rem;">
-            Inicia sesión o regístrate para entrar a la red social.
-          </p>
-        </div>
-        <span class="sigma-badge" id="sigma-webauthn-status">Comprobando biometría...</span>
+        <h1 style="font-size: 1.35rem;">SIGMA FITNESS</h1>
+        <span class="sigma-badge" id="sigma-biometric-badge">Biometría...</span>
       </div>
 
-      <div class="sigma-tabs" role="tablist">
-        <button type="button" class="sigma-tab-btn active" data-auth-tab="login">Iniciar Sesión</button>
-        <button type="button" class="sigma-tab-btn" data-auth-tab="register">Registrarse</button>
-        <button type="button" class="sigma-tab-btn" data-auth-tab="recover">Recuperar Contraseña</button>
+      <div class="sigma-auth-tabs" role="tablist">
+        <button type="button" class="sigma-auth-tab active" data-tab="login">Iniciar sesión</button>
+        <button type="button" class="sigma-auth-tab" data-tab="register">Registrarse</button>
+        <button type="button" class="sigma-auth-tab" data-tab="recover">Recuperar clave</button>
       </div>
 
-      <!-- Pestaña 1: Iniciar Sesión -->
-      <form id="sigma-login-form" data-auth-panel="login">
+      <!-- Iniciar sesión -->
+      <form id="sigma-form-login" data-panel="login">
         <div class="sigma-field">
-          <label for="sigma-login-email">Correo electrónico</label>
+          <label for="sigma-in-email">Correo electrónico</label>
           <input
-            id="sigma-login-email"
+            id="sigma-in-email"
             type="email"
             value="Rodriguezcj850@gmail.com"
             autocomplete="email"
             required
           />
         </div>
-
         <div class="sigma-field">
-          <label for="sigma-login-password">Contraseña</label>
-          <input
-            id="sigma-login-password"
-            type="password"
-            value="Rodriguez0210"
-            autocomplete="current-password"
-            required
-          />
+          <label for="sigma-in-password">Contraseña</label>
+          <div class="sigma-password-wrap">
+            <input
+              id="sigma-in-password"
+              type="password"
+              value="Rodriguez0210"
+              autocomplete="current-password"
+              required
+            />
+            <button
+              type="button"
+              class="sigma-eye-btn"
+              data-toggle-password="sigma-in-password"
+              aria-label="Mostrar u ocultar contraseña"
+              title="Mostrar u ocultar contraseña"
+            ></button>
+          </div>
         </div>
-
         <div class="sigma-btn-row">
-          <button type="submit" class="sigma-btn">Entrar a la Red Social</button>
-          <button type="button" class="sigma-btn secondary" id="sigma-biometric-login-btn">
-            Entrar con Huella
+          <button type="submit" class="sigma-btn" style="flex: 1;">Iniciar sesión</button>
+        </div>
+        <div class="sigma-btn-row">
+          <button type="button" class="sigma-btn secondary" id="sigma-btn-bio-login" style="flex: 1;">
+            Entrar con huella
           </button>
-          <button type="button" class="sigma-btn secondary" id="sigma-biometric-register-btn">
-            Vincular Huella
+          <button type="button" class="sigma-btn secondary" id="sigma-btn-bio-register" style="flex: 1;">
+            Vincular huella
           </button>
         </div>
       </form>
 
-      <!-- Pestaña 2: Registrarse -->
-      <form id="sigma-register-form" class="sigma-hidden" data-auth-panel="register">
+      <!-- Registrarse -->
+      <form id="sigma-form-register" class="sigma-hidden" data-panel="register">
         <div class="sigma-field">
-          <label for="sigma-reg-name">Nombre completo o apodo</label>
-          <input id="sigma-reg-name" type="text" placeholder="Ej. Juan Luis Rodríguez" required />
+          <label for="sigma-reg-name">Nombre</label>
+          <input id="sigma-reg-name" type="text" placeholder="Tu nombre" required />
         </div>
-
         <div class="sigma-field">
-          <label for="sigma-reg-role">Perfil / Rol</label>
+          <label for="sigma-reg-role">Tipo de perfil</label>
           <select id="sigma-reg-role">
-            <option value="Atleta / Miembro">Atleta / Miembro</option>
-            <option value="Entrenador / Coach">Entrenador / Coach</option>
+            <option value="Atleta">Atleta</option>
+            <option value="Entrenador">Entrenador</option>
             <option value="Fundador">Fundador</option>
           </select>
         </div>
-
         <div class="sigma-field">
           <label for="sigma-reg-email">Correo electrónico</label>
-          <input id="sigma-reg-email" type="email" placeholder="tu-correo@ejemplo.com" required />
+          <input id="sigma-reg-email" type="email" placeholder="correo@ejemplo.com" required />
         </div>
-
         <div class="sigma-field">
-          <label for="sigma-reg-password">Crear contraseña</label>
-          <input id="sigma-reg-password" type="password" placeholder="Mínimo 6 caracteres" minlength="6" required />
+          <label for="sigma-reg-password">Contraseña</label>
+          <div class="sigma-password-wrap">
+            <input id="sigma-reg-password" type="password" placeholder="Mínimo 6 caracteres" minlength="6" required />
+            <button
+              type="button"
+              class="sigma-eye-btn"
+              data-toggle-password="sigma-reg-password"
+              aria-label="Mostrar u ocultar contraseña"
+              title="Mostrar u ocultar contraseña"
+            ></button>
+          </div>
         </div>
-
         <div class="sigma-btn-row">
-          <button type="submit" class="sigma-btn">Crear Cuenta y Entrar</button>
+          <button type="submit" class="sigma-btn" style="flex: 1;">Crear cuenta</button>
         </div>
       </form>
 
-      <!-- Pestaña 3: Recuperar Contraseña -->
-      <form id="sigma-recover-form" class="sigma-hidden" data-auth-panel="recover">
+      <!-- Recuperar contraseña -->
+      <form id="sigma-form-recover" class="sigma-hidden" data-panel="recover">
         <div class="sigma-field">
-          <label for="sigma-rec-email">Correo de tu cuenta</label>
+          <label for="sigma-rec-email">Correo registrado</label>
           <input
             id="sigma-rec-email"
             type="email"
             value="Rodriguezcj850@gmail.com"
-            placeholder="Ingresa tu correo registrado"
             required
           />
         </div>
-
         <div class="sigma-field">
-          <label for="sigma-rec-new-password">Nueva contraseña</label>
-          <input
-            id="sigma-rec-new-password"
-            type="password"
-            placeholder="Escribe tu nueva contraseña"
-            minlength="6"
-            required
-          />
+          <label for="sigma-rec-password">Nueva contraseña</label>
+          <div class="sigma-password-wrap">
+            <input
+              id="sigma-rec-password"
+              type="password"
+              placeholder="Escribe tu nueva contraseña"
+              minlength="6"
+              required
+            />
+            <button
+              type="button"
+              class="sigma-eye-btn"
+              data-toggle-password="sigma-rec-password"
+              aria-label="Mostrar u ocultar contraseña"
+              title="Mostrar u ocultar contraseña"
+            ></button>
+          </div>
         </div>
-
         <div class="sigma-btn-row">
-          <button type="submit" class="sigma-btn">Restablecer Contraseña</button>
+          <button type="submit" class="sigma-btn" style="flex: 1;">Cambiar contraseña</button>
         </div>
       </form>
 
-      <p class="sigma-feedback" id="sigma-auth-feedback"></p>
-      <p class="sigma-feedback" id="sigma-biometric-detail" style="margin-top: 0.35rem;">
-        Huella vinculada: ninguna en este dispositivo.
-      </p>
+      <p class="sigma-feedback" id="sigma-auth-msg"></p>
+    </div>
+  </section>
+
+  <!-- PANTALLA 2: RED SOCIAL PRINCIPAL (SOLO TRAS INICIAR SESIÓN) -->
+  <main id="sigma-social-screen" class="sigma-hidden">
+    <section class="sigma-card sigma-search-panel" id="sigma-search-panel">
+      <div class="sigma-search-bar">
+        <input
+          type="search"
+          id="sigma-search-input"
+          placeholder="Buscar personas, entrenadores o grupos..."
+          autocomplete="off"
+        />
+        <button type="button" class="sigma-btn secondary" id="sigma-search-close">Cerrar</button>
+      </div>
+
+      <div class="sigma-filter-pills" id="sigma-search-filters">
+        <button type="button" class="sigma-pill active" data-filter="all">Todos</button>
+        <button type="button" class="sigma-pill" data-filter="persona">Personas</button>
+        <button type="button" class="sigma-pill" data-filter="entrenador">Entrenadores</button>
+        <button type="button" class="sigma-pill" data-filter="grupo">Grupos</button>
+      </div>
+
+      <div class="sigma-results-list" id="sigma-search-results"></div>
     </section>
 
-    <!-- CONTENIDO DE LA RED SOCIAL (VISIBLE TRAS AUTENTICARSE) -->
-    <div id="sigma-social-content" class="sigma-hidden">
-      <section class="sigma-card sigma-search-panel" id="sigma-search-panel">
-        <div class="sigma-search-bar">
-          <input
-            type="search"
-            id="sigma-search-input"
-            placeholder="Buscar personas, entrenadores o grupos..."
-            autocomplete="off"
-          />
-          <button type="button" class="sigma-btn secondary" id="sigma-search-close">Cerrar</button>
+    <section class="sigma-card" id="sigma-composer-card">
+      <h2>Crear publicación</h2>
+      <form id="sigma-post-form" style="margin-top: 0.75rem;">
+        <div class="sigma-field">
+          <label for="sigma-post-text">¿Qué estás pensando o entrenando hoy?</label>
+          <textarea
+            id="sigma-post-text"
+            placeholder="Escribe una publicación para la comunidad..."
+          ></textarea>
         </div>
 
-        <div class="sigma-filter-pills" id="sigma-search-filters">
-          <button type="button" class="sigma-pill active" data-filter="all">Todos</button>
-          <button type="button" class="sigma-pill" data-filter="persona">Personas</button>
-          <button type="button" class="sigma-pill" data-filter="entrenador">Entrenadores</button>
-          <button type="button" class="sigma-pill" data-filter="grupo">Grupos</button>
+        <div class="sigma-media-inputs">
+          <div class="sigma-field" style="margin-bottom: 0;">
+            <label for="sigma-post-image">Foto</label>
+            <input id="sigma-post-image" type="file" accept="image/*" />
+          </div>
+          <div class="sigma-field" style="margin-bottom: 0;">
+            <label for="sigma-post-video">Video</label>
+            <input id="sigma-post-video" type="file" accept="video/*" />
+          </div>
         </div>
 
-        <div class="sigma-results-list" id="sigma-search-results"></div>
-      </section>
+        <div class="sigma-draft-preview" id="sigma-draft-preview"></div>
 
-      <section class="sigma-card" id="sigma-welcome">
-        <h1>SIGMA FITNESS</h1>
-        <p id="sigma-welcome-user">Comunidad de entrenamiento, coaching y progreso físico.</p>
-      </section>
+        <div class="sigma-btn-row">
+          <button type="submit" class="sigma-btn">Publicar</button>
+          <button type="button" class="sigma-btn secondary" id="sigma-clear-media">Quitar foto/video</button>
+        </div>
 
-      <section class="sigma-card" id="sigma-feed-module">
-        <h2>Muro de Publicaciones</h2>
-        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.2rem;">
-          Publica texto, fotos o videos, reacciona arriba de cada post, comenta y comparte.
-        </p>
+        <p class="sigma-feedback" id="sigma-post-msg"></p>
+      </form>
+    </section>
 
-        <form id="sigma-post-form" style="margin-top: 0.9rem;">
-          <div class="sigma-field">
-            <label for="sigma-post-content">¿Qué quieres compartir?</label>
-            <textarea
-              id="sigma-post-content"
-              placeholder="Escribe un entrenamiento, progreso, consejo o nota para la comunidad..."
-            ></textarea>
-          </div>
-
-          <div class="sigma-media-inputs">
-            <div class="sigma-field" style="margin-bottom: 0;">
-              <label for="sigma-post-image">Subir foto</label>
-              <input id="sigma-post-image" type="file" accept="image/*" />
-            </div>
-
-            <div class="sigma-field" style="margin-bottom: 0;">
-              <label for="sigma-post-video">Subir video</label>
-              <input id="sigma-post-video" type="file" accept="video/*" />
-            </div>
-          </div>
-
-          <div class="sigma-draft-preview" id="sigma-draft-preview"></div>
-
-          <div class="sigma-btn-row">
-            <button type="submit" class="sigma-btn">Publicar en el Muro</button>
-            <button type="button" class="sigma-btn secondary" id="sigma-clear-media-btn">Limpiar Foto/Video</button>
-          </div>
-
-          <p class="sigma-feedback" id="sigma-post-feedback"></p>
-        </form>
-
-        <div class="sigma-feed-list" id="sigma-feed-list"></div>
-      </section>
-    </div>
+    <section class="sigma-card" id="sigma-feed-section">
+      <h2>Muro</h2>
+      <div class="sigma-feed-list" id="sigma-feed-list"></div>
+    </section>
   </main>
 
   <script>
-    const SIGMA_APP = {
-      name: "SIGMA FITNESS",
-      version: "4.0-auth-gate-top-reactions-comments-share"
-    };
-
-    const SIGMA_FOUNDER_DEFAULTS = {
+    const SIGMA_FOUNDER = {
       email: "Rodriguezcj850@gmail.com",
       password: "Rodriguez0210",
       name: "Juan Luis Rodríguez",
       role: "Fundador"
     };
 
-    const SIGMA_KEYS = {
-      accounts: "sigma_fitness_accounts_v3",
-      session: "sigma_fitness_session_v3",
-      passkey: "sigma_fitness_passkey_v3",
-      posts: "sigma_fitness_posts_v2"
+    const SIGMA_STORAGE = {
+      users: "sigma_social_users_v1",
+      session: "sigma_social_session_v1",
+      passkey: "sigma_social_passkey_v1",
+      posts: "sigma_social_posts_v1"
     };
 
-    const SIGMA_REACTIONS = ["🔥", "💪", "👏", "❤️"];
+    const REACTION_EMOJIS = ["🔥", "💪", "👏", "❤️"];
 
-    const SIGMA_DIRECTORY = [
-      { id: 1, name: "Juan Luis Rodríguez", type: "entrenador", meta: "Fundador · Coach · Hipertrofia y Fuerza" },
-      { id: 2, name: "Team Fuerza Yaracuy", type: "grupo", meta: "Grupo de entrenamiento · Pesos libres y básicos" },
-      { id: 3, name: "Andrea Muñoz", type: "persona", meta: "Miembro · Sublimación y comunidad" },
-      { id: 4, name: "Readaptación y Core", type: "grupo", meta: "Grupo técnico · Control, movilidad y base" },
-      { id: 5, name: "Coach de Fuerza Natural", type: "entrenador", meta: "Preparación física y técnica" },
-      { id: 6, name: "Atletas SIGMA", type: "grupo", meta: "Comunidad general de seguimiento" }
+    const DIRECTORY_ITEMS = [
+      { id: 1, name: "Juan Luis Rodríguez", type: "entrenador", meta: "Fundador · Coach" },
+      { id: 2, name: "Team Fuerza Yaracuy", type: "grupo", meta: "Grupo de entrenamiento" },
+      { id: 3, name: "Andrea Muñoz", type: "persona", meta: "Miembro de la comunidad" },
+      { id: 4, name: "Readaptación y Técnica", type: "grupo", meta: "Grupo de trabajo físico" },
+      { id: 5, name: "Coach de Fuerza Natural", type: "entrenador", meta: "Entrenamiento y base" },
+      { id: 6, name: "Atletas SIGMA", type: "grupo", meta: "Comunidad general" }
     ];
 
-    let sigmaActiveFilter = "all";
-    let sigmaOpenComments = {};
-    let sigmaDraftMedia = {
-      imageDataUrl: null,
-      videoDataUrl: null
-    };
+    const EYE_CLOSED_SVG = `
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+        <line x1="1" y1="1" x2="23" y2="23"/>
+      </svg>
+    `;
 
-    function readJson(key, fallback = null) {
+    const EYE_OPEN_SVG = `
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+    `;
+
+    let activeSearchFilter = "all";
+    let openCommentMap = {};
+    let draftMedia = { imageDataUrl: null, videoDataUrl: null };
+
+    function renderEyeButtons() {
+      document.querySelectorAll("[data-toggle-password]").forEach((btn) => {
+        const input = document.getElementById(btn.dataset.togglePassword);
+        const isVisible = input?.type === "text";
+        btn.innerHTML = isVisible ? EYE_OPEN_SVG : EYE_CLOSED_SVG;
+      });
+    }
+
+    function getStore(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fallback;
@@ -708,221 +763,181 @@
       }
     }
 
-    function writeJson(key, value) {
+    function setStore(key, val) {
       try {
-        localStorage.setItem(key, JSON.stringify(value));
+        localStorage.setItem(key, JSON.stringify(val));
         return true;
       } catch {
         return false;
       }
     }
 
-    function formatCompactCount(num) {
-      const value = Number(num) || 0;
-      if (value < 1000) return String(value);
-      if (value < 1_000_000) {
-        const k = (value / 1000).toFixed(1).replace(/\.0$/, "");
-        return `${k}K`;
+    function formatShortNumber(n) {
+      const num = Number(n) || 0;
+      if (num < 1000) return String(num);
+      if (num < 1_000_000) {
+        return `${(num / 1000).toFixed(1).replace(/\.0$/, "")}K`;
       }
-      if (value < 1_000_000_000) {
-        const m = (value / 1_000_000).toFixed(1).replace(/\.0$/, "");
-        return `${m}M`;
+      if (num < 1_000_000_000) {
+        return `${(num / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
       }
-      const b = (value / 1_000_000_000).toFixed(1).replace(/\.0$/, "");
-      return `${b}B`;
+      return `${(num / 1_000_000_000).toFixed(1).replace(/\.0$/, "")}B`;
     }
 
-    async function hashPassword(password) {
-      const data = new TextEncoder().encode(password);
-      const digest = await crypto.subtle.digest("SHA-256", data);
-      return Array.from(new Uint8Array(digest))
+    async function sha256(text) {
+      const buf = new TextEncoder().encode(text);
+      const hash = await crypto.subtle.digest("SHA-256", buf);
+      return Array.from(new Uint8Array(hash))
         .map((b) => b.toString(16).padStart(2, "0"))
         .join("");
     }
 
-    async function ensureAccountsSeed() {
-      const accounts = readJson(SIGMA_KEYS.accounts, {});
-      const founderKey = SIGMA_FOUNDER_DEFAULTS.email.toLowerCase();
-      if (!accounts[founderKey] && window.crypto?.subtle) {
-        const passwordHash = await hashPassword(SIGMA_FOUNDER_DEFAULTS.password);
-        accounts[founderKey] = {
-          email: founderKey,
-          name: SIGMA_FOUNDER_DEFAULTS.name,
-          role: SIGMA_FOUNDER_DEFAULTS.role,
-          passwordHash,
-          updatedAt: new Date().toISOString()
+    async function seedDefaultUser() {
+      const users = getStore(SIGMA_STORAGE.users, {});
+      const key = SIGMA_FOUNDER.email.toLowerCase();
+      if (!users[key] && window.crypto?.subtle) {
+        users[key] = {
+          email: key,
+          name: SIGMA_FOUNDER.name,
+          role: SIGMA_FOUNDER.role,
+          passwordHash: await sha256(SIGMA_FOUNDER.password)
         };
-        writeJson(SIGMA_KEYS.accounts, accounts);
+        setStore(SIGMA_STORAGE.users, users);
       }
     }
 
-    function ensureInitialPosts() {
-      const existingPosts = readJson(SIGMA_KEYS.posts);
-      if (Array.isArray(existingPosts) && existingPosts.length > 0) return;
+    function seedInitialPosts() {
+      const posts = getStore(SIGMA_STORAGE.posts, null);
+      if (Array.isArray(posts) && posts.length > 0) return;
 
-      const starterPosts = [
+      setStore(SIGMA_STORAGE.posts, [
         {
-          id: "post-inicial-1",
+          id: "post-1",
           author: "Juan Luis Rodríguez",
           role: "Fundador · Coach",
-          text: "Bienvenidos a SIGMA FITNESS. Reacciones arriba con formato abreviado, comentarios, compartidos y acceso protegido.",
+          text: "Primera publicación en SIGMA FITNESS. Reacciones arriba con número abreviado, comentarios y compartir activos.",
           imageDataUrl: null,
           videoDataUrl: null,
           createdAt: new Date().toISOString(),
-          reactions: { "🔥": 1420, "💪": 2850, "👏": 640, "❤️": 980 },
-          userReacted: [],
-          shares: 125,
+          reactions: { "🔥": 1400, "💪": 2350, "👏": 890, "❤️": 1200 },
+          reactedByMe: [],
+          shares: 145,
           comments: [
             {
-              id: "c-1",
+              id: "com-1",
               author: "Andrea Muñoz",
-              text: "¡Qué buen avance se ve el muro!",
-              createdAt: new Date().toISOString()
+              text: "Se ve súper limpio el muro."
             }
           ]
         }
-      ];
-      writeJson(SIGMA_KEYS.posts, starterPosts);
+      ]);
     }
 
-    function setAuthFeedback(message, isOk = false) {
-      const el = document.getElementById("sigma-auth-feedback");
+    function setAuthMsg(msg, ok = false) {
+      const el = document.getElementById("sigma-auth-msg");
       if (!el) return;
-      el.textContent = message;
-      el.className = isOk ? "sigma-feedback ok" : "sigma-feedback";
+      el.textContent = msg;
+      el.className = ok ? "sigma-feedback ok" : "sigma-feedback";
     }
 
-    function setPostFeedback(message, isOk = false) {
-      const el = document.getElementById("sigma-post-feedback");
+    function setPostMsg(msg, ok = false) {
+      const el = document.getElementById("sigma-post-msg");
       if (!el) return;
-      el.textContent = message;
-      el.className = isOk ? "sigma-feedback ok" : "sigma-feedback";
+      el.textContent = msg;
+      el.className = ok ? "sigma-feedback ok" : "sigma-feedback";
     }
 
-    function setAuthTab(tabName) {
-      document.querySelectorAll("[data-auth-tab]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.authTab === tabName);
+    function switchAuthTab(tab) {
+      document.querySelectorAll(".sigma-auth-tab").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tab);
       });
-      document.querySelectorAll("[data-auth-panel]").forEach((form) => {
-        form.classList.toggle("sigma-hidden", form.dataset.authPanel !== tabName);
+      document.querySelectorAll("[data-panel]").forEach((p) => {
+        p.classList.toggle("sigma-hidden", p.dataset.panel !== tab);
       });
-      setAuthFeedback("");
+      setAuthMsg("");
     }
 
-    function renderSessionGate() {
-      const session = readJson(SIGMA_KEYS.session);
-      const passkey = readJson(SIGMA_KEYS.passkey);
-      const accounts = readJson(SIGMA_KEYS.accounts, {});
-
-      const gateEl = document.getElementById("sigma-auth-gate");
-      const socialEl = document.getElementById("sigma-social-content");
+    function syncScreens() {
+      const session = getStore(SIGMA_STORAGE.session, null);
+      const loginScreen = document.getElementById("sigma-login-screen");
+      const socialScreen = document.getElementById("sigma-social-screen");
       const searchBtn = document.getElementById("sigma-search-toggle");
       const logoutBtn = document.getElementById("sigma-logout-btn");
-      const statusBadge = document.getElementById("sigma-session-status");
-      const bioDetail = document.getElementById("sigma-biometric-detail");
-      const welcomeUser = document.getElementById("sigma-welcome-user");
+      const headerUser = document.getElementById("sigma-header-user");
 
-      const isAuthenticated = Boolean(session && session.email);
-
-      if (bioDetail) {
-        bioDetail.textContent = passkey?.credentialId
-          ? `Huella vinculada en este dispositivo (${passkey.user || SIGMA_FOUNDER_DEFAULTS.email}).`
-          : "Huella vinculada: ninguna en este dispositivo.";
-      }
-
-      if (isAuthenticated) {
-        gateEl?.classList.add("sigma-hidden");
-        socialEl?.classList.remove("sigma-hidden");
+      if (session && session.email) {
+        loginScreen?.classList.add("sigma-hidden");
+        socialScreen?.classList.remove("sigma-hidden");
         searchBtn?.classList.remove("sigma-hidden");
         logoutBtn?.classList.remove("sigma-hidden");
-        statusBadge.textContent = `${session.name || session.email} · ${session.role || "Miembro"}`;
-        if (welcomeUser) {
-          welcomeUser.textContent = `Sesión iniciada como ${session.name || session.email} (${session.method || "cuenta"}).`;
-        }
-        renderFeed();
+        if (headerUser) headerUser.textContent = session.name || session.email;
         renderSearchResults();
+        renderFeed();
       } else {
-        gateEl?.classList.remove("sigma-hidden");
-        socialEl?.classList.add("sigma-hidden");
+        loginScreen?.classList.remove("sigma-hidden");
+        socialScreen?.classList.add("sigma-hidden");
         searchBtn?.classList.add("sigma-hidden");
         logoutBtn?.classList.add("sigma-hidden");
         document.getElementById("sigma-search-panel")?.classList.remove("open");
-        statusBadge.textContent = "Acceso requerido";
-
-        const founderAcc = accounts[SIGMA_FOUNDER_DEFAULTS.email.toLowerCase()];
-        const loginEmailEl = document.getElementById("sigma-login-email");
-        if (loginEmailEl && !loginEmailEl.value && founderAcc?.email) {
-          loginEmailEl.value = founderAcc.email;
-        }
+        if (headerUser) headerUser.textContent = "Iniciar sesión";
       }
     }
 
-    function openSocialSession(userObj, method) {
-      writeJson(SIGMA_KEYS.session, {
-        email: userObj.email.toLowerCase(),
-        name: userObj.name || userObj.email,
-        role: userObj.role || "Miembro",
-        method,
+    function enterApp(user) {
+      setStore(SIGMA_STORAGE.session, {
+        email: user.email,
+        name: user.name,
+        role: user.role || "Miembro",
         loggedAt: new Date().toISOString()
       });
-      renderSessionGate();
+      syncScreens();
     }
 
-    async function checkBiometricsSupport() {
-      const badge = document.getElementById("sigma-webauthn-status");
-      const hasWebAuthn = Boolean(window.PublicKeyCredential && navigator.credentials);
-
-      if (!hasWebAuthn) {
-        badge.textContent = "Biometría no soportada aquí";
-        return;
-      }
-
-      if (!window.isSecureContext) {
-        badge.textContent = "Requiere HTTPS / localhost para huella";
-        return;
-      }
-
-      const available = await PublicKeyCredential
-        .isUserVerifyingPlatformAuthenticatorAvailable()
-        .catch(() => false);
-
-      badge.textContent = available
-        ? "Huella / Biometría lista"
-        : "WebAuthn disponible";
-    }
-
-    function base64UrlToUint8Array(base64Url) {
-      const padding = "=".repeat((4 - (base64Url.length % 4)) % 4);
-      const base64 = (base64Url + padding).replace(/-/g, "+").replace(/_/g, "/");
-      const raw = atob(base64);
-      return Uint8Array.from(raw, (char) => char.charCodeAt(0));
-    }
-
-    async function registerBiometricOnDevice() {
-      const email = (document.getElementById("sigma-login-email").value || SIGMA_FOUNDER_DEFAULTS.email).trim().toLowerCase();
-      const accounts = readJson(SIGMA_KEYS.accounts, {});
-      const displayName = accounts[email]?.name || SIGMA_FOUNDER_DEFAULTS.name;
-
-      if (!window.isSecureContext) {
-        setAuthFeedback("La huella del dispositivo funciona en contextos seguros (HTTPS o localhost, como tu sitio publicado).");
-        return;
-      }
-
+    async function checkBiometrics() {
+      const badge = document.getElementById("sigma-biometric-badge");
+      if (!badge) return;
       if (!window.PublicKeyCredential || !navigator.credentials) {
-        setAuthFeedback("Este navegador no soporta autenticación biométrica.");
+        badge.textContent = "Sin biometría";
+        return;
+      }
+      if (!window.isSecureContext) {
+        badge.textContent = "HTTPS para huella";
+        return;
+      }
+      const ok = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(() => false);
+      badge.textContent = ok ? "Huella disponible" : "WebAuthn listo";
+    }
+
+    function b64UrlToBytes(b64Url) {
+      const pad = "=".repeat((4 - (b64Url.length % 4)) % 4);
+      const b64 = (b64Url + pad).replace(/-/g, "+").replace(/_/g, "/");
+      const bin = atob(b64);
+      return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    }
+
+    async function registerFingerprint() {
+      const email = (document.getElementById("sigma-in-email").value || SIGMA_FOUNDER.email).trim().toLowerCase();
+      const users = getStore(SIGMA_STORAGE.users, {});
+      const name = users[email]?.name || SIGMA_FOUNDER.name;
+
+      if (!window.isSecureContext) {
+        setAuthMsg("La huella del dispositivo funciona al abrir la app en HTTPS o localhost.");
+        return;
+      }
+      if (!window.PublicKeyCredential || !navigator.credentials) {
+        setAuthMsg("Este navegador no soporta huella/biometría.");
         return;
       }
 
       try {
-        const challenge = crypto.getRandomValues(new Uint8Array(32));
-        const credential = await navigator.credentials.create({
+        const cred = await navigator.credentials.create({
           publicKey: {
-            challenge,
+            challenge: crypto.getRandomValues(new Uint8Array(32)),
             rp: { name: "SIGMA FITNESS" },
             user: {
               id: new TextEncoder().encode(email),
               name: email,
-              displayName
+              displayName: name
             },
             pubKeyCredParams: [{ alg: -7, type: "public-key" }, { alg: -257, type: "public-key" }],
             authenticatorSelection: {
@@ -934,206 +949,181 @@
           }
         });
 
-        if (credential) {
-          writeJson(SIGMA_KEYS.passkey, {
-            credentialId: credential.id,
-            rawIdB64Url: credential.id,
-            user: email,
-            name: displayName,
+        if (cred) {
+          setStore(SIGMA_STORAGE.passkey, {
+            id: cred.id,
+            email,
+            name,
             createdAt: new Date().toISOString()
           });
-          renderSessionGate();
-          setAuthFeedback("Huella vinculada correctamente a este dispositivo.", true);
+          setAuthMsg("Huella vinculada en este dispositivo.", true);
         }
       } catch (err) {
-        setAuthFeedback(`No se pudo vincular la huella: ${err.message || err}`);
+        setAuthMsg(`No se pudo vincular la huella: ${err.message || err}`);
       }
     }
 
-    async function loginWithBiometrics() {
-      const savedPasskey = readJson(SIGMA_KEYS.passkey);
-      const accounts = readJson(SIGMA_KEYS.accounts, {});
+    async function loginWithFingerprint() {
+      const pk = getStore(SIGMA_STORAGE.passkey, null);
+      const users = getStore(SIGMA_STORAGE.users, {});
 
       if (!window.isSecureContext) {
-        setAuthFeedback("El acceso por huella requiere HTTPS o localhost.");
+        setAuthMsg("El acceso por huella requiere HTTPS o localhost.");
         return;
       }
-
-      if (!savedPasskey?.credentialId) {
-        setAuthFeedback("Primero vincula tu huella en este dispositivo con 'Vincular Huella'.");
+      if (!pk?.id) {
+        setAuthMsg("Primero presiona 'Vincular huella' en este dispositivo.");
         return;
       }
 
       try {
-        const challenge = crypto.getRandomValues(new Uint8Array(32));
-        const allowCredentials = savedPasskey.rawIdB64Url
-          ? [{ type: "public-key", id: base64UrlToUint8Array(savedPasskey.rawIdB64Url) }]
-          : [];
-
         const assertion = await navigator.credentials.get({
           publicKey: {
-            challenge,
-            allowCredentials,
+            challenge: crypto.getRandomValues(new Uint8Array(32)),
+            allowCredentials: [{ type: "public-key", id: b64UrlToBytes(pk.id) }],
             userVerification: "required",
             timeout: 60000
           }
         });
 
         if (assertion) {
-          const email = (savedPasskey.user || SIGMA_FOUNDER_DEFAULTS.email).toLowerCase();
-          const acc = accounts[email] || {
+          const email = (pk.email || SIGMA_FOUNDER.email).toLowerCase();
+          const user = users[email] || {
             email,
-            name: savedPasskey.name || SIGMA_FOUNDER_DEFAULTS.name,
-            role: email === SIGMA_FOUNDER_DEFAULTS.email.toLowerCase() ? "Fundador" : "Miembro"
+            name: pk.name || SIGMA_FOUNDER.name,
+            role: email === SIGMA_FOUNDER.email.toLowerCase() ? "Fundador" : "Miembro"
           };
-          openSocialSession(acc, "huella biométrica");
+          enterApp(user);
         }
       } catch (err) {
-        setAuthFeedback(`Verificación biométrica cancelada o fallida: ${err.message || err}`);
+        setAuthMsg(`Huella no verificada: ${err.message || err}`);
       }
     }
 
-    function renderDraftPreview() {
-      const previewEl = document.getElementById("sigma-draft-preview");
-      if (!previewEl) return;
-
-      const items = [];
-      if (sigmaDraftMedia.imageDataUrl) {
-        items.push(`<img src="${sigmaDraftMedia.imageDataUrl}" alt="Vista previa de imagen" />`);
-      }
-      if (sigmaDraftMedia.videoDataUrl) {
-        items.push(`<video src="${sigmaDraftMedia.videoDataUrl}" controls playsinline></video>`);
-      }
-      previewEl.innerHTML = items.join("");
-    }
-
-    function clearDraftMedia() {
-      sigmaDraftMedia = { imageDataUrl: null, videoDataUrl: null };
-      const imgInput = document.getElementById("sigma-post-image");
-      const vidInput = document.getElementById("sigma-post-video");
-      if (imgInput) imgInput.value = "";
-      if (vidInput) vidInput.value = "";
-      renderDraftPreview();
-    }
-
-    function readFileAsDataUrl(file) {
+    function readFileDataUrl(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => resolve(reader.result);
-        reader.onerror = () => reject(new Error("No se pudo leer el archivo seleccionado."));
+        reader.onerror = () => reject(new Error("No se pudo leer el archivo."));
         reader.readAsDataURL(file);
       });
     }
 
-    function toggleReaction(postId, emoji) {
-      const posts = readJson(SIGMA_KEYS.posts, []);
-      const updated = posts.map((post) => {
-        if (post.id !== postId) return post;
-        const reactions = { ...post.reactions };
-        const userReacted = Array.isArray(post.userReacted) ? [...post.userReacted] : [];
-        const already = userReacted.includes(emoji);
+    function renderDraftMedia() {
+      const box = document.getElementById("sigma-draft-preview");
+      if (!box) return;
+      const out = [];
+      if (draftMedia.imageDataUrl) out.push(`<img src="${draftMedia.imageDataUrl}" alt="Foto" />`);
+      if (draftMedia.videoDataUrl) out.push(`<video src="${draftMedia.videoDataUrl}" controls playsinline></video>`);
+      box.innerHTML = out.join("");
+    }
 
-        if (already) {
+    function clearDraftMedia() {
+      draftMedia = { imageDataUrl: null, videoDataUrl: null };
+      const i = document.getElementById("sigma-post-image");
+      const v = document.getElementById("sigma-post-video");
+      if (i) i.value = "";
+      if (v) v.value = "";
+      renderDraftMedia();
+    }
+
+    function toggleReaction(postId, emoji) {
+      const posts = getStore(SIGMA_STORAGE.posts, []);
+      const next = posts.map((p) => {
+        if (p.id !== postId) return p;
+        const reactions = { ...p.reactions };
+        const reactedByMe = Array.isArray(p.reactedByMe) ? [...p.reactedByMe] : [];
+        const idx = reactedByMe.indexOf(emoji);
+
+        if (idx >= 0) {
           reactions[emoji] = Math.max(0, (reactions[emoji] || 1) - 1);
-          const idx = userReacted.indexOf(emoji);
-          if (idx !== -1) userReacted.splice(idx, 1);
+          reactedByMe.splice(idx, 1);
         } else {
           reactions[emoji] = (reactions[emoji] || 0) + 1;
-          userReacted.push(emoji);
+          reactedByMe.push(emoji);
         }
-
-        return { ...post, reactions, userReacted };
+        return { ...p, reactions, reactedByMe };
       });
-
-      writeJson(SIGMA_KEYS.posts, updated);
+      setStore(SIGMA_STORAGE.posts, next);
       renderFeed();
     }
 
-    function addCommentToPost(postId, text) {
+    function addComment(postId, text) {
       const clean = text.trim();
       if (!clean) return;
-      const session = readJson(SIGMA_KEYS.session);
-      const author = session?.name || "Miembro SIGMA";
+      const session = getStore(SIGMA_STORAGE.session, null);
+      const author = session?.name || "Usuario";
 
-      const posts = readJson(SIGMA_KEYS.posts, []);
-      const updated = posts.map((post) => {
-        if (post.id !== postId) return post;
-        const comments = Array.isArray(post.comments) ? [...post.comments] : [];
-        comments.push({
-          id: `c-${Date.now()}`,
-          author,
-          text: clean,
-          createdAt: new Date().toISOString()
-        });
-        return { ...post, comments };
+      const posts = getStore(SIGMA_STORAGE.posts, []);
+      const next = posts.map((p) => {
+        if (p.id !== postId) return p;
+        const comments = Array.isArray(p.comments) ? [...p.comments] : [];
+        comments.push({ id: `com-${Date.now()}`, author, text: clean });
+        return { ...p, comments };
       });
 
-      sigmaOpenComments[postId] = true;
-      writeJson(SIGMA_KEYS.posts, updated);
+      openCommentMap[postId] = true;
+      setStore(SIGMA_STORAGE.posts, next);
       renderFeed();
     }
 
     async function sharePost(postId) {
-      const posts = readJson(SIGMA_KEYS.posts, []);
-      const target = posts.find((p) => p.id === postId);
-      if (!target) return;
+      const posts = getStore(SIGMA_STORAGE.posts, []);
+      const found = posts.find((p) => p.id === postId);
+      if (!found) return;
 
-      const updated = posts.map((post) =>
-        post.id === postId ? { ...post, shares: (Number(post.shares) || 0) + 1 } : post
+      const next = posts.map((p) =>
+        p.id === postId ? { ...p, shares: (Number(p.shares) || 0) + 1 } : p
       );
-      writeJson(SIGMA_KEYS.posts, updated);
+      setStore(SIGMA_STORAGE.posts, next);
 
-      const shareText = `SIGMA FITNESS — Publicación de ${target.author}: ${target.text || "Mira este post en SIGMA FITNESS"}`;
+      const summary = `${found.author} en SIGMA FITNESS: ${found.text || "Publicación"}`;
       if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(shareText).catch(() => {});
+        navigator.clipboard.writeText(summary).catch(() => {});
       }
       if (navigator.share) {
         try {
-          await navigator.share({ title: "SIGMA FITNESS", text: shareText, url: window.location.href });
-        } catch {
-          // Si el usuario cancela el menú nativo, igual sumamos el compartido y copiamos
-        }
+          await navigator.share({ title: "SIGMA FITNESS", text: summary, url: window.location.href });
+        } catch {}
       }
 
       renderFeed();
-      setPostFeedback("Publicación compartida y copiada al portapapeles.", true);
+      setPostMsg("Enlace/resumen copiado y compartido.", true);
     }
 
     function renderFeed() {
       const container = document.getElementById("sigma-feed-list");
       if (!container) return;
 
-      const posts = readJson(SIGMA_KEYS.posts, []);
+      const posts = getStore(SIGMA_STORAGE.posts, []);
       if (!posts.length) {
-        container.innerHTML = `<div class="sigma-post-card"><p class="sigma-post-meta">Aún no hay publicaciones. ¡Crea la primera arriba!</p></div>`;
+        container.innerHTML = `<p class="sigma-post-meta">No hay publicaciones todavía.</p>`;
         return;
       }
 
       container.innerHTML = posts
         .map((post) => {
-          const mediaParts = [];
+          const mediaHtml = [];
           if (post.imageDataUrl) {
-            mediaParts.push(`<img src="${post.imageDataUrl}" alt="Foto de ${post.author}" loading="lazy" />`);
+            mediaHtml.push(`<img src="${post.imageDataUrl}" alt="Imagen de ${post.author}" loading="lazy" />`);
           }
           if (post.videoDataUrl) {
-            mediaParts.push(`<video src="${post.videoDataUrl}" controls playsinline preload="metadata"></video>`);
+            mediaHtml.push(`<video src="${post.videoDataUrl}" controls playsinline preload="metadata"></video>`);
           }
 
-          // Reacciones en la parte superior del post con número abreviado
-          const topReactionsHtml = SIGMA_REACTIONS
+          const topReactions = REACTION_EMOJIS
             .map((emoji) => {
               const count = post.reactions?.[emoji] || 0;
-              const isReacted = Array.isArray(post.userReacted) && post.userReacted.includes(emoji);
+              const mine = Array.isArray(post.reactedByMe) && post.reactedByMe.includes(emoji);
               return `
                 <button
                   type="button"
-                  class="sigma-reaction-btn ${isReacted ? "reacted" : ""}"
-                  data-post-id="${post.id}"
+                  class="sigma-reaction-btn ${mine ? "reacted" : ""}"
+                  data-react-id="${post.id}"
                   data-emoji="${emoji}"
-                  title="Reaccionar con ${emoji}"
                 >
                   <span>${emoji}</span>
-                  <span>${formatCompactCount(count)}</span>
+                  <span>${formatShortNumber(count)}</span>
                 </button>
               `;
             })
@@ -1141,50 +1131,37 @@
 
           const comments = Array.isArray(post.comments) ? post.comments : [];
           const commentsHtml = comments.length
-            ? comments
-                .map(
-                  (c) => `
-                  <div class="sigma-comment-item">
-                    <strong>${c.author}</strong>: <span>${c.text}</span>
-                  </div>
-                `
-                )
-                .join("")
-            : `<p class="sigma-post-meta" style="margin-bottom: 0.4rem;">Aún no hay comentarios. ¡Sé el primero en comentar!</p>`;
+            ? comments.map((c) => `<div class="sigma-comment-item"><strong>${c.author}:</strong> ${c.text}</div>`).join("")
+            : `<p class="sigma-post-meta">Sin comentarios aún.</p>`;
 
-          const isCommentsOpen = Boolean(sigmaOpenComments[post.id]);
-          const dateFormatted = post.createdAt
-            ? new Date(post.createdAt).toLocaleString("es-VE", { dateStyle: "short", timeStyle: "short" })
-            : "";
+          const isOpen = Boolean(openCommentMap[post.id]);
 
           return `
             <article class="sigma-post-card">
               <div class="sigma-post-header">
-                <div>
-                  <div class="sigma-post-author">${post.author || "Miembro SIGMA"}</div>
-                  <div class="sigma-post-meta">${post.role || "Comunidad"} · ${dateFormatted}</div>
-                </div>
+                <div class="sigma-post-author">${post.author}</div>
+                <div class="sigma-post-meta">${post.role || "Miembro"}</div>
               </div>
 
-              <div class="sigma-reactions-top">${topReactionsHtml}</div>
+              <div class="sigma-reactions-top">${topReactions}</div>
 
               ${post.text ? `<p class="sigma-post-text">${post.text}</p>` : ""}
-              ${mediaParts.length ? `<div class="sigma-post-media">${mediaParts.join("")}</div>` : ""}
+              ${mediaHtml.length ? `<div class="sigma-post-media">${mediaHtml.join("")}</div>` : ""}
 
               <div class="sigma-post-actions">
-                <button type="button" class="sigma-action-btn" data-comment-toggle="${post.id}">
-                  💬 Comentar (${formatCompactCount(comments.length)})
+                <button type="button" class="sigma-action-btn" data-toggle-comments="${post.id}">
+                  Comentar (${formatShortNumber(comments.length)})
                 </button>
-                <button type="button" class="sigma-action-btn" data-share-post="${post.id}">
-                  ↗ Compartir (${formatCompactCount(post.shares || 0)})
+                <button type="button" class="sigma-action-btn" data-share-id="${post.id}">
+                  Compartir (${formatShortNumber(post.shares || 0)})
                 </button>
               </div>
 
-              <div class="sigma-comments-box ${isCommentsOpen ? "open" : ""}" id="sigma-comments-${post.id}">
+              <div class="sigma-comments-box ${isOpen ? "open" : ""}">
                 <div>${commentsHtml}</div>
-                <form class="sigma-comment-form" data-comment-form="${post.id}">
+                <form class="sigma-comment-form" data-comment-submit="${post.id}">
                   <input type="text" placeholder="Escribe un comentario..." required />
-                  <button type="submit" class="sigma-btn">Enviar</button>
+                  <button type="submit" class="sigma-btn">Comentar</button>
                 </form>
               </div>
             </article>
@@ -1192,97 +1169,98 @@
         })
         .join("");
 
-      container.querySelectorAll(".sigma-reaction-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          toggleReaction(btn.dataset.postId, btn.dataset.emoji);
-        });
+      container.querySelectorAll("[data-react-id]").forEach((btn) => {
+        btn.addEventListener("click", () => toggleReaction(btn.dataset.reactId, btn.dataset.emoji));
       });
 
-      container.querySelectorAll("[data-comment-toggle]").forEach((btn) => {
+      container.querySelectorAll("[data-toggle-comments]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const id = btn.dataset.commentToggle;
-          sigmaOpenComments[id] = !sigmaOpenComments[id];
+          const id = btn.dataset.toggleComments;
+          openCommentMap[id] = !openCommentMap[id];
           renderFeed();
         });
       });
 
-      container.querySelectorAll("[data-comment-form]").forEach((form) => {
+      container.querySelectorAll("[data-comment-submit]").forEach((form) => {
         form.addEventListener("submit", (e) => {
           e.preventDefault();
-          const id = form.dataset.commentForm;
           const input = form.querySelector("input");
           if (!input) return;
-          addCommentToPost(id, input.value);
+          addComment(form.dataset.commentSubmit, input.value);
           input.value = "";
         });
       });
 
-      container.querySelectorAll("[data-share-post]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          sharePost(btn.dataset.sharePost);
-        });
+      container.querySelectorAll("[data-share-id]").forEach((btn) => {
+        btn.addEventListener("click", () => sharePost(btn.dataset.shareId));
       });
     }
 
     function renderSearchResults() {
-      const query = (document.getElementById("sigma-search-input")?.value || "").trim().toLowerCase();
-      const container = document.getElementById("sigma-search-results");
-      if (!container) return;
+      const q = (document.getElementById("sigma-search-input")?.value || "").trim().toLowerCase();
+      const box = document.getElementById("sigma-search-results");
+      if (!box) return;
 
-      const filtered = SIGMA_DIRECTORY.filter((item) => {
-        const matchesType = sigmaActiveFilter === "all" || item.type === sigmaActiveFilter;
-        const matchesQuery =
-          !query ||
-          item.name.toLowerCase().includes(query) ||
-          item.meta.toLowerCase().includes(query) ||
-          item.type.toLowerCase().includes(query);
-        return matchesType && matchesQuery;
+      const list = DIRECTORY_ITEMS.filter((item) => {
+        const okType = activeSearchFilter === "all" || item.type === activeSearchFilter;
+        const okQuery =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.meta.toLowerCase().includes(q) ||
+          item.type.toLowerCase().includes(q);
+        return okType && okQuery;
       });
 
-      if (!filtered.length) {
-        container.innerHTML = `<div class="sigma-result-item">No se encontraron resultados para "<strong>${query}</strong>".</div>`;
+      if (!list.length) {
+        box.innerHTML = `<div class="sigma-result-item">Sin resultados para "<strong>${q}</strong>".</div>`;
         return;
       }
 
-      container.innerHTML = filtered
+      box.innerHTML = list
         .map(
           (item) => `
           <div class="sigma-result-item">
             <span class="sigma-badge" style="text-transform: capitalize;">${item.type}</span>
-            <h4 style="margin-top: 0.45rem;">${item.name}</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem;">${item.meta}</p>
+            <h4 style="margin-top: 0.4rem;">${item.name}</h4>
+            <p class="sigma-post-meta" style="margin-top: 0.2rem;">${item.meta}</p>
           </div>
         `
         )
         .join("");
     }
 
-    document.querySelectorAll("[data-auth-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => setAuthTab(btn.dataset.authTab));
+    document.querySelectorAll("[data-toggle-password]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.togglePassword);
+        if (!input) return;
+        input.type = input.type === "password" ? "text" : "password";
+        renderEyeButtons();
+      });
     });
 
-    document.getElementById("sigma-login-form")?.addEventListener("submit", async (e) => {
+    document.querySelectorAll(".sigma-auth-tab").forEach((btn) => {
+      btn.addEventListener("click", () => switchAuthTab(btn.dataset.tab));
+    });
+
+    document.getElementById("sigma-form-login")?.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const email = document.getElementById("sigma-login-email").value.trim().toLowerCase();
-      const password = document.getElementById("sigma-login-password").value;
-      const accounts = readJson(SIGMA_KEYS.accounts, {});
-      const passwordHash = await hashPassword(password);
+      const email = document.getElementById("sigma-in-email").value.trim().toLowerCase();
+      const password = document.getElementById("sigma-in-password").value;
+      const users = getStore(SIGMA_STORAGE.users, {});
+      const user = users[email];
 
-      const account = accounts[email];
-      if (!account) {
-        setAuthFeedback("No existe una cuenta con ese correo. Ve a 'Registrarse' para crear una.");
+      if (!user) {
+        setAuthMsg("Correo no registrado. Ve a 'Registrarse' para crear una cuenta.");
         return;
       }
-
-      if (account.passwordHash !== passwordHash) {
-        setAuthFeedback("Contraseña incorrecta. Puedes intentar de nuevo o usar 'Recuperar Contraseña'.");
+      if (user.passwordHash !== (await sha256(password))) {
+        setAuthMsg("Contraseña incorrecta. Usa 'Recuperar clave' si la olvidaste.");
         return;
       }
-
-      openSocialSession(account, "correo y contraseña");
+      enterApp(user);
     });
 
-    document.getElementById("sigma-register-form")?.addEventListener("submit", async (e) => {
+    document.getElementById("sigma-form-register")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("sigma-reg-name").value.trim();
       const role = document.getElementById("sigma-reg-role").value;
@@ -1290,64 +1268,55 @@
       const password = document.getElementById("sigma-reg-password").value;
 
       if (!name || !email || password.length < 6) {
-        setAuthFeedback("Completa todos los campos (contraseña mínima de 6 caracteres).");
+        setAuthMsg("Completa todos los campos (contraseña de al menos 6 caracteres).");
         return;
       }
 
-      const accounts = readJson(SIGMA_KEYS.accounts, {});
-      const passwordHash = await hashPassword(password);
-      const newAccount = {
-        email,
-        name,
-        role,
-        passwordHash,
-        updatedAt: new Date().toISOString()
-      };
-
-      accounts[email] = newAccount;
-      writeJson(SIGMA_KEYS.accounts, accounts);
-      openSocialSession(newAccount, "registro nuevo");
+      const users = getStore(SIGMA_STORAGE.users, {});
+      const newUser = { email, name, role, passwordHash: await sha256(password) };
+      users[email] = newUser;
+      setStore(SIGMA_STORAGE.users, users);
+      enterApp(newUser);
     });
 
-    document.getElementById("sigma-recover-form")?.addEventListener("submit", async (e) => {
+    document.getElementById("sigma-form-recover")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = document.getElementById("sigma-rec-email").value.trim().toLowerCase();
-      const newPassword = document.getElementById("sigma-rec-new-password").value;
-      const accounts = readJson(SIGMA_KEYS.accounts, {});
+      const newPass = document.getElementById("sigma-rec-password").value;
+      const users = getStore(SIGMA_STORAGE.users, {});
 
-      if (!accounts[email]) {
-        setAuthFeedback("Ese correo no está registrado en este dispositivo.");
+      if (!users[email]) {
+        setAuthMsg("No encontramos una cuenta con ese correo.");
         return;
       }
 
-      accounts[email].passwordHash = await hashPassword(newPassword);
-      accounts[email].updatedAt = new Date().toISOString();
-      writeJson(SIGMA_KEYS.accounts, accounts);
+      users[email].passwordHash = await sha256(newPass);
+      setStore(SIGMA_STORAGE.users, users);
 
-      document.getElementById("sigma-rec-new-password").value = "";
-      document.getElementById("sigma-login-email").value = email;
-      document.getElementById("sigma-login-password").value = newPassword;
-      setAuthTab("login");
-      setAuthFeedback("Contraseña actualizada. Ya puedes iniciar sesión.", true);
+      document.getElementById("sigma-in-email").value = email;
+      document.getElementById("sigma-in-password").value = newPass;
+      document.getElementById("sigma-rec-password").value = "";
+      switchAuthTab("login");
+      setAuthMsg("Contraseña actualizada. Ya puedes iniciar sesión.", true);
     });
 
-    document.getElementById("sigma-biometric-register-btn")?.addEventListener("click", registerBiometricOnDevice);
-    document.getElementById("sigma-biometric-login-btn")?.addEventListener("click", loginWithBiometrics);
+    document.getElementById("sigma-btn-bio-register")?.addEventListener("click", registerFingerprint);
+    document.getElementById("sigma-btn-bio-login")?.addEventListener("click", loginWithFingerprint);
 
     document.getElementById("sigma-logout-btn")?.addEventListener("click", () => {
-      localStorage.removeItem(SIGMA_KEYS.session);
-      renderSessionGate();
+      localStorage.removeItem(SIGMA_STORAGE.session);
+      syncScreens();
     });
 
     document.getElementById("sigma-post-image")?.addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       try {
-        sigmaDraftMedia.imageDataUrl = await readFileAsDataUrl(file);
-        renderDraftPreview();
-        setPostFeedback("Foto lista para publicar.", true);
+        draftMedia.imageDataUrl = await readFileDataUrl(file);
+        renderDraftMedia();
+        setPostMsg("Foto cargada.", true);
       } catch (err) {
-        setPostFeedback(err.message || "Error al cargar la foto.");
+        setPostMsg(err.message);
       }
     });
 
@@ -1355,95 +1324,91 @@
       const file = e.target.files?.[0];
       if (!file) return;
       try {
-        sigmaDraftMedia.videoDataUrl = await readFileAsDataUrl(file);
-        renderDraftPreview();
-        setPostFeedback("Video listo para publicar.", true);
+        draftMedia.videoDataUrl = await readFileDataUrl(file);
+        renderDraftMedia();
+        setPostMsg("Video cargado.", true);
       } catch (err) {
-        setPostFeedback(err.message || "Error al cargar el video.");
+        setPostMsg(err.message);
       }
     });
 
-    document.getElementById("sigma-clear-media-btn")?.addEventListener("click", () => {
+    document.getElementById("sigma-clear-media")?.addEventListener("click", () => {
       clearDraftMedia();
-      setPostFeedback("Multimedia limpiada.");
+      setPostMsg("Multimedia quitada.");
     });
 
     document.getElementById("sigma-post-form")?.addEventListener("submit", (e) => {
       e.preventDefault();
-      const textEl = document.getElementById("sigma-post-content");
+      const textEl = document.getElementById("sigma-post-text");
       const text = (textEl?.value || "").trim();
 
-      if (!text && !sigmaDraftMedia.imageDataUrl && !sigmaDraftMedia.videoDataUrl) {
-        setPostFeedback("Escribe un mensaje o selecciona una foto o video antes de publicar.");
+      if (!text && !draftMedia.imageDataUrl && !draftMedia.videoDataUrl) {
+        setPostMsg("Escribe algo o adjunta foto/video para publicar.");
         return;
       }
 
-      const session = readJson(SIGMA_KEYS.session);
-      const authorName = session?.name || SIGMA_FOUNDER_DEFAULTS.name;
-      const authorRole = session?.role || "Fundador";
-
+      const session = getStore(SIGMA_STORAGE.session, null);
       const newPost = {
         id: `post-${Date.now()}`,
-        author: authorName,
-        role: authorRole,
+        author: session?.name || SIGMA_FOUNDER.name,
+        role: session?.role || SIGMA_FOUNDER.role,
         text,
-        imageDataUrl: sigmaDraftMedia.imageDataUrl,
-        videoDataUrl: sigmaDraftMedia.videoDataUrl,
+        imageDataUrl: draftMedia.imageDataUrl,
+        videoDataUrl: draftMedia.videoDataUrl,
         createdAt: new Date().toISOString(),
         reactions: { "🔥": 0, "💪": 0, "👏": 0, "❤️": 0 },
-        userReacted: [],
+        reactedByMe: [],
         shares: 0,
         comments: []
       };
 
-      const posts = readJson(SIGMA_KEYS.posts, []);
-      const saved = writeJson(SIGMA_KEYS.posts, [newPost, ...posts]);
-
-      if (!saved) {
-        setPostFeedback("El archivo multimedia es demasiado pesado para el almacenamiento local del navegador. Prueba con un archivo más ligero.");
+      const posts = getStore(SIGMA_STORAGE.posts, []);
+      if (!setStore(SIGMA_STORAGE.posts, [newPost, ...posts])) {
+        setPostMsg("El archivo es muy pesado para guardar en el navegador.");
         return;
       }
 
       if (textEl) textEl.value = "";
       clearDraftMedia();
       renderFeed();
-      setPostFeedback("Publicación agregada al muro con éxito.", true);
+      setPostMsg("Publicado en el muro.", true);
     });
 
-    const searchToggleBtn = document.getElementById("sigma-search-toggle");
-    const searchPanel = document.getElementById("sigma-search-panel");
-    const searchInput = document.getElementById("sigma-search-input");
+    const toggleBtn = document.getElementById("sigma-search-toggle");
+    const panelEl = document.getElementById("sigma-search-panel");
+    const inputEl = document.getElementById("sigma-search-input");
 
-    searchToggleBtn?.addEventListener("click", () => {
-      const isOpen = searchPanel.classList.toggle("open");
-      searchToggleBtn.classList.toggle("active", isOpen);
-      if (isOpen) {
+    toggleBtn?.addEventListener("click", () => {
+      const open = panelEl.classList.toggle("open");
+      toggleBtn.classList.toggle("active", open);
+      if (open) {
         renderSearchResults();
-        setTimeout(() => searchInput?.focus(), 40);
+        setTimeout(() => inputEl?.focus(), 30);
       }
     });
 
     document.getElementById("sigma-search-close")?.addEventListener("click", () => {
-      searchPanel.classList.remove("open");
-      searchToggleBtn.classList.remove("active");
+      panelEl.classList.remove("open");
+      toggleBtn.classList.remove("active");
     });
 
-    searchInput?.addEventListener("input", renderSearchResults);
+    inputEl?.addEventListener("input", renderSearchResults);
 
     document.querySelectorAll("#sigma-search-filters .sigma-pill").forEach((pill) => {
       pill.addEventListener("click", () => {
         document.querySelectorAll("#sigma-search-filters .sigma-pill").forEach((p) => p.classList.remove("active"));
         pill.classList.add("active");
-        sigmaActiveFilter = pill.dataset.filter || "all";
+        activeSearchFilter = pill.dataset.filter || "all";
         renderSearchResults();
       });
     });
 
-    (async function initSigma() {
-      await ensureAccountsSeed();
-      ensureInitialPosts();
-      renderSessionGate();
-      await checkBiometricsSupport();
+    (async function start() {
+      renderEyeButtons();
+      await seedDefaultUser();
+      seedInitialPosts();
+      syncScreens();
+      await checkBiometrics();
     })();
   </script>
 </body>
