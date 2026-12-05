@@ -67,6 +67,36 @@
       color: var(--accent);
     }
 
+    .sigma-avatar-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      padding: 0;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .sigma-avatar-circle-btn:hover,
+    .sigma-avatar-circle-btn.active {
+      border-color: var(--accent);
+      transform: scale(1.03);
+    }
+
+    .sigma-avatar-circle-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .sigma-header-right {
       display: flex;
       align-items: center;
@@ -95,7 +125,7 @@
       background-color: #2a1d21;
     }
 
-    /* Vista exclusiva de Acceso (antes de la red social) */
+    /* Vista exclusiva de Acceso */
     .sigma-login-screen {
       min-height: calc(100vh - 64px);
       display: flex;
@@ -140,7 +170,7 @@
       color: #ffffff;
     }
 
-    /* Vista principal de la red social (más ancha y espaciosa) */
+    /* Vista principal de la red social */
     main#sigma-social-screen {
       max-width: 1080px;
       margin: 1.5rem auto;
@@ -335,6 +365,168 @@
       color: var(--ok);
     }
 
+    /* Sección de Perfil estilo SF */
+    .sigma-profile-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sigma-profile-hero {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.15rem;
+    }
+
+    .sigma-profile-avatar-wrap {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      flex-shrink: 0;
+    }
+
+    .sigma-profile-avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 999px;
+      background-color: var(--bg-elevated);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 2.1rem;
+    }
+
+    .sigma-profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .sigma-profile-avatar-plus {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: #ffffff;
+      border: 2px solid var(--bg-card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .sigma-profile-stats-block {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .sigma-profile-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      margin-bottom: 0.8rem;
+      text-align: center;
+    }
+
+    .sigma-stat-box {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem 0.4rem;
+    }
+
+    .sigma-stat-num {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .sigma-stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .sigma-profile-bio-block {
+      margin-bottom: 1.15rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sigma-profile-handle {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .sigma-profile-bio {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      white-space: pre-wrap;
+    }
+
+    .sigma-profile-grid-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sigma-profile-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+    }
+
+    .sigma-profile-tile {
+      aspect-ratio: 1 / 1;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 0.5rem;
+      text-align: center;
+    }
+
+    .sigma-profile-tile img,
+    .sigma-profile-tile video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sigma-profile-empty-box {
+      background-color: var(--bg-elevated);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 2rem 1rem;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
     .sigma-media-picker {
       display: flex;
       flex-wrap: wrap;
@@ -418,7 +610,6 @@
       margin-bottom: 0.85rem;
     }
 
-    /* Contadores de reacciones justo debajo del texto/multimedia y encima de los botones */
     .sigma-reactions-row {
       display: flex;
       align-items: center;
@@ -461,7 +652,6 @@
       background-color: #2b1d22;
     }
 
-    /* Menú desplegable de reacciones al pulsar "Reaccionar" */
     .sigma-reaction-picker {
       display: none;
       flex-wrap: wrap;
@@ -549,6 +739,15 @@
         🔍
       </button>
       <div class="sigma-brand">S<span>F</span></div>
+      <button
+        type="button"
+        class="sigma-avatar-circle-btn sigma-hidden"
+        id="sigma-header-profile-btn"
+        title="Abrir mi perfil"
+        aria-label="Abrir mi perfil"
+      >
+        👤
+      </button>
     </div>
 
     <div class="sigma-header-right">
@@ -559,7 +758,7 @@
     </div>
   </header>
 
-  <!-- PANTALLA 1: ACCESO (INICIAR SESIÓN / REGISTRARSE / RECUPERAR CONTRASEÑA) -->
+  <!-- PANTALLA 1: ACCESO -->
   <section class="sigma-login-screen" id="sigma-login-screen">
     <div class="sigma-login-box">
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
@@ -692,7 +891,7 @@
     </div>
   </section>
 
-  <!-- PANTALLA 2: RED SOCIAL PRINCIPAL (SOLO TRAS INICIAR SESIÓN) -->
+  <!-- PANTALLA 2: RED SOCIAL PRINCIPAL -->
   <main id="sigma-social-screen" class="sigma-hidden">
     <section class="sigma-card sigma-search-panel" id="sigma-search-panel">
       <div class="sigma-search-bar">
@@ -715,61 +914,155 @@
       <div class="sigma-results-list" id="sigma-search-results"></div>
     </section>
 
-    <section class="sigma-card" id="sigma-composer-card">
-      <h2>Crear publicación</h2>
-      <form id="sigma-post-form" style="margin-top: 0.75rem;">
-        <div class="sigma-field">
-          <label for="sigma-post-text">¿Qué estás pensando o entrenando hoy?</label>
-          <textarea
-            id="sigma-post-text"
-            placeholder="Escribe una publicación para la comunidad..."
-          ></textarea>
+    <!-- SECCIÓN DE PERFIL (ESTILO SF) -->
+    <section class="sigma-card sigma-hidden" id="sigma-profile-section">
+      <div class="sigma-profile-top-bar">
+        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+          <h2 id="sigma-prof-handle-title">@usuario</h2>
+          <span class="sigma-badge" id="sigma-prof-role-badge">Fundador</span>
         </div>
+        <button type="button" class="sigma-btn secondary" id="sigma-back-to-feed-btn">
+          ← Volver al muro
+        </button>
+      </div>
 
-        <div class="sigma-media-picker">
-          <button type="button" class="sigma-btn secondary" id="sigma-open-camera-btn" title="Abrir cámara">
-            <span>📷</span>
-            <span>Cámara</span>
+      <div class="sigma-profile-hero">
+        <div class="sigma-profile-avatar-wrap">
+          <div class="sigma-profile-avatar" id="sigma-prof-avatar-box">👤</div>
+          <button
+            type="button"
+            class="sigma-profile-avatar-plus"
+            id="sigma-prof-photo-btn"
+            title="Cambiar foto de perfil"
+            aria-label="Cambiar foto de perfil"
+          >
+            +
           </button>
-
-          <button type="button" class="sigma-btn secondary" id="sigma-open-gallery-btn" title="Elegir de la galería">
-            <span>🖼️</span>
-            <span>Galería</span>
-          </button>
-
           <input
-            id="sigma-gallery-input"
             type="file"
-            accept="image/*,video/*"
+            id="sigma-prof-photo-input"
+            accept="image/*"
             class="sigma-hidden"
           />
         </div>
 
-        <div class="sigma-camera-box sigma-hidden" id="sigma-camera-box">
-          <video id="sigma-camera-video" autoplay playsinline muted></video>
-          <div class="sigma-btn-row">
-            <button type="button" class="sigma-btn" id="sigma-take-photo-btn">📸 Tomar foto</button>
-            <button type="button" class="sigma-btn secondary" id="sigma-record-video-btn">🎥 Grabar video</button>
-            <button type="button" class="sigma-btn secondary" id="sigma-close-camera-btn">Cerrar cámara</button>
+        <div class="sigma-profile-stats-block">
+          <div class="sigma-profile-stats">
+            <div class="sigma-stat-box">
+              <div class="sigma-stat-num" id="sigma-stat-posts">0</div>
+              <div class="sigma-stat-label">Publicaciones</div>
+            </div>
+            <div class="sigma-stat-box">
+              <div class="sigma-stat-num" id="sigma-stat-followers">0</div>
+              <div class="sigma-stat-label">Seguidores</div>
+            </div>
+            <div class="sigma-stat-box">
+              <div class="sigma-stat-num" id="sigma-stat-following">0</div>
+              <div class="sigma-stat-label">Siguiendo</div>
+            </div>
           </div>
-          <canvas id="sigma-camera-canvas" class="sigma-hidden"></canvas>
+
+          <div class="sigma-btn-row" style="margin-top: 0;">
+            <button type="button" class="sigma-btn" id="sigma-edit-profile-btn" style="flex: 1; justify-content: center;">
+              Editar perfil
+            </button>
+          </div>
         </div>
+      </div>
 
-        <div class="sigma-draft-preview" id="sigma-draft-preview"></div>
+      <div class="sigma-profile-bio-block">
+        <h3 id="sigma-prof-name" style="font-size: 1.05rem;">Juan Luis Rodríguez</h3>
+        <div class="sigma-profile-handle" id="sigma-prof-username">@juanluis_sf</div>
+        <p class="sigma-profile-bio" id="sigma-prof-bio">Disciplina, fuerza y constancia en SF.</p>
+      </div>
 
+      <!-- Formulario de edición de perfil -->
+      <form id="sigma-profile-edit-form" class="sigma-hidden" style="margin-bottom: 1.25rem;">
+        <div class="sigma-field">
+          <label for="sigma-edit-name">Nombre visible</label>
+          <input id="sigma-edit-name" type="text" required />
+        </div>
+        <div class="sigma-field">
+          <label for="sigma-edit-username">Nombre de usuario</label>
+          <input id="sigma-edit-username" type="text" placeholder="@tu_usuario" required />
+        </div>
+        <div class="sigma-field">
+          <label for="sigma-edit-bio">Descripción / Biografía</label>
+          <textarea id="sigma-edit-bio" placeholder="Cuéntale a la comunidad sobre tu enfoque o entrenamiento..."></textarea>
+        </div>
         <div class="sigma-btn-row">
-          <button type="submit" class="sigma-btn">Publicar</button>
-          <button type="button" class="sigma-btn secondary" id="sigma-clear-media">Quitar multimedia</button>
+          <button type="submit" class="sigma-btn">Guardar perfil</button>
+          <button type="button" class="sigma-btn secondary" id="sigma-cancel-edit-btn">Cancelar</button>
         </div>
-
-        <p class="sigma-feedback" id="sigma-post-msg"></p>
+        <p class="sigma-feedback" id="sigma-profile-msg"></p>
       </form>
+
+      <!-- Cuadrícula de fotos/videos del usuario -->
+      <div class="sigma-profile-grid-header">
+        <h3>Galería del perfil</h3>
+        <span class="sigma-badge" id="sigma-prof-media-count">0 archivos</span>
+      </div>
+      <div id="sigma-profile-media-container"></div>
     </section>
 
-    <section class="sigma-card" id="sigma-feed-section">
-      <h2>Muro</h2>
-      <div class="sigma-feed-list" id="sigma-feed-list"></div>
-    </section>
+    <!-- VISTA DEL MURO -->
+    <div id="sigma-feed-view">
+      <section class="sigma-card" id="sigma-composer-card">
+        <h2>Crear publicación</h2>
+        <form id="sigma-post-form" style="margin-top: 0.75rem;">
+          <div class="sigma-field">
+            <label for="sigma-post-text">¿Qué estás pensando o entrenando hoy?</label>
+            <textarea
+              id="sigma-post-text"
+              placeholder="Escribe una publicación para la comunidad..."
+            ></textarea>
+          </div>
+
+          <div class="sigma-media-picker">
+            <button type="button" class="sigma-btn secondary" id="sigma-open-camera-btn" title="Abrir cámara">
+              <span>📷</span>
+              <span>Cámara</span>
+            </button>
+
+            <button type="button" class="sigma-btn secondary" id="sigma-open-gallery-btn" title="Elegir de la galería">
+              <span>🖼️</span>
+              <span>Galería</span>
+            </button>
+
+            <input
+              id="sigma-gallery-input"
+              type="file"
+              accept="image/*,video/*"
+              class="sigma-hidden"
+            />
+          </div>
+
+          <div class="sigma-camera-box sigma-hidden" id="sigma-camera-box">
+            <video id="sigma-camera-video" autoplay playsinline muted></video>
+            <div class="sigma-btn-row">
+              <button type="button" class="sigma-btn" id="sigma-take-photo-btn">📸 Tomar foto</button>
+              <button type="button" class="sigma-btn secondary" id="sigma-record-video-btn">🎥 Grabar video</button>
+              <button type="button" class="sigma-btn secondary" id="sigma-close-camera-btn">Cerrar cámara</button>
+            </div>
+            <canvas id="sigma-camera-canvas" class="sigma-hidden"></canvas>
+          </div>
+
+          <div class="sigma-draft-preview" id="sigma-draft-preview"></div>
+
+          <div class="sigma-btn-row">
+            <button type="submit" class="sigma-btn">Publicar</button>
+            <button type="button" class="sigma-btn secondary" id="sigma-clear-media">Quitar multimedia</button>
+          </div>
+
+          <p class="sigma-feedback" id="sigma-post-msg"></p>
+        </form>
+      </section>
+
+      <section class="sigma-card" id="sigma-feed-section">
+        <h2>Muro</h2>
+        <div class="sigma-feed-list" id="sigma-feed-list"></div>
+      </section>
+    </div>
   </main>
 
   <script>
@@ -777,6 +1070,8 @@
       email: "Rodriguezcj850@gmail.com",
       password: "Rodriguez0210",
       name: "Juan Luis Rodríguez",
+      username: "@juanluis_sf",
+      bio: "Disciplina, fuerza y constancia en SF.",
       role: "Fundador"
     };
 
@@ -784,7 +1079,8 @@
       users: "sigma_social_users_v1",
       session: "sigma_social_session_v1",
       passkey: "sigma_social_passkey_v1",
-      posts: "sigma_social_posts_v1"
+      posts: "sigma_social_posts_v1",
+      profiles: "sigma_social_profiles_v1"
     };
 
     const REACTION_OPTIONS = [
@@ -795,8 +1091,6 @@
       { emoji: "😂", label: "Me da risa" },
       { emoji: "😡", label: "Me enoja" }
     ];
-
-    const REACTION_EMOJIS = REACTION_OPTIONS.map((r) => r.emoji);
 
     const DIRECTORY_ITEMS = [
       { id: 1, name: "Juan Luis Rodríguez", type: "entrenador", meta: "Fundador · Coach" },
@@ -823,6 +1117,7 @@
     `;
 
     let activeSearchFilter = "all";
+    let activeView = "feed"; // "feed" | "profile"
     let openCommentMap = {};
     let openReactionMenuMap = {};
     let draftMedia = { imageDataUrl: null, videoDataUrl: null };
@@ -867,6 +1162,138 @@
         return `${(num / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
       }
       return `${(num / 1_000_000_000).toFixed(1).replace(/\.0$/, "")}B`;
+    }
+
+    function makeHandleFromName(name) {
+      const clean = (name || "usuario")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "_")
+        .replace(/^_+|_+$/g, "");
+      return `@${clean || "usuario"}`;
+    }
+
+    function getCurrentProfile(session) {
+      if (!session?.email) return null;
+      const profiles = getStore(SIGMA_STORAGE.profiles, {});
+      const key = session.email.toLowerCase();
+      const existing = profiles[key];
+      const baseName = existing?.name || session.name || SIGMA_FOUNDER.name;
+      return {
+        email: key,
+        name: baseName,
+        username: existing?.username || (key === SIGMA_FOUNDER.email.toLowerCase() ? SIGMA_FOUNDER.username : makeHandleFromName(baseName)),
+        role: existing?.role || session.role || "Miembro",
+        bio: existing?.bio || "Disciplina, fuerza y constancia en SF.",
+        avatarDataUrl: existing?.avatarDataUrl || null,
+        followers: Number(existing?.followers) || 0,
+        following: Number(existing?.following) || 0
+      };
+    }
+
+    function saveCurrentProfile(session, patch) {
+      if (!session?.email) return false;
+      const profiles = getStore(SIGMA_STORAGE.profiles, {});
+      const key = session.email.toLowerCase();
+      const current = getCurrentProfile(session);
+      profiles[key] = { ...current, ...patch };
+      const ok = setStore(SIGMA_STORAGE.profiles, profiles);
+      if (ok && patch.name) {
+        setStore(SIGMA_STORAGE.session, { ...session, name: patch.name });
+      }
+      return ok;
+    }
+
+    function syncHeaderAvatar() {
+      const session = getStore(SIGMA_STORAGE.session, null);
+      const btn = document.getElementById("sigma-header-profile-btn");
+      if (!btn) return;
+
+      if (!session?.email) {
+        btn.classList.add("sigma-hidden");
+        btn.classList.remove("active");
+        return;
+      }
+
+      btn.classList.remove("sigma-hidden");
+      btn.classList.toggle("active", activeView === "profile");
+      const prof = getCurrentProfile(session);
+      if (prof?.avatarDataUrl) {
+        btn.innerHTML = `<img src="${prof.avatarDataUrl}" alt="Perfil de ${prof.name}" />`;
+      } else {
+        btn.innerHTML = `👤`;
+      }
+    }
+
+    function renderProfileSection() {
+      const session = getStore(SIGMA_STORAGE.session, null);
+      if (!session?.email) return;
+
+      const prof = getCurrentProfile(session);
+      const posts = getStore(SIGMA_STORAGE.posts, []);
+      const userPosts = posts.filter((p) => (p.author || "").toLowerCase() === (prof.name || "").toLowerCase());
+      const userMediaPosts = userPosts.filter((p) => p.imageDataUrl || p.videoDataUrl);
+
+      document.getElementById("sigma-prof-handle-title").textContent = prof.username;
+      document.getElementById("sigma-prof-role-badge").textContent = prof.role;
+      document.getElementById("sigma-prof-name").textContent = prof.name;
+      document.getElementById("sigma-prof-username").textContent = prof.username;
+      document.getElementById("sigma-prof-bio").textContent = prof.bio;
+
+      document.getElementById("sigma-stat-posts").textContent = formatShortNumber(userPosts.length);
+      document.getElementById("sigma-stat-followers").textContent = formatShortNumber(prof.followers);
+      document.getElementById("sigma-stat-following").textContent = formatShortNumber(prof.following);
+      document.getElementById("sigma-prof-media-count").textContent = `${userMediaPosts.length} archivos`;
+
+      const avatarBox = document.getElementById("sigma-prof-avatar-box");
+      if (avatarBox) {
+        if (prof.avatarDataUrl) {
+          avatarBox.innerHTML = `<img src="${prof.avatarDataUrl}" alt="${prof.name}" />`;
+        } else {
+          avatarBox.textContent = "👤";
+        }
+      }
+
+      const mediaContainer = document.getElementById("sigma-profile-media-container");
+      if (!mediaContainer) return;
+
+      if (!userMediaPosts.length) {
+        mediaContainer.innerHTML = `
+          <div class="sigma-profile-empty-box">
+            <p style="font-weight: 600; color: var(--text-main); margin-bottom: 0.25rem;">Perfil limpio</p>
+            <p style="font-size: 0.88rem;">Aún no has publicado fotos o videos en el muro.</p>
+          </div>
+        `;
+      } else {
+        const tiles = userMediaPosts.map((p) => {
+          if (p.imageDataUrl) {
+            return `<div class="sigma-profile-tile"><img src="${p.imageDataUrl}" alt="Publicación" loading="lazy" /></div>`;
+          }
+          return `<div class="sigma-profile-tile"><video src="${p.videoDataUrl}" muted playsinline></video></div>`;
+        });
+        mediaContainer.innerHTML = `<div class="sigma-profile-grid">${tiles.join("")}</div>`;
+      }
+
+      syncHeaderAvatar();
+    }
+
+    function setActiveView(view) {
+      activeView = view;
+      const profileSec = document.getElementById("sigma-profile-section");
+      const feedView = document.getElementById("sigma-feed-view");
+
+      if (view === "profile") {
+        profileSec?.classList.remove("sigma-hidden");
+        feedView?.classList.add("sigma-hidden");
+        renderProfileSection();
+      } else {
+        profileSec?.classList.add("sigma-hidden");
+        feedView?.classList.remove("sigma-hidden");
+        document.getElementById("sigma-profile-edit-form")?.classList.add("sigma-hidden");
+        renderFeed();
+      }
+      syncHeaderAvatar();
     }
 
     async function sha256(text) {
@@ -927,6 +1354,13 @@
 
     function setPostMsg(msg, ok = false) {
       const el = document.getElementById("sigma-post-msg");
+      if (!el) return;
+      el.textContent = msg;
+      el.className = ok ? "sigma-feedback ok" : "sigma-feedback";
+    }
+
+    function setProfileMsg(msg, ok = false) {
+      const el = document.getElementById("sigma-profile-msg");
       if (!el) return;
       el.textContent = msg;
       el.className = ok ? "sigma-feedback ok" : "sigma-feedback";
@@ -1064,31 +1498,41 @@
       const headerUser = document.getElementById("sigma-header-user");
 
       if (session && session.email) {
+        const prof = getCurrentProfile(session);
         loginScreen?.classList.add("sigma-hidden");
         socialScreen?.classList.remove("sigma-hidden");
         searchBtn?.classList.remove("sigma-hidden");
         logoutBtn?.classList.remove("sigma-hidden");
-        if (headerUser) headerUser.textContent = session.name || session.email;
+        if (headerUser) headerUser.textContent = prof?.name || session.name || session.email;
+        syncHeaderAvatar();
         renderSearchResults();
-        renderFeed();
+        if (activeView === "profile") {
+          renderProfileSection();
+        } else {
+          renderFeed();
+        }
       } else {
+        activeView = "feed";
         stopCameraStream();
         loginScreen?.classList.remove("sigma-hidden");
         socialScreen?.classList.add("sigma-hidden");
         searchBtn?.classList.add("sigma-hidden");
         logoutBtn?.classList.add("sigma-hidden");
+        document.getElementById("sigma-header-profile-btn")?.classList.add("sigma-hidden");
         document.getElementById("sigma-search-panel")?.classList.remove("open");
         if (headerUser) headerUser.textContent = "Iniciar sesión";
       }
     }
 
     function enterApp(user) {
+      const prof = getCurrentProfile(user);
       setStore(SIGMA_STORAGE.session, {
         email: user.email,
-        name: user.name,
-        role: user.role || "Miembro",
+        name: prof?.name || user.name,
+        role: prof?.role || user.role || "Miembro",
         loggedAt: new Date().toISOString()
       });
+      activeView = "feed";
       syncScreens();
     }
 
@@ -1132,7 +1576,7 @@
         const cred = await navigator.credentials.create({
           publicKey: {
             challenge: crypto.getRandomValues(new Uint8Array(32)),
-            rp: { name: "SIGMA FITNESS" },
+            rp: { name: "SF" },
             user: {
               id: new TextEncoder().encode(email),
               name: email,
@@ -1250,7 +1694,8 @@
       const clean = text.trim();
       if (!clean) return;
       const session = getStore(SIGMA_STORAGE.session, null);
-      const author = session?.name || "Usuario";
+      const prof = getCurrentProfile(session);
+      const author = prof?.name || session?.name || "Usuario";
 
       const posts = getStore(SIGMA_STORAGE.posts, []);
       const next = posts.map((p) => {
@@ -1309,7 +1754,6 @@
             mediaHtml.push(`<video src="${post.videoDataUrl}" controls playsinline preload="metadata"></video>`);
           }
 
-          /* Contadores por emoji justo debajo del texto/multimedia y encima de los botones */
           const reactionStatsHtml = REACTION_OPTIONS
             .map((opt) => {
               const count = Number(post.reactions?.[opt.emoji]) || 0;
@@ -1317,7 +1761,6 @@
             })
             .join("");
 
-          /* Opciones desplegables al pulsar "Reaccionar" con el significado de cada emoji */
           const pickerOptionsHtml = REACTION_OPTIONS
             .map((opt) => {
               const mine = Array.isArray(post.reactedByMe) && post.reactedByMe.includes(opt.emoji);
@@ -1456,6 +1899,85 @@
         .join("");
     }
 
+    /* Eventos de Perfil */
+    document.getElementById("sigma-header-profile-btn")?.addEventListener("click", () => {
+      setActiveView(activeView === "profile" ? "feed" : "profile");
+    });
+
+    document.getElementById("sigma-back-to-feed-btn")?.addEventListener("click", () => {
+      setActiveView("feed");
+    });
+
+    document.getElementById("sigma-prof-photo-btn")?.addEventListener("click", () => {
+      document.getElementById("sigma-prof-photo-input")?.click();
+    });
+
+    document.getElementById("sigma-prof-photo-input")?.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const session = getStore(SIGMA_STORAGE.session, null);
+      if (!session?.email) return;
+
+      try {
+        const avatarDataUrl = await readFileDataUrl(file);
+        if (!saveCurrentProfile(session, { avatarDataUrl })) {
+          setProfileMsg("La imagen es muy pesada para guardar aquí.");
+          return;
+        }
+        renderProfileSection();
+        setProfileMsg("Foto de perfil actualizada.", true);
+      } catch (err) {
+        setProfileMsg(err.message);
+      }
+    });
+
+    document.getElementById("sigma-edit-profile-btn")?.addEventListener("click", () => {
+      const session = getStore(SIGMA_STORAGE.session, null);
+      if (!session?.email) return;
+      const prof = getCurrentProfile(session);
+      document.getElementById("sigma-edit-name").value = prof.name;
+      document.getElementById("sigma-edit-username").value = prof.username;
+      document.getElementById("sigma-edit-bio").value = prof.bio;
+      setProfileMsg("");
+      document.getElementById("sigma-profile-edit-form")?.classList.remove("sigma-hidden");
+    });
+
+    document.getElementById("sigma-cancel-edit-btn")?.addEventListener("click", () => {
+      document.getElementById("sigma-profile-edit-form")?.classList.add("sigma-hidden");
+      setProfileMsg("");
+    });
+
+    document.getElementById("sigma-profile-edit-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const session = getStore(SIGMA_STORAGE.session, null);
+      if (!session?.email) return;
+
+      const name = document.getElementById("sigma-edit-name").value.trim();
+      let username = document.getElementById("sigma-edit-username").value.trim();
+      const bio = document.getElementById("sigma-edit-bio").value.trim();
+
+      if (!name) {
+        setProfileMsg("El nombre no puede estar vacío.");
+        return;
+      }
+
+      if (!username) {
+        username = makeHandleFromName(name);
+      } else if (!username.startsWith("@")) {
+        username = `@${username}`;
+      }
+
+      if (!saveCurrentProfile(session, { name, username, bio })) {
+        setProfileMsg("No se pudieron guardar los cambios.");
+        return;
+      }
+
+      document.getElementById("sigma-profile-edit-form")?.classList.add("sigma-hidden");
+      syncScreens();
+      setProfileMsg("Perfil guardado.", true);
+    });
+
+    /* Eventos de Acceso y Muro */
     document.querySelectorAll("[data-toggle-password]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const input = document.getElementById(btn.dataset.togglePassword);
@@ -1578,10 +2100,11 @@
       }
 
       const session = getStore(SIGMA_STORAGE.session, null);
+      const prof = getCurrentProfile(session);
       const newPost = {
         id: `post-${Date.now()}`,
-        author: session?.name || SIGMA_FOUNDER.name,
-        role: session?.role || SIGMA_FOUNDER.role,
+        author: prof?.name || session?.name || SIGMA_FOUNDER.name,
+        role: prof?.role || session?.role || SIGMA_FOUNDER.role,
         text,
         imageDataUrl: draftMedia.imageDataUrl,
         videoDataUrl: draftMedia.videoDataUrl,
