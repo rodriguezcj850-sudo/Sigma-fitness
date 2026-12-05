@@ -391,7 +391,7 @@
     }
 
     .sigma-post-header {
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.55rem;
     }
 
     .sigma-post-author {
@@ -402,37 +402,6 @@
     .sigma-post-meta {
       font-size: 0.82rem;
       color: var(--text-muted);
-    }
-
-    /* Contador de reacciones por encima del contenido del post */
-    .sigma-reactions-above {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin: 0.55rem 0 0.7rem;
-      padding: 0.4rem 0.65rem;
-      border-radius: 8px;
-      background-color: rgba(15, 17, 21, 0.45);
-      border: 1px solid var(--border);
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .sigma-reactions-summary-pills {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      flex-wrap: wrap;
-    }
-
-    .sigma-reaction-stat {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-      font-weight: 600;
-      color: var(--text-main);
     }
 
     .sigma-post-text {
@@ -448,11 +417,29 @@
       margin-bottom: 0.85rem;
     }
 
+    /* Contadores de reacciones justo debajo del texto/multimedia y encima de los botones */
+    .sigma-reactions-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.65rem;
+      font-size: 0.86rem;
+      color: var(--text-main);
+    }
+
+    .sigma-reaction-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-weight: 600;
+    }
+
     .sigma-post-actions {
       display: flex;
       gap: 0.55rem;
       flex-wrap: wrap;
-      padding-top: 0.7rem;
+      padding-top: 0.65rem;
       border-top: 1px solid var(--border);
     }
 
@@ -902,7 +889,7 @@
           id: "post-1",
           author: "Juan Luis Rodríguez",
           role: "Fundador · Coach",
-          text: "Primera publicación en SIGMA FITNESS. Pulsa Reaccionar para desplegar las opciones y mira el contador abreviado arriba.",
+          text: "Primera publicación en SIGMA FITNESS. Pulsa Reaccionar para desplegar las opciones y mira los contadores justo encima de los botones.",
           imageDataUrl: null,
           videoDataUrl: null,
           createdAt: new Date().toISOString(),
@@ -1311,13 +1298,8 @@
             mediaHtml.push(`<video src="${post.videoDataUrl}" controls playsinline preload="metadata"></video>`);
           }
 
-          /* Contador abreviado por encima del post */
-          const totalReactions = REACTION_EMOJIS.reduce(
-            (acc, emoji) => acc + (Number(post.reactions?.[emoji]) || 0),
-            0
-          );
-
-          const topStatsHtml = REACTION_EMOJIS
+          /* Contadores por emoji justo debajo del texto/multimedia y encima de los botones */
+          const reactionStatsHtml = REACTION_EMOJIS
             .map((emoji) => {
               const count = Number(post.reactions?.[emoji]) || 0;
               return `<span class="sigma-reaction-stat">${emoji} ${formatShortNumber(count)}</span>`;
@@ -1358,13 +1340,10 @@
                 <div class="sigma-post-meta">${post.role || "Miembro"}</div>
               </div>
 
-              <div class="sigma-reactions-above">
-                <span>Reacciones: <strong>${formatShortNumber(totalReactions)}</strong></span>
-                <div class="sigma-reactions-summary-pills">${topStatsHtml}</div>
-              </div>
-
               ${post.text ? `<p class="sigma-post-text">${post.text}</p>` : ""}
               ${mediaHtml.length ? `<div class="sigma-post-media">${mediaHtml.join("")}</div>` : ""}
+
+              <div class="sigma-reactions-row">${reactionStatsHtml}</div>
 
               <div class="sigma-post-actions">
                 <button
