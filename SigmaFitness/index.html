@@ -577,6 +577,7 @@
     }
 
     .sigma-post-card {
+      position: relative;
       background-color: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -584,6 +585,10 @@
     }
 
     .sigma-post-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
       margin-bottom: 0.55rem;
     }
 
@@ -595,6 +600,103 @@
     .sigma-post-meta {
       font-size: 0.82rem;
       color: var(--text-muted);
+    }
+
+    /* Menú Kebab (tres puntos) por publicación */
+    .sigma-kebab-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .sigma-kebab-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .sigma-kebab-btn:hover,
+    .sigma-kebab-btn.active {
+      border-color: var(--accent);
+      background-color: #2b1d22;
+    }
+
+    .sigma-kebab-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 40px;
+      z-index: 15;
+      min-width: 185px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.35rem;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .sigma-kebab-menu.open {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .sigma-kebab-item {
+      width: 100%;
+      background: transparent;
+      color: var(--text-main);
+      border: none;
+      border-radius: 7px;
+      padding: 0.5rem 0.65rem;
+      text-align: left;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .sigma-kebab-item:hover {
+      background-color: var(--bg-elevated);
+    }
+
+    .sigma-kebab-item.saved {
+      color: var(--ok);
+    }
+
+    .sigma-kebab-item.danger:hover {
+      background-color: #2b1d22;
+      color: #fca5a5;
+    }
+
+    .sigma-post-edit-box {
+      margin-bottom: 0.85rem;
+      padding: 0.75rem;
+      border-radius: 10px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .sigma-post-edit-box textarea {
+      width: 100%;
+      min-height: 82px;
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem;
+      font-family: inherit;
+      font-size: 0.94rem;
+      resize: vertical;
     }
 
     .sigma-post-text {
@@ -1080,7 +1182,9 @@
       session: "sigma_social_session_v1",
       passkey: "sigma_social_passkey_v1",
       posts: "sigma_social_posts_v1",
-      profiles: "sigma_social_profiles_v1"
+      profiles: "sigma_social_profiles_v1",
+      saved: "sigma_social_saved_posts_v1",
+      reported: "sigma_social_reported_posts_v1"
     };
 
     const REACTION_OPTIONS = [
@@ -1120,6 +1224,8 @@
     let activeView = "feed"; // "feed" | "profile"
     let openCommentMap = {};
     let openReactionMenuMap = {};
+    let openKebabMenuMap = {};
+    let editingPostMap = {};
     let draftMedia = { imageDataUrl: null, videoDataUrl: null };
     let cameraStream = null;
     let mediaRecorder = null;
@@ -1205,6 +1311,15 @@
       return ok;
     }
 
+    function isOwnPost(post, session) {
+      if (!session?.email) return false;
+      const sessionEmail = session.email.toLowerCase();
+      if (post.authorEmail && post.authorEmail.toLowerCase() === sessionEmail) return true;
+      const prof = getCurrentProfile(session);
+      const currentName = (prof?.name || session.name || "").trim().toLowerCase();
+      return Boolean(currentName && (post.author || "").trim().toLowerCase() === currentName);
+    }
+
     function syncHeaderAvatar() {
       const session = getStore(SIGMA_STORAGE.session, null);
       const btn = document.getElementById("sigma-header-profile-btn");
@@ -1232,7 +1347,7 @@
 
       const prof = getCurrentProfile(session);
       const posts = getStore(SIGMA_STORAGE.posts, []);
-      const userPosts = posts.filter((p) => (p.author || "").toLowerCase() === (prof.name || "").toLowerCase());
+      const userPosts = posts.filter((p) => isOwnPost(p, session));
       const userMediaPosts = userPosts.filter((p) => p.imageDataUrl || p.videoDataUrl);
 
       document.getElementById("sigma-prof-handle-title").textContent = prof.username;
@@ -1280,6 +1395,7 @@
 
     function setActiveView(view) {
       activeView = view;
+      openKebabMenuMap = {};
       const profileSec = document.getElementById("sigma-profile-section");
       const feedView = document.getElementById("sigma-feed-view");
 
@@ -1326,8 +1442,9 @@
         {
           id: "post-1",
           author: "Juan Luis Rodríguez",
+          authorEmail: SIGMA_FOUNDER.email.toLowerCase(),
           role: "Fundador · Coach",
-          text: "Primera publicación en SF. Pulsa Reaccionar para desplegar las opciones y mira los contadores justo encima de los botones.",
+          text: "Primera publicación en SF. Usa el menú de tres puntos (⋮) arriba a la derecha para guardar, editar si es tuya o reportar.",
           imageDataUrl: null,
           videoDataUrl: null,
           createdAt: new Date().toISOString(),
@@ -1513,6 +1630,8 @@
         }
       } else {
         activeView = "feed";
+        openKebabMenuMap = {};
+        editingPostMap = {};
         stopCameraStream();
         loginScreen?.classList.remove("sigma-hidden");
         socialScreen?.classList.add("sigma-hidden");
@@ -1668,6 +1787,69 @@
       renderDraftMedia();
     }
 
+    function toggleSavePost(postId) {
+      const saved = getStore(SIGMA_STORAGE.saved, []);
+      const idx = saved.indexOf(postId);
+      let msg = "";
+      if (idx >= 0) {
+        saved.splice(idx, 1);
+        msg = "Publicación quitada de guardados.";
+      } else {
+        saved.push(postId);
+        msg = "Publicación guardada.";
+      }
+      setStore(SIGMA_STORAGE.saved, saved);
+      openKebabMenuMap[postId] = false;
+      renderFeed();
+      setPostMsg(msg, true);
+    }
+
+    function startEditPost(postId) {
+      const posts = getStore(SIGMA_STORAGE.posts, []);
+      const found = posts.find((p) => p.id === postId);
+      const session = getStore(SIGMA_STORAGE.session, null);
+      if (!found || !isOwnPost(found, session)) return;
+
+      openKebabMenuMap[postId] = false;
+      editingPostMap[postId] = found.text || "";
+      renderFeed();
+    }
+
+    function cancelEditPost(postId) {
+      delete editingPostMap[postId];
+      renderFeed();
+    }
+
+    function saveEditedPost(postId, newText) {
+      const clean = newText.trim();
+      const posts = getStore(SIGMA_STORAGE.posts, []);
+      const session = getStore(SIGMA_STORAGE.session, null);
+      const target = posts.find((p) => p.id === postId);
+      if (!target || !isOwnPost(target, session)) return;
+
+      if (!clean && !target.imageDataUrl && !target.videoDataUrl) {
+        setPostMsg("La publicación no puede quedar vacía.");
+        return;
+      }
+
+      const next = posts.map((p) => (p.id === postId ? { ...p, text: clean } : p));
+      setStore(SIGMA_STORAGE.posts, next);
+      delete editingPostMap[postId];
+      renderFeed();
+      setPostMsg("Publicación actualizada.", true);
+    }
+
+    function reportPost(postId) {
+      const reported = getStore(SIGMA_STORAGE.reported, []);
+      if (!reported.includes(postId)) {
+        reported.push(postId);
+        setStore(SIGMA_STORAGE.reported, reported);
+      }
+      openKebabMenuMap[postId] = false;
+      renderFeed();
+      setPostMsg("Publicación reportada. Gracias por avisar.", true);
+    }
+
     function toggleReaction(postId, emoji) {
       const posts = getStore(SIGMA_STORAGE.posts, []);
       const next = posts.map((p) => {
@@ -1738,7 +1920,11 @@
       const container = document.getElementById("sigma-feed-list");
       if (!container) return;
 
+      const session = getStore(SIGMA_STORAGE.session, null);
       const posts = getStore(SIGMA_STORAGE.posts, []);
+      const savedIds = getStore(SIGMA_STORAGE.saved, []);
+      const reportedIds = getStore(SIGMA_STORAGE.reported, []);
+
       if (!posts.length) {
         container.innerHTML = `<p class="sigma-post-meta">No hay publicaciones todavía.</p>`;
         return;
@@ -1753,6 +1939,57 @@
           if (post.videoDataUrl) {
             mediaHtml.push(`<video src="${post.videoDataUrl}" controls playsinline preload="metadata"></video>`);
           }
+
+          const isMine = isOwnPost(post, session);
+          const isSaved = savedIds.includes(post.id);
+          const isReported = reportedIds.includes(post.id);
+          const isKebabOpen = Boolean(openKebabMenuMap[post.id]);
+          const isEditing = Object.prototype.hasOwnProperty.call(editingPostMap, post.id);
+
+          const kebabOptionsHtml = `
+            <button
+              type="button"
+              class="sigma-kebab-item ${isSaved ? "saved" : ""}"
+              data-kebab-save="${post.id}"
+            >
+              <span>${isSaved ? "🔖" : "📑"}</span>
+              <span>${isSaved ? "Guardada" : "Guardar publicación"}</span>
+            </button>
+            ${
+              isMine
+                ? `
+              <button
+                type="button"
+                class="sigma-kebab-item"
+                data-kebab-edit="${post.id}"
+              >
+                <span>✏️</span>
+                <span>Editar publicación</span>
+              </button>
+            `
+                : ""
+            }
+            <button
+              type="button"
+              class="sigma-kebab-item danger"
+              data-kebab-report="${post.id}"
+            >
+              <span>🚩</span>
+              <span>${isReported ? "Reportada" : "Reportar"}</span>
+            </button>
+          `;
+
+          const editBoxHtml = isEditing
+            ? `
+              <div class="sigma-post-edit-box" data-edit-box="${post.id}">
+                <textarea aria-label="Editar publicación">${editingPostMap[post.id]}</textarea>
+                <div class="sigma-btn-row">
+                  <button type="button" class="sigma-btn" data-save-edit="${post.id}">Guardar cambios</button>
+                  <button type="button" class="sigma-btn secondary" data-cancel-edit="${post.id}">Cancelar</button>
+                </div>
+              </div>
+            `
+            : "";
 
           const reactionStatsHtml = REACTION_OPTIONS
             .map((opt) => {
@@ -1790,11 +2027,29 @@
           return `
             <article class="sigma-post-card">
               <div class="sigma-post-header">
-                <div class="sigma-post-author">${post.author}</div>
-                <div class="sigma-post-meta">${post.role || "Miembro"}</div>
+                <div>
+                  <div class="sigma-post-author">${post.author}</div>
+                  <div class="sigma-post-meta">${post.role || "Miembro"}</div>
+                </div>
+
+                <div class="sigma-kebab-wrap">
+                  <button
+                    type="button"
+                    class="sigma-kebab-btn ${isKebabOpen ? "active" : ""}"
+                    data-toggle-kebab="${post.id}"
+                    title="Opciones de publicación"
+                    aria-label="Opciones de publicación"
+                  >
+                    ⋮
+                  </button>
+                  <div class="sigma-kebab-menu ${isKebabOpen ? "open" : ""}">
+                    ${kebabOptionsHtml}
+                  </div>
+                </div>
               </div>
 
-              ${post.text ? `<p class="sigma-post-text">${post.text}</p>` : ""}
+              ${editBoxHtml}
+              ${!isEditing && post.text ? `<p class="sigma-post-text">${post.text}</p>` : ""}
               ${mediaHtml.length ? `<div class="sigma-post-media">${mediaHtml.join("")}</div>` : ""}
 
               <div class="sigma-reactions-row">${reactionStatsHtml}</div>
@@ -1831,6 +2086,50 @@
         })
         .join("");
 
+      container.querySelectorAll("[data-toggle-kebab]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.toggleKebab;
+          const nextState = !openKebabMenuMap[id];
+          openKebabMenuMap = {};
+          if (nextState) openKebabMenuMap[id] = true;
+          renderFeed();
+        });
+      });
+
+      container.querySelectorAll("[data-kebab-save]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleSavePost(btn.dataset.kebabSave);
+        });
+      });
+
+      container.querySelectorAll("[data-kebab-edit]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          startEditPost(btn.dataset.kebabEdit);
+        });
+      });
+
+      container.querySelectorAll("[data-kebab-report]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          reportPost(btn.dataset.kebabReport);
+        });
+      });
+
+      container.querySelectorAll("[data-save-edit]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.saveEdit;
+          const box = container.querySelector(`[data-edit-box="${id}"] textarea`);
+          saveEditedPost(id, box ? box.value : "");
+        });
+      });
+
+      container.querySelectorAll("[data-cancel-edit]").forEach((btn) => {
+        btn.addEventListener("click", () => cancelEditPost(btn.dataset.cancelEdit));
+      });
+
       container.querySelectorAll("[data-toggle-reactions]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const id = btn.dataset.toggleReactions;
@@ -1865,6 +2164,13 @@
         btn.addEventListener("click", () => sharePost(btn.dataset.shareId));
       });
     }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".sigma-kebab-wrap") && Object.keys(openKebabMenuMap).length > 0) {
+        openKebabMenuMap = {};
+        if (activeView === "feed") renderFeed();
+      }
+    });
 
     function renderSearchResults() {
       const q = (document.getElementById("sigma-search-input")?.value || "").trim().toLowerCase();
@@ -2104,6 +2410,7 @@
       const newPost = {
         id: `post-${Date.now()}`,
         author: prof?.name || session?.name || SIGMA_FOUNDER.name,
+        authorEmail: (session?.email || SIGMA_FOUNDER.email).toLowerCase(),
         role: prof?.role || session?.role || SIGMA_FOUNDER.role,
         text,
         imageDataUrl: draftMedia.imageDataUrl,
