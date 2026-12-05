@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIGMA FITNESS — Comunidad y Entrenamiento</title>
+  <title>SF — Comunidad y Entrenamiento</title>
   <style>
     :root {
       --bg-main: #0f1115;
@@ -56,10 +56,11 @@
     }
 
     .sigma-brand {
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 800;
-      letter-spacing: 0.06em;
-      color: var(--text-main);
+      letter-spacing: 0.05em;
+      color: #ffffff;
+      line-height: 1;
     }
 
     .sigma-brand span {
@@ -547,7 +548,7 @@
       >
         🔍
       </button>
-      <div class="sigma-brand">SIGMA <span>FITNESS</span></div>
+      <div class="sigma-brand">S<span>F</span></div>
     </div>
 
     <div class="sigma-header-right">
@@ -562,7 +563,7 @@
   <section class="sigma-login-screen" id="sigma-login-screen">
     <div class="sigma-login-box">
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
-        <h1 style="font-size: 1.35rem;">SIGMA FITNESS</h1>
+        <h1 style="font-size: 1.35rem;">S<span style="color: var(--accent);">F</span></h1>
         <span class="sigma-badge" id="sigma-biometric-badge">Biometría...</span>
       </div>
 
@@ -899,7 +900,7 @@
           id: "post-1",
           author: "Juan Luis Rodríguez",
           role: "Fundador · Coach",
-          text: "Primera publicación en SIGMA FITNESS. Pulsa Reaccionar para desplegar las opciones y mira los contadores justo encima de los botones.",
+          text: "Primera publicación en SF. Pulsa Reaccionar para desplegar las opciones y mira los contadores justo encima de los botones.",
           imageDataUrl: null,
           videoDataUrl: null,
           createdAt: new Date().toISOString(),
@@ -1274,13 +1275,13 @@
       );
       setStore(SIGMA_STORAGE.posts, next);
 
-      const summary = `${found.author} en SIGMA FITNESS: ${found.text || "Publicación"}`;
+      const summary = `${found.author} en SF: ${found.text || "Publicación"}`;
       if (navigator.clipboard?.writeText) {
         navigator.clipboard.writeText(summary).catch(() => {});
       }
       if (navigator.share) {
         try {
-          await navigator.share({ title: "SIGMA FITNESS", text: summary, url: window.location.href });
+          await navigator.share({ title: "SF", text: summary, url: window.location.href });
         } catch {}
       }
 
