@@ -375,6 +375,89 @@
       line-height: 1.15;
     }
 
+    /* Selector de métodos de pago en SF Pro */
+    .sigma-pay-methods-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+    }
+
+    @media (max-width: 600px) {
+      .sigma-pay-methods-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sigma-pay-method-btn {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .sigma-pay-method-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .sigma-pay-method-btn.active {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .sigma-pay-method-btn strong {
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    .sigma-pay-method-btn span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .sigma-pay-details-box {
+      margin-top: 0.85rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 0.95rem;
+    }
+
+    .sigma-pay-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sigma-pay-row:last-child {
+      border-bottom: none;
+    }
+
+    .sigma-pay-copy-btn {
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.28rem 0.6rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .sigma-pay-copy-btn:hover {
+      border-color: var(--accent);
+    }
+
     .sigma-diet-plan-box {
       margin-top: 1rem;
       background-color: var(--bg-elevated);
@@ -1496,7 +1579,7 @@
       </div>
 
       <p class="sigma-post-meta" style="margin-bottom: 0.6rem;">
-        Elige el ciclo de tu suscripción. Al confirmar el pago se activan de inmediato las pestañas exclusivas de <strong>Dietas</strong> y <strong>IA Comidas</strong>.
+        Elige el ciclo de tu suscripción y selecciona tu método de pago (<strong>Pago Móvil</strong> o <strong>USDT</strong>). Al confirmar el pago se activan de inmediato las pestañas exclusivas de <strong>Dietas</strong> y <strong>IA Comidas</strong>.
       </p>
 
       <div class="sigma-filter-pills" id="sigma-plan-tabs" style="margin-top: 0; margin-bottom: 0.75rem;">
@@ -2039,6 +2122,26 @@
 
     const SIGMA_SUPPORT_EMAIL = "sigmaf.group@gmail.com";
 
+    const PAYMENT_METHODS_CONFIG = {
+      pagoMovil: {
+        id: "pagomovil",
+        label: "Pago Móvil",
+        subtitle: "Venezuela · Revisión personal",
+        bank: "0191 (BNC)",
+        idNumber: "29588380",
+        phone: "04145574866",
+        note: "Realiza el Pago Móvil y guarda o envía tu referencia. Queda sujeto a revisión personal antes de activar o confirmar."
+      },
+      usdt: {
+        id: "usdt",
+        label: "USDT (Binance)",
+        subtitle: "Dólares digitales · Base automatizable",
+        address: "0x86559EAF32b40bBfa58dCBC12400D1FB3BA29286",
+        network: "Red EVM compatible (ej. BEP20 / Polygon — verifica siempre antes de enviar)",
+        note: "Envía el monto en USDT a la dirección de Binance indicada. Estructura lista para conectarse a validación automática."
+      }
+    };
+
     const SIGMA_STORAGE = {
       users: "sigma_social_users_v1",
       session: "sigma_social_session_v1",
@@ -2054,6 +2157,7 @@
       supportLog: "sigma_social_support_log_v1",
       activeRoutine: "sigma_social_active_routine_v1",
       proSub: "sigma_social_pro_sub_v1",
+      paymentOrders: "sigma_social_payment_orders_v1",
       dietProfile: "sigma_social_diet_profile_v1",
       mealLogs: "sigma_social_meal_logs_v1",
       verifications: "sigma_social_verifications_v1"
@@ -2311,6 +2415,7 @@
     let activeSearchFilter = "all";
     let activeRoutineCat = "all";
     let activePlanTab = "monthly";
+    let activePaymentMethod = "pagomovil";
     let activeView = "feed";
     let activeThreadId = CHAT_CONTACTS[0].id;
     let openCommentMap = {};
@@ -2486,6 +2591,93 @@
       }
     }
 
+    function renderPaymentMethodBox(plan) {
+      const pm = PAYMENT_METHODS_CONFIG.pagoMovil;
+      const usdt = PAYMENT_METHODS_CONFIG.usdt;
+      const isPm = activePaymentMethod === "pagomovil";
+
+      const detailsHtml = isPm
+        ? `
+          <div class="sigma-pay-row">
+            <div>
+              <div class="sigma-post-meta">Banco</div>
+              <strong>${pm.bank}</strong>
+            </div>
+            <button type="button" class="sigma-pay-copy-btn" data-copy-val="${pm.bank}">Copiar</button>
+          </div>
+          <div class="sigma-pay-row">
+            <div>
+              <div class="sigma-post-meta">Cédula / RIF</div>
+              <strong>${pm.idNumber}</strong>
+            </div>
+            <button type="button" class="sigma-pay-copy-btn" data-copy-val="${pm.idNumber}">Copiar</button>
+          </div>
+          <div class="sigma-pay-row">
+            <div>
+              <div class="sigma-post-meta">Teléfono</div>
+              <strong>${pm.phone}</strong>
+            </div>
+            <button type="button" class="sigma-pay-copy-btn" data-copy-val="${pm.phone}">Copiar</button>
+          </div>
+          <div class="sigma-pay-row">
+            <div>
+              <div class="sigma-post-meta">Monto de referencia (${plan.title})</div>
+              <strong>${plan.price}</strong>
+            </div>
+          </div>
+          <p class="sigma-post-meta" style="margin-top: 0.55rem; color: var(--text-secondary);">${pm.note}</p>
+        `
+        : `
+          <div class="sigma-pay-row">
+            <div style="min-width: 0; flex: 1;">
+              <div class="sigma-post-meta">Dirección USDT (Binance)</div>
+              <strong style="word-break: break-all; font-size: 0.88rem;">${usdt.address}</strong>
+            </div>
+            <button type="button" class="sigma-pay-copy-btn" data-copy-val="${usdt.address}">Copiar</button>
+          </div>
+          <div class="sigma-pay-row">
+            <div>
+              <div class="sigma-post-meta">Red sugerida</div>
+              <strong style="font-size: 0.86rem;">${usdt.network}</strong>
+            </div>
+          </div>
+          <div class="sigma-pay-row">
+            <div>
+              <div class="sigma-post-meta">Monto a enviar (${plan.title})</div>
+              <strong>${plan.price} USDT</strong>
+            </div>
+          </div>
+          <p class="sigma-post-meta" style="margin-top: 0.55rem; color: var(--text-secondary);">${usdt.note}</p>
+        `;
+
+      return `
+        <div style="margin-top: 0.85rem;">
+          <div class="sigma-post-meta" style="font-weight: 700; color: var(--text-main);">Método de pago</div>
+          <div class="sigma-pay-methods-grid">
+            <button
+              type="button"
+              class="sigma-pay-method-btn ${isPm ? "active" : ""}"
+              data-select-pay-method="pagomovil"
+            >
+              <strong>${pm.label}</strong>
+              <span>${pm.subtitle}</span>
+            </button>
+            <button
+              type="button"
+              class="sigma-pay-method-btn ${!isPm ? "active" : ""}"
+              data-select-pay-method="usdt"
+            >
+              <strong>${usdt.label}</strong>
+              <span>${usdt.subtitle}</span>
+            </button>
+          </div>
+          <div class="sigma-pay-details-box">
+            ${detailsHtml}
+          </div>
+        </div>
+      `;
+    }
+
     function renderProPlansSection() {
       if (!hasActiveSession()) return;
 
@@ -2512,23 +2704,65 @@
             <ul class="sigma-exercise-list">
               ${plan.perks.map((p) => `<li>${p}</li>`).join("")}
             </ul>
+            ${renderPaymentMethodBox(plan)}
           </div>
-          <div class="sigma-btn-row" style="margin-top: 0.5rem;">
+          <div class="sigma-btn-row" style="margin-top: 0.75rem;">
             <button type="button" class="sigma-btn" id="sigma-activate-plan-btn">
-              👑 Confirmar pago y activar (${plan.price})
+              👑 Confirmar pago (${activePaymentMethod === "pagomovil" ? "Pago Móvil" : "USDT"}) · ${plan.price}
             </button>
           </div>
         </article>
       `;
 
+      box.querySelectorAll("[data-select-pay-method]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activePaymentMethod = btn.dataset.selectPayMethod || "pagomovil";
+          renderProPlansSection();
+        });
+      });
+
+      box.querySelectorAll("[data-copy-val]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const val = btn.dataset.copyVal || "";
+          try {
+            if (navigator.clipboard?.writeText) {
+              await navigator.clipboard.writeText(val);
+            }
+            const prev = btn.textContent;
+            btn.textContent = "Copiado";
+            setTimeout(() => {
+              btn.textContent = prev;
+            }, 1300);
+          } catch {}
+        });
+      });
+
       document.getElementById("sigma-activate-plan-btn")?.addEventListener("click", async () => {
         const session = getStore(SIGMA_STORAGE.session, null);
         if (!session?.email) return;
+
+        const methodLabel = activePaymentMethod === "pagomovil" ? "Pago Móvil" : "USDT (Binance)";
+        const orders = getStore(SIGMA_STORAGE.paymentOrders, []);
+        orders.unshift({
+          id: `pay-${Date.now()}`,
+          planKey: plan.key,
+          planTitle: plan.title,
+          price: plan.price,
+          method: activePaymentMethod,
+          methodLabel,
+          status: activePaymentMethod === "pagomovil" ? "pending_manual_review" : "pending_automation",
+          userEmail: session.email,
+          createdAt: new Date().toISOString()
+        });
+        setStore(SIGMA_STORAGE.paymentOrders, orders.slice(0, 25));
+
         setStore(SIGMA_STORAGE.proSub, {
           active: true,
           planKey: plan.key,
           planTitle: plan.title,
           price: plan.price,
+          paymentMethod: activePaymentMethod,
+          paymentMethodLabel: methodLabel,
           userEmail: session.email,
           activatedAt: new Date().toISOString()
         });
@@ -2537,7 +2771,7 @@
         renderProPlansSection();
         const msgEl = document.getElementById("sigma-pro-msg");
         if (msgEl) {
-          msgEl.textContent = `¡${plan.title} (${plan.price}) activado! Ya están disponibles las pestañas Dietas e IA Comidas.`;
+          msgEl.textContent = `¡${plan.title} (${plan.price}) registrado vía ${methodLabel}! Ya están disponibles las pestañas Dietas e IA Comidas.`;
           msgEl.className = "sigma-feedback ok";
         }
       });
