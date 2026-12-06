@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SF — Comunidad y Entrenamiento</title>
+  <meta name="theme-color" content="#b91c1c" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>Sigma Fitness — Comunidad y Entrenamiento</title>
   <style>
     :root {
       --bg-main: #0f1115;
@@ -66,6 +68,18 @@
     }
 
     .sigma-brand span {
+      color: var(--accent);
+    }
+
+    .sigma-login-logo {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .sigma-login-logo span {
       color: var(--accent);
     }
 
@@ -380,10 +394,10 @@
       color: var(--ok);
     }
 
-    /* Sección de Mensajes SF (estilo mensajería moderna al estilo carmesí/oscuro) */
+    /* Sección de Mensajes SF */
     .sigma-chat-shell {
       display: grid;
-      grid-template-columns: 320px 1fr;
+      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
       gap: 1rem;
       margin-top: 0.85rem;
       min-height: 490px;
@@ -391,7 +405,7 @@
 
     @media (max-width: 780px) {
       .sigma-chat-shell {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         min-height: auto;
       }
     }
@@ -406,10 +420,15 @@
       gap: 0.5rem;
       max-height: 540px;
       overflow-y: auto;
+      overflow-x: hidden;
+      min-width: 0;
     }
 
     .sigma-thread-btn {
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
       background-color: var(--bg-card);
       color: #ffffff;
       border: 1px solid var(--border);
@@ -447,11 +466,14 @@
     }
 
     .sigma-thread-info {
+      display: block;
       min-width: 0;
       flex: 1;
+      overflow: hidden;
     }
 
     .sigma-thread-name {
+      display: block;
       font-weight: 700;
       font-size: 0.92rem;
       color: #ffffff;
@@ -461,6 +483,7 @@
     }
 
     .sigma-thread-sub {
+      display: block;
       font-size: 0.78rem;
       color: var(--text-muted);
       white-space: nowrap;
@@ -476,6 +499,7 @@
       flex-direction: column;
       overflow: hidden;
       min-height: 460px;
+      min-width: 0;
     }
 
     .sigma-chat-room-header {
@@ -542,6 +566,7 @@
 
     .sigma-chat-input-bar input {
       flex: 1;
+      min-width: 0;
       background-color: var(--bg-elevated);
       color: #ffffff;
       border: 1px solid var(--border);
@@ -789,7 +814,6 @@
       color: var(--text-muted);
     }
 
-    /* Menú Kebab (tres puntos) por publicación */
     .sigma-kebab-wrap {
       position: relative;
       flex-shrink: 0;
@@ -1028,7 +1052,7 @@
       >
         🔍
       </button>
-      <div class="sigma-brand">S<span>F</span></div>
+      <div class="sigma-brand sigma-hidden" id="sigma-header-sf-brand">S<span>F</span></div>
       <button
         type="button"
         class="sigma-avatar-circle-btn sigma-hidden"
@@ -1061,7 +1085,7 @@
   <section class="sigma-login-screen" id="sigma-login-screen">
     <div class="sigma-login-box">
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
-        <h1 style="font-size: 1.35rem;">S<span style="color: var(--accent);">F</span></h1>
+        <h1 class="sigma-login-logo">Sigma<span>Fitness</span></h1>
         <span class="sigma-badge" id="sigma-biometric-badge">Biometría...</span>
       </div>
 
@@ -1308,7 +1332,6 @@
         <p class="sigma-profile-bio" id="sigma-prof-bio">Disciplina, fuerza y constancia en SF.</p>
       </div>
 
-      <!-- Formulario de edición de perfil -->
       <form id="sigma-profile-edit-form" class="sigma-hidden" style="margin-bottom: 1.25rem;">
         <div class="sigma-field">
           <label for="sigma-edit-name">Nombre visible</label>
@@ -1329,7 +1352,6 @@
         <p class="sigma-feedback" id="sigma-profile-msg"></p>
       </form>
 
-      <!-- Cuadrícula de fotos/videos del usuario -->
       <div class="sigma-profile-grid-header">
         <h3>Galería del perfil</h3>
         <span class="sigma-badge" id="sigma-prof-media-count">0 archivos</span>
@@ -1496,7 +1518,7 @@
     `;
 
     let activeSearchFilter = "all";
-    let activeView = "feed"; // "feed" | "profile" | "messages"
+    let activeView = "feed";
     let activeThreadId = CHAT_CONTACTS[0].id;
     let openCommentMap = {};
     let openReactionMenuMap = {};
@@ -1683,6 +1705,7 @@
             type="button"
             class="sigma-thread-btn ${isSel ? "active" : ""}"
             data-select-thread="${contact.id}"
+            title="${contact.name}"
           >
             <span class="sigma-thread-avatar">${contact.icon}</span>
             <span class="sigma-thread-info">
@@ -1695,11 +1718,11 @@
       threadsBox.innerHTML = threadItemsHtml.join("");
 
       headerBox.innerHTML = `
-        <div style="display: flex; align-items: center; gap: 0.6rem;">
+        <div style="display: flex; align-items: center; gap: 0.6rem; min-width: 0; flex: 1;">
           <span class="sigma-thread-avatar">${currentContact.icon}</span>
-          <div>
-            <div class="sigma-post-author">${currentContact.name}</div>
-            <div class="sigma-post-meta">${currentContact.status}</div>
+          <div style="min-width: 0;">
+            <div class="sigma-post-author" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${currentContact.name}</div>
+            <div class="sigma-post-meta" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${currentContact.status}</div>
           </div>
         </div>
         <span class="sigma-crypto-pill">🔒 cifrado</span>
@@ -1788,30 +1811,34 @@
       return Boolean(currentName && (post.author || "").trim().toLowerCase() === currentName);
     }
 
-    function syncHeaderAvatar() {
+    function syncHeaderControls() {
       const session = getStore(SIGMA_STORAGE.session, null);
+      const sfBrand = document.getElementById("sigma-header-sf-brand");
       const btn = document.getElementById("sigma-header-profile-btn");
       const msgBtn = document.getElementById("sigma-header-messages-btn");
-      if (!btn) return;
 
       if (!session?.email) {
-        btn.classList.add("sigma-hidden");
-        btn.classList.remove("active");
+        sfBrand?.classList.add("sigma-hidden");
+        btn?.classList.add("sigma-hidden");
+        btn?.classList.remove("active");
         msgBtn?.classList.add("sigma-hidden");
         msgBtn?.classList.remove("active");
         return;
       }
 
-      btn.classList.remove("sigma-hidden");
-      btn.classList.toggle("active", activeView === "profile");
+      sfBrand?.classList.toggle("sigma-hidden", activeView !== "feed");
+      btn?.classList.remove("sigma-hidden");
+      btn?.classList.toggle("active", activeView === "profile");
       msgBtn?.classList.remove("sigma-hidden");
       msgBtn?.classList.toggle("active", activeView === "messages");
 
       const prof = getCurrentProfile(session);
-      if (prof?.avatarDataUrl) {
-        btn.innerHTML = `<img src="${prof.avatarDataUrl}" alt="Perfil de ${prof.name}" />`;
-      } else {
-        btn.innerHTML = `👤`;
+      if (btn) {
+        if (prof?.avatarDataUrl) {
+          btn.innerHTML = `<img src="${prof.avatarDataUrl}" alt="Perfil de ${prof.name}" />`;
+        } else {
+          btn.innerHTML = `👤`;
+        }
       }
     }
 
@@ -1864,7 +1891,7 @@
         mediaContainer.innerHTML = `<div class="sigma-profile-grid">${tiles.join("")}</div>`;
       }
 
-      syncHeaderAvatar();
+      syncHeaderControls();
     }
 
     async function setActiveView(view) {
@@ -1890,7 +1917,7 @@
         document.getElementById("sigma-profile-edit-form")?.classList.add("sigma-hidden");
         renderFeed();
       }
-      syncHeaderAvatar();
+      syncHeaderControls();
     }
 
     async function sha256(text) {
@@ -2102,7 +2129,7 @@
         searchBtn?.classList.remove("sigma-hidden");
         logoutBtn?.classList.remove("sigma-hidden");
         if (headerUser) headerUser.textContent = prof?.name || session.name || session.email;
-        syncHeaderAvatar();
+        syncHeaderControls();
         renderSearchResults();
         if (activeView === "profile") {
           renderProfileSection();
@@ -2121,8 +2148,7 @@
         socialScreen?.classList.add("sigma-hidden");
         searchBtn?.classList.add("sigma-hidden");
         logoutBtn?.classList.add("sigma-hidden");
-        document.getElementById("sigma-header-profile-btn")?.classList.add("sigma-hidden");
-        document.getElementById("sigma-header-messages-btn")?.classList.add("sigma-hidden");
+        syncHeaderControls();
         document.getElementById("sigma-search-panel")?.classList.remove("open");
         if (headerUser) headerUser.textContent = "Iniciar sesión";
       }
@@ -2180,7 +2206,7 @@
         const cred = await navigator.credentials.create({
           publicKey: {
             challenge: crypto.getRandomValues(new Uint8Array(32)),
-            rp: { name: "SF" },
+            rp: { name: "Sigma Fitness" },
             user: {
               id: new TextEncoder().encode(email),
               name: email,
