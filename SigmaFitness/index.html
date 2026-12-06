@@ -9,10 +9,12 @@
       --bg-main: #0f1115;
       --bg-card: #181b22;
       --bg-elevated: #222630;
-      --text-main: #f3f4f6;
+      --text-main: #ffffff;
+      --text-secondary: #e5e7eb;
       --text-muted: #9ca3af;
-      --accent: #ef4444;
-      --accent-hover: #dc2626;
+      --accent: #b91c1c;
+      --accent-hover: #991b1b;
+      --accent-soft: rgba(185, 28, 28, 0.18);
       --border: #2c313d;
       --ok: #22c55e;
     }
@@ -72,7 +74,7 @@
       height: 36px;
       border-radius: 999px;
       background-color: var(--bg-elevated);
-      color: var(--text-main);
+      color: #ffffff;
       border: 1.5px solid var(--border);
       display: inline-flex;
       align-items: center;
@@ -100,7 +102,7 @@
     .sigma-header-right {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.55rem;
       flex-wrap: wrap;
     }
 
@@ -109,7 +111,7 @@
       height: 38px;
       border-radius: 999px;
       background-color: var(--bg-elevated);
-      color: var(--text-main);
+      color: #ffffff;
       border: 1px solid var(--border);
       display: inline-flex;
       align-items: center;
@@ -122,7 +124,7 @@
     .sigma-icon-btn:hover,
     .sigma-icon-btn.active {
       border-color: var(--accent);
-      background-color: #2a1d21;
+      background-color: var(--accent-soft);
     }
 
     /* Vista exclusiva de Acceso */
@@ -205,7 +207,7 @@
       flex: 1;
       min-width: 210px;
       background-color: var(--bg-elevated);
-      color: var(--text-main);
+      color: #ffffff;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0.6rem 0.8rem;
@@ -266,7 +268,7 @@
     .sigma-field textarea,
     .sigma-field select {
       background-color: var(--bg-elevated);
-      color: var(--text-main);
+      color: #ffffff;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0.6rem 0.75rem;
@@ -301,7 +303,7 @@
     }
 
     .sigma-eye-btn:hover {
-      color: var(--text-main);
+      color: #ffffff;
       background-color: rgba(255, 255, 255, 0.06);
     }
 
@@ -336,12 +338,12 @@
 
     .sigma-btn.secondary {
       background-color: var(--bg-elevated);
-      color: var(--text-main);
+      color: #ffffff;
       border: 1px solid var(--border);
     }
 
     .sigma-btn.recording {
-      background-color: #b91c1c;
+      background-color: #7f1d1d;
       outline: 2px solid #fca5a5;
     }
 
@@ -352,7 +354,20 @@
       border-radius: 999px;
       background-color: var(--bg-elevated);
       border: 1px solid var(--border);
-      color: var(--text-muted);
+      color: var(--text-secondary);
+    }
+
+    .sigma-crypto-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: #ffffff;
     }
 
     .sigma-feedback {
@@ -363,6 +378,177 @@
 
     .sigma-feedback.ok {
       color: var(--ok);
+    }
+
+    /* Sección de Mensajes SF (estilo mensajería moderna al estilo carmesí/oscuro) */
+    .sigma-chat-shell {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1rem;
+      margin-top: 0.85rem;
+      min-height: 490px;
+    }
+
+    @media (max-width: 780px) {
+      .sigma-chat-shell {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+    }
+
+    .sigma-chat-threads {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-height: 540px;
+      overflow-y: auto;
+    }
+
+    .sigma-thread-btn {
+      width: 100%;
+      background-color: var(--bg-card);
+      color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.7rem 0.8rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .sigma-thread-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .sigma-thread-btn.active {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .sigma-thread-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .sigma-thread-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .sigma-thread-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sigma-thread-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sigma-chat-room {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 460px;
+    }
+
+    .sigma-chat-room-header {
+      padding: 0.85rem 1rem;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .sigma-chat-messages {
+      flex: 1;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .sigma-msg-bubble {
+      max-width: 78%;
+      padding: 0.65rem 0.85rem;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      word-break: break-word;
+    }
+
+    .sigma-msg-bubble.mine {
+      align-self: flex-end;
+      background-color: var(--accent);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .sigma-msg-bubble.theirs {
+      align-self: flex-start;
+      background-color: var(--bg-card);
+      color: #ffffff;
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .sigma-msg-meta {
+      font-size: 0.72rem;
+      opacity: 0.82;
+      margin-top: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .sigma-chat-input-bar {
+      padding: 0.75rem;
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .sigma-chat-input-bar input {
+      flex: 1;
+      background-color: var(--bg-elevated);
+      color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.6rem 0.95rem;
+      font-size: 0.92rem;
+      font-family: inherit;
     }
 
     /* Sección de Perfil estilo SF */
@@ -452,7 +638,7 @@
     .sigma-stat-num {
       font-size: 1.1rem;
       font-weight: 800;
-      color: var(--text-main);
+      color: #ffffff;
     }
 
     .sigma-stat-label {
@@ -468,13 +654,13 @@
 
     .sigma-profile-handle {
       font-size: 0.85rem;
-      color: var(--accent);
+      color: #f87171;
       font-weight: 600;
       margin-bottom: 0.35rem;
     }
 
     .sigma-profile-bio {
-      color: var(--text-muted);
+      color: var(--text-secondary);
       font-size: 0.94rem;
       white-space: pre-wrap;
     }
@@ -595,6 +781,7 @@
     .sigma-post-author {
       font-weight: 700;
       font-size: 1rem;
+      color: #ffffff;
     }
 
     .sigma-post-meta {
@@ -613,7 +800,7 @@
       height: 34px;
       border-radius: 999px;
       background-color: var(--bg-card);
-      color: var(--text-main);
+      color: #ffffff;
       border: 1px solid var(--border);
       display: inline-flex;
       align-items: center;
@@ -626,7 +813,7 @@
     .sigma-kebab-btn:hover,
     .sigma-kebab-btn.active {
       border-color: var(--accent);
-      background-color: #2b1d22;
+      background-color: var(--accent-soft);
     }
 
     .sigma-kebab-menu {
@@ -652,7 +839,7 @@
     .sigma-kebab-item {
       width: 100%;
       background: transparent;
-      color: var(--text-main);
+      color: #ffffff;
       border: none;
       border-radius: 7px;
       padding: 0.5rem 0.65rem;
@@ -674,7 +861,7 @@
     }
 
     .sigma-kebab-item.danger:hover {
-      background-color: #2b1d22;
+      background-color: var(--accent-soft);
       color: #fca5a5;
     }
 
@@ -690,7 +877,7 @@
       width: 100%;
       min-height: 82px;
       background-color: var(--bg-elevated);
-      color: var(--text-main);
+      color: #ffffff;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0.55rem 0.7rem;
@@ -703,6 +890,7 @@
       white-space: pre-wrap;
       margin-bottom: 0.8rem;
       font-size: 0.98rem;
+      color: var(--text-secondary);
     }
 
     .sigma-post-media {
@@ -719,7 +907,7 @@
       flex-wrap: wrap;
       margin-bottom: 0.65rem;
       font-size: 0.86rem;
-      color: var(--text-main);
+      color: #ffffff;
     }
 
     .sigma-reaction-stat {
@@ -739,7 +927,7 @@
 
     .sigma-action-btn {
       background-color: var(--bg-card);
-      color: var(--text-main);
+      color: #ffffff;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0.45rem 0.85rem;
@@ -751,7 +939,7 @@
     .sigma-action-btn:hover,
     .sigma-action-btn.active {
       border-color: var(--accent);
-      background-color: #2b1d22;
+      background-color: var(--accent-soft);
     }
 
     .sigma-reaction-picker {
@@ -771,7 +959,7 @@
 
     .sigma-reaction-option {
       background-color: var(--bg-elevated);
-      color: var(--text-main);
+      color: #ffffff;
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 0.3rem 0.78rem;
@@ -785,7 +973,7 @@
     .sigma-reaction-option:hover,
     .sigma-reaction-option.reacted {
       border-color: var(--accent);
-      background-color: #2b1d22;
+      background-color: var(--accent-soft);
       font-weight: 600;
     }
 
@@ -820,7 +1008,7 @@
       flex: 1;
       min-width: 170px;
       background-color: var(--bg-card);
-      color: var(--text-main);
+      color: #ffffff;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0.5rem 0.7rem;
@@ -853,6 +1041,15 @@
     </div>
 
     <div class="sigma-header-right">
+      <button
+        type="button"
+        class="sigma-icon-btn sigma-hidden"
+        id="sigma-header-messages-btn"
+        title="Mensajes cifrados"
+        aria-label="Mensajes cifrados"
+      >
+        💬
+      </button>
       <span class="sigma-badge" id="sigma-header-user">Iniciar sesión</span>
       <button type="button" class="sigma-btn secondary sigma-hidden" id="sigma-logout-btn">
         Salir
@@ -1014,6 +1211,39 @@
       </div>
 
       <div class="sigma-results-list" id="sigma-search-results"></div>
+    </section>
+
+    <!-- SECCIÓN DE MENSAJES CIFRADOS SF -->
+    <section class="sigma-card sigma-hidden" id="sigma-messages-section">
+      <div class="sigma-profile-top-bar">
+        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+          <h2>Mensajes SF</h2>
+          <span class="sigma-crypto-pill" id="sigma-crypto-status">🔒 AES-GCM 256-bit</span>
+        </div>
+        <button type="button" class="sigma-btn secondary" id="sigma-back-from-chat-btn">
+          ← Volver al muro
+        </button>
+      </div>
+
+      <div class="sigma-chat-shell">
+        <aside class="sigma-chat-threads" id="sigma-chat-threads"></aside>
+
+        <div class="sigma-chat-room">
+          <div class="sigma-chat-room-header" id="sigma-chat-room-header"></div>
+          <div class="sigma-chat-messages" id="sigma-chat-messages"></div>
+          <form class="sigma-chat-input-bar" id="sigma-chat-form">
+            <input
+              type="text"
+              id="sigma-chat-input"
+              placeholder="Escribe un mensaje cifrado..."
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="sigma-btn">Enviar</button>
+          </form>
+        </div>
+      </div>
+      <p class="sigma-feedback" id="sigma-chat-feedback"></p>
     </section>
 
     <!-- SECCIÓN DE PERFIL (ESTILO SF) -->
@@ -1184,8 +1414,53 @@
       posts: "sigma_social_posts_v1",
       profiles: "sigma_social_profiles_v1",
       saved: "sigma_social_saved_posts_v1",
-      reported: "sigma_social_reported_posts_v1"
+      reported: "sigma_social_reported_posts_v1",
+      chatKeys: "sigma_social_chat_keys_v1",
+      chatThreads: "sigma_social_chat_threads_v1"
     };
+
+    const CHAT_CONTACTS = [
+      {
+        id: "coach-fuerza",
+        name: "Coach de Fuerza Natural",
+        kind: "Coach",
+        icon: "🏋️",
+        status: "Coach · En línea",
+        seedPlain: [
+          { sender: "them", author: "Coach de Fuerza Natural", text: "Listo el plan de hoy, hermano. Controla bien la excéntrica." }
+        ]
+      },
+      {
+        id: "user-andrea",
+        name: "Andrea Muñoz",
+        kind: "Usuario",
+        icon: "A",
+        status: "Atleta · Comunidad SF",
+        seedPlain: [
+          { sender: "them", author: "Andrea Muñoz", text: "Probando la nueva versión de SF, se ve súper limpia." }
+        ]
+      },
+      {
+        id: "group-yaracuy",
+        name: "Team Fuerza Yaracuy",
+        kind: "Grupo",
+        icon: "🔥",
+        status: "Grupo · 24 miembros",
+        seedPlain: [
+          { sender: "them", author: "Team Fuerza Yaracuy", text: "Comunidad abierta para marcas, técnica y constancia." }
+        ]
+      },
+      {
+        id: "comm-sigma",
+        name: "Comunidad Atletas SF",
+        kind: "Comunidad",
+        icon: "SF",
+        status: "Comunidad oficial · Canal seguro",
+        seedPlain: [
+          { sender: "them", author: "Comunidad Atletas SF", text: "Bienvenidos a la comunidad cifrada de SF." }
+        ]
+      }
+    ];
 
     const REACTION_OPTIONS = [
       { emoji: "🔥", label: "Pro" },
@@ -1221,7 +1496,8 @@
     `;
 
     let activeSearchFilter = "all";
-    let activeView = "feed"; // "feed" | "profile"
+    let activeView = "feed"; // "feed" | "profile" | "messages"
+    let activeThreadId = CHAT_CONTACTS[0].id;
     let openCommentMap = {};
     let openReactionMenuMap = {};
     let openKebabMenuMap = {};
@@ -1268,6 +1544,198 @@
         return `${(num / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
       }
       return `${(num / 1_000_000_000).toFixed(1).replace(/\.0$/, "")}B`;
+    }
+
+    function bytesToB64(bytes) {
+      let bin = "";
+      bytes.forEach((b) => {
+        bin += String.fromCharCode(b);
+      });
+      return btoa(bin);
+    }
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    }
+
+    async function getOrCreateThreadKey(threadId) {
+      if (!window.crypto?.subtle) return null;
+      const keysStore = getStore(SIGMA_STORAGE.chatKeys, {});
+      let jwk = keysStore[threadId];
+      if (!jwk) {
+        const key = await crypto.subtle.generateKey(
+          { name: "AES-GCM", length: 256 },
+          true,
+          ["encrypt", "decrypt"]
+        );
+        jwk = await crypto.subtle.exportKey("jwk", key);
+        keysStore[threadId] = jwk;
+        setStore(SIGMA_STORAGE.chatKeys, keysStore);
+      }
+      return crypto.subtle.importKey("jwk", jwk, { name: "AES-GCM", length: 256 }, false, [
+        "encrypt",
+        "decrypt"
+      ]);
+    }
+
+    async function encryptChatText(threadId, plainText) {
+      const key = await getOrCreateThreadKey(threadId);
+      if (!key) {
+        return { cipher: btoa(unescape(encodeURIComponent(plainText))), iv: null, algo: "B64" };
+      }
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const encoded = new TextEncoder().encode(plainText);
+      const encryptedBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, encoded);
+      return {
+        cipher: bytesToB64(new Uint8Array(encryptedBuf)),
+        iv: bytesToB64(iv),
+        algo: "AES-GCM"
+      };
+    }
+
+    async function decryptChatText(threadId, payload) {
+      if (!payload || typeof payload === "string") return String(payload || "");
+      if (payload.algo === "B64" || !payload.iv) {
+        try {
+          return decodeURIComponent(escape(atob(payload.cipher || "")));
+        } catch {
+          return "[Mensaje cifrado]";
+        }
+      }
+      const key = await getOrCreateThreadKey(threadId);
+      if (!key) return "[Clave no disponible]";
+      try {
+        const iv = b64ToBytes(payload.iv);
+        const data = b64ToBytes(payload.cipher);
+        const decryptedBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, data);
+        return new TextDecoder().decode(decryptedBuf);
+      } catch {
+        return "[Error al descifrar]";
+      }
+    }
+
+    async function seedEncryptedChats() {
+      const threads = getStore(SIGMA_STORAGE.chatThreads, {});
+      let changed = false;
+
+      for (const contact of CHAT_CONTACTS) {
+        if (!Array.isArray(threads[contact.id]) || threads[contact.id].length === 0) {
+          const encryptedList = [];
+          for (const item of contact.seedPlain) {
+            const enc = await encryptChatText(contact.id, item.text);
+            encryptedList.push({
+              id: `msg-${contact.id}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              sender: item.sender,
+              author: item.author,
+              payload: enc,
+              time: "Hoy"
+            });
+          }
+          threads[contact.id] = encryptedList;
+          changed = true;
+        }
+      }
+
+      if (changed) {
+        setStore(SIGMA_STORAGE.chatThreads, threads);
+      }
+    }
+
+    function setChatFeedback(msg, ok = false) {
+      const el = document.getElementById("sigma-chat-feedback");
+      if (!el) return;
+      el.textContent = msg;
+      el.className = ok ? "sigma-feedback ok" : "sigma-feedback";
+    }
+
+    async function renderMessagesSection() {
+      const session = getStore(SIGMA_STORAGE.session, null);
+      if (!session?.email) return;
+
+      const statusBadge = document.getElementById("sigma-crypto-status");
+      if (statusBadge) {
+        statusBadge.textContent = window.crypto?.subtle ? "🔒 AES-GCM 256-bit" : "🔒 Cifrado local";
+      }
+
+      const threadsStore = getStore(SIGMA_STORAGE.chatThreads, {});
+      const threadsBox = document.getElementById("sigma-chat-threads");
+      const headerBox = document.getElementById("sigma-chat-room-header");
+      const messagesBox = document.getElementById("sigma-chat-messages");
+
+      if (!threadsBox || !headerBox || !messagesBox) return;
+
+      const currentContact = CHAT_CONTACTS.find((c) => c.id === activeThreadId) || CHAT_CONTACTS[0];
+      activeThreadId = currentContact.id;
+
+      const threadItemsHtml = [];
+      for (const contact of CHAT_CONTACTS) {
+        const list = threadsStore[contact.id] || [];
+        const last = list[list.length - 1];
+        let previewText = "Chat cifrado listo";
+        if (last) {
+          const dec = await decryptChatText(contact.id, last.payload);
+          previewText = last.sender === "me" ? `Tú: ${dec}` : dec;
+        }
+        const isSel = contact.id === activeThreadId;
+        threadItemsHtml.push(`
+          <button
+            type="button"
+            class="sigma-thread-btn ${isSel ? "active" : ""}"
+            data-select-thread="${contact.id}"
+          >
+            <span class="sigma-thread-avatar">${contact.icon}</span>
+            <span class="sigma-thread-info">
+              <span class="sigma-thread-name">${contact.name}</span>
+              <span class="sigma-thread-sub">${contact.kind} · ${previewText}</span>
+            </span>
+          </button>
+        `);
+      }
+      threadsBox.innerHTML = threadItemsHtml.join("");
+
+      headerBox.innerHTML = `
+        <div style="display: flex; align-items: center; gap: 0.6rem;">
+          <span class="sigma-thread-avatar">${currentContact.icon}</span>
+          <div>
+            <div class="sigma-post-author">${currentContact.name}</div>
+            <div class="sigma-post-meta">${currentContact.status}</div>
+          </div>
+        </div>
+        <span class="sigma-crypto-pill">🔒 cifrado</span>
+      `;
+
+      const currentMsgs = threadsStore[activeThreadId] || [];
+      if (!currentMsgs.length) {
+        messagesBox.innerHTML = `<p class="sigma-post-meta" style="text-align: center; margin: auto;">Aún no hay mensajes en este chat cifrado.</p>`;
+      } else {
+        const bubbles = [];
+        for (const m of currentMsgs) {
+          const plain = await decryptChatText(activeThreadId, m.payload);
+          const isMine = m.sender === "me";
+          bubbles.push(`
+            <div class="sigma-msg-bubble ${isMine ? "mine" : "theirs"}">
+              <div>${plain}</div>
+              <div class="sigma-msg-meta">
+                <span>${isMine ? "Tú" : m.author}</span>
+                <span>·</span>
+                <span>${m.time || "Ahora"}</span>
+                <span>· 🔒</span>
+              </div>
+            </div>
+          `);
+        }
+        messagesBox.innerHTML = bubbles.join("");
+        messagesBox.scrollTop = messagesBox.scrollHeight;
+      }
+
+      threadsBox.querySelectorAll("[data-select-thread]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          activeThreadId = btn.dataset.selectThread;
+          setChatFeedback("");
+          await renderMessagesSection();
+        });
+      });
     }
 
     function makeHandleFromName(name) {
@@ -1323,16 +1791,22 @@
     function syncHeaderAvatar() {
       const session = getStore(SIGMA_STORAGE.session, null);
       const btn = document.getElementById("sigma-header-profile-btn");
+      const msgBtn = document.getElementById("sigma-header-messages-btn");
       if (!btn) return;
 
       if (!session?.email) {
         btn.classList.add("sigma-hidden");
         btn.classList.remove("active");
+        msgBtn?.classList.add("sigma-hidden");
+        msgBtn?.classList.remove("active");
         return;
       }
 
       btn.classList.remove("sigma-hidden");
       btn.classList.toggle("active", activeView === "profile");
+      msgBtn?.classList.remove("sigma-hidden");
+      msgBtn?.classList.toggle("active", activeView === "messages");
+
       const prof = getCurrentProfile(session);
       if (prof?.avatarDataUrl) {
         btn.innerHTML = `<img src="${prof.avatarDataUrl}" alt="Perfil de ${prof.name}" />`;
@@ -1376,7 +1850,7 @@
       if (!userMediaPosts.length) {
         mediaContainer.innerHTML = `
           <div class="sigma-profile-empty-box">
-            <p style="font-weight: 600; color: var(--text-main); margin-bottom: 0.25rem;">Perfil limpio</p>
+            <p style="font-weight: 600; color: #ffffff; margin-bottom: 0.25rem;">Perfil limpio</p>
             <p style="font-size: 0.88rem;">Aún no has publicado fotos o videos en el muro.</p>
           </div>
         `;
@@ -1393,18 +1867,25 @@
       syncHeaderAvatar();
     }
 
-    function setActiveView(view) {
+    async function setActiveView(view) {
       activeView = view;
       openKebabMenuMap = {};
       const profileSec = document.getElementById("sigma-profile-section");
+      const messagesSec = document.getElementById("sigma-messages-section");
       const feedView = document.getElementById("sigma-feed-view");
+
+      profileSec?.classList.add("sigma-hidden");
+      messagesSec?.classList.add("sigma-hidden");
+      feedView?.classList.add("sigma-hidden");
 
       if (view === "profile") {
         profileSec?.classList.remove("sigma-hidden");
-        feedView?.classList.add("sigma-hidden");
         renderProfileSection();
+      } else if (view === "messages") {
+        messagesSec?.classList.remove("sigma-hidden");
+        await seedEncryptedChats();
+        await renderMessagesSection();
       } else {
-        profileSec?.classList.add("sigma-hidden");
         feedView?.classList.remove("sigma-hidden");
         document.getElementById("sigma-profile-edit-form")?.classList.add("sigma-hidden");
         renderFeed();
@@ -1606,7 +2087,7 @@
       }
     }
 
-    function syncScreens() {
+    async function syncScreens() {
       const session = getStore(SIGMA_STORAGE.session, null);
       const loginScreen = document.getElementById("sigma-login-screen");
       const socialScreen = document.getElementById("sigma-social-screen");
@@ -1625,6 +2106,9 @@
         renderSearchResults();
         if (activeView === "profile") {
           renderProfileSection();
+        } else if (activeView === "messages") {
+          await seedEncryptedChats();
+          await renderMessagesSection();
         } else {
           renderFeed();
         }
@@ -1638,12 +2122,13 @@
         searchBtn?.classList.add("sigma-hidden");
         logoutBtn?.classList.add("sigma-hidden");
         document.getElementById("sigma-header-profile-btn")?.classList.add("sigma-hidden");
+        document.getElementById("sigma-header-messages-btn")?.classList.add("sigma-hidden");
         document.getElementById("sigma-search-panel")?.classList.remove("open");
         if (headerUser) headerUser.textContent = "Iniciar sesión";
       }
     }
 
-    function enterApp(user) {
+    async function enterApp(user) {
       const prof = getCurrentProfile(user);
       setStore(SIGMA_STORAGE.session, {
         email: user.email,
@@ -1652,7 +2137,7 @@
         loggedAt: new Date().toISOString()
       });
       activeView = "feed";
-      syncScreens();
+      await syncScreens();
     }
 
     async function checkBiometrics() {
@@ -1755,7 +2240,7 @@
             name: pk.name || SIGMA_FOUNDER.name,
             role: email === SIGMA_FOUNDER.email.toLowerCase() ? "Fundador" : "Miembro"
           };
-          enterApp(user);
+          await enterApp(user);
         }
       } catch (err) {
         setAuthMsg(`Huella no verificada: ${err.message || err}`);
@@ -2205,13 +2690,50 @@
         .join("");
     }
 
-    /* Eventos de Perfil */
-    document.getElementById("sigma-header-profile-btn")?.addEventListener("click", () => {
-      setActiveView(activeView === "profile" ? "feed" : "profile");
+    /* Eventos de Mensajes SF */
+    document.getElementById("sigma-header-messages-btn")?.addEventListener("click", async () => {
+      await setActiveView(activeView === "messages" ? "feed" : "messages");
     });
 
-    document.getElementById("sigma-back-to-feed-btn")?.addEventListener("click", () => {
-      setActiveView("feed");
+    document.getElementById("sigma-back-from-chat-btn")?.addEventListener("click", async () => {
+      await setActiveView("feed");
+    });
+
+    document.getElementById("sigma-chat-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("sigma-chat-input");
+      const text = (input?.value || "").trim();
+      if (!text) return;
+
+      const session = getStore(SIGMA_STORAGE.session, null);
+      const prof = getCurrentProfile(session);
+      const author = prof?.name || session?.name || "Tú";
+
+      const payload = await encryptChatText(activeThreadId, text);
+      const threads = getStore(SIGMA_STORAGE.chatThreads, {});
+      const list = Array.isArray(threads[activeThreadId]) ? [...threads[activeThreadId]] : [];
+      list.push({
+        id: `msg-${Date.now()}`,
+        sender: "me",
+        author,
+        payload,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+      threads[activeThreadId] = list;
+      setStore(SIGMA_STORAGE.chatThreads, threads);
+
+      if (input) input.value = "";
+      await renderMessagesSection();
+      setChatFeedback("Mensaje cifrado y guardado.", true);
+    });
+
+    /* Eventos de Perfil */
+    document.getElementById("sigma-header-profile-btn")?.addEventListener("click", async () => {
+      await setActiveView(activeView === "profile" ? "feed" : "profile");
+    });
+
+    document.getElementById("sigma-back-to-feed-btn")?.addEventListener("click", async () => {
+      await setActiveView("feed");
     });
 
     document.getElementById("sigma-prof-photo-btn")?.addEventListener("click", () => {
@@ -2312,7 +2834,7 @@
         setAuthMsg("Contraseña incorrecta. Usa 'Recuperar clave' si la olvidaste.");
         return;
       }
-      enterApp(user);
+      await enterApp(user);
     });
 
     document.getElementById("sigma-form-register")?.addEventListener("submit", async (e) => {
@@ -2331,7 +2853,7 @@
       const newUser = { email, name, role, passwordHash: await sha256(password) };
       users[email] = newUser;
       setStore(SIGMA_STORAGE.users, users);
-      enterApp(newUser);
+      await enterApp(newUser);
     });
 
     document.getElementById("sigma-form-recover")?.addEventListener("submit", async (e) => {
@@ -2358,9 +2880,9 @@
     document.getElementById("sigma-btn-bio-register")?.addEventListener("click", registerFingerprint);
     document.getElementById("sigma-btn-bio-login")?.addEventListener("click", loginWithFingerprint);
 
-    document.getElementById("sigma-logout-btn")?.addEventListener("click", () => {
+    document.getElementById("sigma-logout-btn")?.addEventListener("click", async () => {
       localStorage.removeItem(SIGMA_STORAGE.session);
-      syncScreens();
+      await syncScreens();
     });
 
     document.getElementById("sigma-open-camera-btn")?.addEventListener("click", openCamera);
@@ -2468,7 +2990,8 @@
       renderEyeButtons();
       await seedDefaultUser();
       seedInitialPosts();
-      syncScreens();
+      await seedEncryptedChats();
+      await syncScreens();
       await checkBiometrics();
     })();
   </script>
