@@ -237,6 +237,24 @@
       color: #ffffff;
     }
 
+    .sigma-remember-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .sigma-remember-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
     /* Vista principal de la red social */
     main#sigma-social-screen {
       max-width: 1080px;
@@ -1328,7 +1346,7 @@
           <input
             id="sigma-in-email"
             type="email"
-            value="Rodriguezcj850@gmail.com"
+            placeholder="Escribe tu correo electrónico"
             autocomplete="email"
             required
           />
@@ -1339,7 +1357,7 @@
             <input
               id="sigma-in-password"
               type="password"
-              value="Rodriguez0210"
+              placeholder="Escribe tu contraseña"
               autocomplete="current-password"
               required
             />
@@ -1352,6 +1370,10 @@
             ></button>
           </div>
         </div>
+        <label class="sigma-remember-row" for="sigma-remember-login">
+          <input type="checkbox" id="sigma-remember-login" />
+          <span>Recordar inicio de sesión</span>
+        </label>
         <div class="sigma-btn-row">
           <button type="submit" class="sigma-btn" style="flex: 1; justify-content: center;">Iniciar sesión</button>
         </div>
@@ -1406,7 +1428,7 @@
           <input
             id="sigma-rec-email"
             type="email"
-            value="Rodriguezcj850@gmail.com"
+            placeholder="Escribe tu correo registrado"
             required
           />
         </div>
@@ -2020,6 +2042,7 @@
     const SIGMA_STORAGE = {
       users: "sigma_social_users_v1",
       session: "sigma_social_session_v1",
+      rememberLogin: "sigma_social_remember_login_v1",
       passkey: "sigma_social_passkey_v1",
       posts: "sigma_social_posts_v1",
       profiles: "sigma_social_profiles_v1",
@@ -2305,6 +2328,40 @@
     function hasActiveSession() {
       const session = getStore(SIGMA_STORAGE.session, null);
       return Boolean(session && session.email);
+    }
+
+    function applyRememberedLoginState() {
+      const emailInput = document.getElementById("sigma-in-email");
+      const passInput = document.getElementById("sigma-in-password");
+      const recEmailInput = document.getElementById("sigma-rec-email");
+      const rememberCheck = document.getElementById("sigma-remember-login");
+      const saved = getStore(SIGMA_STORAGE.rememberLogin, null);
+
+      if (saved && saved.enabled && saved.email) {
+        if (rememberCheck) rememberCheck.checked = true;
+        if (emailInput) emailInput.value = saved.email;
+        if (recEmailInput) recEmailInput.value = saved.email;
+      } else {
+        if (rememberCheck) rememberCheck.checked = false;
+        if (emailInput) emailInput.value = "";
+        if (recEmailInput) recEmailInput.value = "";
+      }
+      if (passInput) {
+        passInput.value = "";
+        passInput.type = "password";
+      }
+      renderEyeButtons();
+    }
+
+    function updateRememberedLogin(email, enabled) {
+      if (enabled && email) {
+        setStore(SIGMA_STORAGE.rememberLogin, {
+          enabled: true,
+          email: email.trim().toLowerCase()
+        });
+      } else {
+        localStorage.removeItem(SIGMA_STORAGE.rememberLogin);
+      }
     }
 
     function getVerificationData(email) {
@@ -3568,6 +3625,7 @@
         editingPostMap = {};
         stopCameraStream();
         stopAiCamera();
+        applyRememberedLoginState();
         loginScreen?.classList.remove("sigma-hidden");
         socialScreen?.classList.add("sigma-hidden");
         searchBtn?.classList.add("sigma-hidden");
@@ -3577,7 +3635,7 @@
       }
     }
 
-    async function enterApp(user) {
+    async function enterApp(user, rememberChoice) {
       const prof = getCurrentProfile(user);
       setStore(SIGMA_STORAGE.session, {
         email: user.email,
@@ -3585,6 +3643,9 @@
         role: prof?.role || user.role || "Miembro",
         loggedAt: new Date().toISOString()
       });
+      if (typeof rememberChoice === "boolean") {
+        updateRememberedLogin(user.email, rememberChoice);
+      }
       activeView = "feed";
       await syncScreens();
     }
@@ -3612,9 +3673,13 @@
     }
 
     async function registerFingerprint() {
-      const email = (document.getElementById("sigma-in-email").value || SIGMA_FOUNDER.email).trim().toLowerCase();
+      const email = (document.getElementById("sigma-in-email").value || "").trim().toLowerCase();
+      if (!email) {
+        setAuthMsg("Escribe primero tu correo electrónico para vincular la huella.");
+        return;
+      }
       const users = getStore(SIGMA_STORAGE.users, {});
-      const name = users[email]?.name || SIGMA_FOUNDER.name;
+      const name = users[email]?.name || email.split("@")[0];
 
       if (!window.isSecureContext) {
         setAuthMsg("La huella del dispositivo funciona al abrir la app en HTTPS o localhost.");
@@ -3667,7 +3732,7 @@
         setAuthMsg("El acceso por huella requiere HTTPS o localhost.");
         return;
       }
-      if (!pk?.id) {
+      if (!pk?.id || !pk?.email) {
         setAuthMsg("Primero presiona 'Vincular huella' en este dispositivo.");
         return;
       }
@@ -3683,13 +3748,14 @@
         });
 
         if (assertion) {
-          const email = (pk.email || SIGMA_FOUNDER.email).toLowerCase();
+          const email = pk.email.toLowerCase();
           const user = users[email] || {
             email,
-            name: pk.name || SIGMA_FOUNDER.name,
+            name: pk.name || email.split("@")[0],
             role: email === SIGMA_FOUNDER.email.toLowerCase() ? "Fundador" : "Miembro"
           };
-          await enterApp(user);
+          const remember = Boolean(document.getElementById("sigma-remember-login")?.checked);
+          await enterApp(user, remember);
         }
       } catch (err) {
         setAuthMsg(`Huella no verificada: ${err.message || err}`);
@@ -4549,10 +4615,21 @@
       btn.addEventListener("click", () => switchAuthTab(btn.dataset.tab));
     });
 
+    document.getElementById("sigma-remember-login")?.addEventListener("change", (e) => {
+      const checked = Boolean(e.target.checked);
+      const emailVal = (document.getElementById("sigma-in-email")?.value || "").trim().toLowerCase();
+      if (!checked) {
+        updateRememberedLogin("", false);
+      } else if (emailVal) {
+        updateRememberedLogin(emailVal, true);
+      }
+    });
+
     document.getElementById("sigma-form-login")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = document.getElementById("sigma-in-email").value.trim().toLowerCase();
       const password = document.getElementById("sigma-in-password").value;
+      const remember = Boolean(document.getElementById("sigma-remember-login")?.checked);
       const users = getStore(SIGMA_STORAGE.users, {});
       const user = users[email];
 
@@ -4564,7 +4641,7 @@
         setAuthMsg("Contraseña incorrecta. Usa 'Recuperar clave' si la olvidaste.");
         return;
       }
-      await enterApp(user);
+      await enterApp(user, remember);
     });
 
     document.getElementById("sigma-form-register")?.addEventListener("submit", async (e) => {
@@ -4583,7 +4660,7 @@
       const newUser = { email, name, role, passwordHash: await sha256(password) };
       users[email] = newUser;
       setStore(SIGMA_STORAGE.users, users);
-      await enterApp(newUser);
+      await enterApp(newUser, false);
     });
 
     document.getElementById("sigma-form-recover")?.addEventListener("submit", async (e) => {
@@ -4600,8 +4677,10 @@
       users[email].passwordHash = await sha256(newPass);
       setStore(SIGMA_STORAGE.users, users);
 
-      document.getElementById("sigma-in-email").value = email;
-      document.getElementById("sigma-in-password").value = newPass;
+      const savedRemember = getStore(SIGMA_STORAGE.rememberLogin, null);
+      const shouldFill = Boolean(savedRemember?.enabled);
+      document.getElementById("sigma-in-email").value = shouldFill ? email : "";
+      document.getElementById("sigma-in-password").value = "";
       document.getElementById("sigma-rec-password").value = "";
       switchAuthTab("login");
       setAuthMsg("Contraseña actualizada. Ya puedes iniciar sesión.", true);
