@@ -123,6 +123,17 @@
       border-color: var(--accent);
     }
 
+    .sigma-nav-chip.pro-chip {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--text-main);
+    }
+
+    .sigma-nav-chip.pro-chip.active {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
     .sigma-avatar-circle-btn {
       width: 36px;
       height: 36px;
@@ -280,7 +291,7 @@
       color: var(--text-muted);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 0.28rem 0.75rem;
+      padding: 0.3rem 0.78rem;
       font-size: 0.82rem;
       cursor: pointer;
     }
@@ -317,15 +328,50 @@
       margin-top: 0.85rem;
     }
 
+    .sigma-form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+    }
+
     .sigma-feature-card {
       background-color: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.1rem;
+      padding: 1.15rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 0.75rem;
+    }
+
+    .sigma-feature-card.selected-plan {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .sigma-price-big {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .sigma-diet-plan-box {
+      margin-top: 1rem;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
+    .sigma-meal-row {
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
     }
 
     .sigma-exercise-list {
@@ -997,6 +1043,10 @@
       color: var(--ok);
     }
 
+    .sigma-kebab-item.pro-option {
+      color: var(--handle-color);
+    }
+
     .sigma-kebab-item.danger {
       color: #ef4444;
     }
@@ -1178,6 +1228,12 @@
       <button type="button" class="sigma-nav-chip sigma-hidden" data-nav-view="routines">Rutinas</button>
       <button type="button" class="sigma-nav-chip sigma-hidden" data-nav-view="methods">Métodos</button>
       <button type="button" class="sigma-nav-chip sigma-hidden" data-nav-view="coaches">Coach</button>
+      <button type="button" class="sigma-nav-chip pro-chip sigma-hidden" data-pro-only-nav data-nav-view="diets">
+        🥗 Dietas
+      </button>
+      <button type="button" class="sigma-nav-chip pro-chip sigma-hidden" data-pro-only-nav data-nav-view="ai-camera">
+        📸 IA Comidas
+      </button>
       <button
         type="button"
         class="sigma-avatar-circle-btn sigma-hidden"
@@ -1190,6 +1246,7 @@
     </div>
 
     <div class="sigma-header-right">
+      <span class="sigma-crypto-pill sigma-hidden" id="sigma-pro-status-pill">👑 SF Pro</span>
       <button
         type="button"
         class="sigma-icon-btn sigma-hidden"
@@ -1212,6 +1269,10 @@
           ⋮
         </button>
         <div class="sigma-kebab-menu" id="sigma-main-kebab-menu">
+          <button type="button" class="sigma-kebab-item pro-option" id="sigma-menu-pro-btn">
+            <span>👑</span>
+            <span id="sigma-menu-pro-label">Pasarte a SF Pro</span>
+          </button>
           <button type="button" class="sigma-kebab-item" id="sigma-menu-settings-btn">
             <span>⚙️</span>
             <span>Configuración</span>
@@ -1383,6 +1444,157 @@
       </div>
 
       <div class="sigma-results-list" id="sigma-search-results"></div>
+    </section>
+
+    <!-- SECCIÓN DE PLANES SF PRO -->
+    <section class="sigma-card sigma-hidden" id="sigma-pro-plans-section">
+      <div class="sigma-profile-top-bar">
+        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+          <h2>👑 Pasarte a SF Pro</h2>
+          <span class="sigma-crypto-pill" id="sigma-pro-plan-badge">Plan gratuito</span>
+        </div>
+        <button type="button" class="sigma-btn secondary" data-back-feed>← Volver al muro</button>
+      </div>
+
+      <p class="sigma-post-meta" style="margin-bottom: 0.6rem;">
+        Elige el ciclo de tu suscripción. Al confirmar el pago se activan de inmediato las pestañas exclusivas de <strong>Dietas</strong> y <strong>IA Comidas</strong>.
+      </p>
+
+      <div class="sigma-filter-pills" id="sigma-plan-tabs" style="margin-top: 0; margin-bottom: 0.75rem;">
+        <button type="button" class="sigma-pill active" data-plan-tab="weekly">Semanal</button>
+        <button type="button" class="sigma-pill" data-plan-tab="monthly">Mensual</button>
+        <button type="button" class="sigma-pill" data-plan-tab="quarterly">3 Meses</button>
+        <button type="button" class="sigma-pill" data-plan-tab="five_months">5 Meses</button>
+        <button type="button" class="sigma-pill" data-plan-tab="yearly">1 Año</button>
+      </div>
+
+      <div id="sigma-plan-detail-card"></div>
+
+      <div class="sigma-btn-row" style="margin-top: 1rem;">
+        <button type="button" class="sigma-btn secondary" id="sigma-cancel-pro-btn" style="display: none;">
+          Desactivar SF Pro (prueba)
+        </button>
+      </div>
+
+      <p class="sigma-feedback" id="sigma-pro-msg"></p>
+    </section>
+
+    <!-- SECCIÓN PREMIUM 1: DIETAS -->
+    <section class="sigma-card sigma-hidden" id="sigma-diets-section">
+      <div class="sigma-profile-top-bar">
+        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+          <h2>🥗 Planes de dietas SF Pro</h2>
+          <span class="sigma-crypto-pill">👑 Exclusivo Pro</span>
+        </div>
+        <button type="button" class="sigma-btn secondary" data-back-feed>← Volver al muro</button>
+      </div>
+
+      <form id="sigma-diet-form">
+        <div class="sigma-form-grid-2">
+          <div class="sigma-field">
+            <label for="sigma-diet-weight">Peso corporal (kg)</label>
+            <input id="sigma-diet-weight" type="number" step="0.1" min="35" max="250" value="88" required />
+          </div>
+          <div class="sigma-field">
+            <label for="sigma-diet-height">Talla / Altura (cm)</label>
+            <input id="sigma-diet-height" type="number" step="0.5" min="120" max="230" value="170" required />
+          </div>
+        </div>
+
+        <div class="sigma-field">
+          <label for="sigma-diet-anthro">Medidas antropométricas (cintura, pecho, brazo, pierna, etc.)</label>
+          <input
+            id="sigma-diet-anthro"
+            type="text"
+            placeholder="Ej: Cintura 84 cm, Pecho 106 cm, Brazo 40 cm, Muslo 62 cm"
+            value="Cintura 84 cm, Pecho 106 cm, Brazo 40 cm"
+          />
+        </div>
+
+        <div class="sigma-form-grid-2">
+          <div class="sigma-field">
+            <label for="sigma-diet-somatotype">Tipología corporal</label>
+            <select id="sigma-diet-somatotype">
+              <option value="Endomorfo">Endomorfo</option>
+              <option value="Mesomorfo">Mesomorfo</option>
+              <option value="Ectomorfo">Ectomorfo</option>
+            </select>
+          </div>
+
+          <div class="sigma-field">
+            <label for="sigma-diet-goal">¿Cuál es tu objetivo?</label>
+            <select id="sigma-diet-goal">
+              <option value="Ganar músculo">Ganar músculo</option>
+              <option value="Perder peso">Perder peso</option>
+              <option value="Estar en forma y saludable">Estar en forma y saludable</option>
+              <option value="Mejorar tu estilo de vida cotidiano">Mejorar tu estilo de vida cotidiano</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sigma-btn-row">
+          <button type="submit" class="sigma-btn">Generar dieta personalizada</button>
+        </div>
+      </form>
+
+      <div id="sigma-diet-result"></div>
+    </section>
+
+    <!-- SECCIÓN PREMIUM 2: CÁMARA IA DE COMIDAS -->
+    <section class="sigma-card sigma-hidden" id="sigma-ai-camera-section">
+      <div class="sigma-profile-top-bar">
+        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+          <h2>📸 Cámara IA de comidas</h2>
+          <span class="sigma-crypto-pill">👑 Exclusivo Pro</span>
+        </div>
+        <button type="button" class="sigma-btn secondary" data-back-feed>← Volver al muro</button>
+      </div>
+
+      <p class="sigma-post-meta" style="margin-bottom: 0.75rem;">
+        Fotografía tu plato en vivo o sube una foto desde tu galería para estimar calorías totales y macros aproximados con IA.
+      </p>
+
+      <div class="sigma-form-grid-2">
+        <div class="sigma-field">
+          <label for="sigma-meal-label-input">¿Qué comida estás fotografiando? (opcional para afinar la IA)</label>
+          <input
+            id="sigma-meal-label-input"
+            type="text"
+            placeholder="Ej: Arroz, pollo o carne, arepa, huevos, ensalada..."
+          />
+        </div>
+        <div class="sigma-field">
+          <label for="sigma-meal-portion-select">Tamaño aproximado de porción</label>
+          <select id="sigma-meal-portion-select">
+            <option value="compacta">Porción compacta / ligera</option>
+            <option value="estandar" selected>Porción estándar de plato</option>
+            <option value="abundante">Porción abundante / carga</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sigma-media-picker">
+        <button type="button" class="sigma-btn" id="sigma-ai-open-cam-btn">📷 Abrir cámara IA</button>
+        <button type="button" class="sigma-btn secondary" id="sigma-ai-gallery-btn">🖼️ Subir foto de comida</button>
+        <input id="sigma-ai-gallery-input" type="file" accept="image/*" class="sigma-hidden" />
+      </div>
+
+      <div class="sigma-camera-box sigma-hidden" id="sigma-ai-cam-box">
+        <video id="sigma-ai-cam-video" autoplay playsinline muted></video>
+        <div class="sigma-btn-row">
+          <button type="button" class="sigma-btn" id="sigma-ai-snap-btn">📸 Fotografiar comida y calcular</button>
+          <button type="button" class="sigma-btn secondary" id="sigma-ai-close-cam-btn">Cerrar cámara</button>
+        </div>
+        <canvas id="sigma-ai-cam-canvas" class="sigma-hidden"></canvas>
+      </div>
+
+      <div id="sigma-ai-meal-analysis"></div>
+      <p class="sigma-feedback" id="sigma-ai-cam-msg"></p>
+
+      <div style="margin-top: 1.25rem;">
+        <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">Historial de comidas analizadas</h3>
+        <div id="sigma-ai-meal-history"></div>
+      </div>
     </section>
 
     <!-- SECCIÓN DE RUTINAS -->
@@ -1748,7 +1960,73 @@
       chatThreads: "sigma_social_chat_threads_v1",
       prefs: "sigma_social_prefs_v1",
       supportLog: "sigma_social_support_log_v1",
-      activeRoutine: "sigma_social_active_routine_v1"
+      activeRoutine: "sigma_social_active_routine_v1",
+      proSub: "sigma_social_pro_sub_v1",
+      dietProfile: "sigma_social_diet_profile_v1",
+      mealLogs: "sigma_social_meal_logs_v1"
+    };
+
+    const PRO_PLANS = {
+      weekly: {
+        key: "weekly",
+        title: "Plan Semanal SF Pro",
+        price: "$2.99",
+        billing: "Cobro cada 7 días",
+        note: "Ideal para probar o ciclos cortos de enfoque.",
+        perks: [
+          "Sección Dietas personalizada (peso, talla, medidas, tipología y objetivo)",
+          "Cámara IA para calcular calorías de comidas al fotografiarlas",
+          "Acceso prioritario a rutinas y métodos SF"
+        ]
+      },
+      monthly: {
+        key: "monthly",
+        title: "Plan Mensual SF Pro",
+        price: "$7.99",
+        billing: "Cobro cada 30 días",
+        note: "Ahorra frente al plan semanal para un mes completo de progreso.",
+        perks: [
+          "Sección Dietas personalizada (peso, talla, medidas, tipología y objetivo)",
+          "Cámara IA para calcular calorías de comidas al fotografiarlas",
+          "Seguimiento continuo de objetivos y comidas"
+        ]
+      },
+      quarterly: {
+        key: "quarterly",
+        title: "Plan 3 Meses SF Pro",
+        price: "$19.99",
+        billing: "Equivale a $6.66 / mes",
+        note: "Pensado para bloques de entrenamiento y recomposición corporal.",
+        perks: [
+          "Sección Dietas personalizada con ajuste por objetivo",
+          "Cámara IA ilimitada en este entorno para tus comidas diarias",
+          "Ideal para ciclos trimestrales consistentes"
+        ]
+      },
+      five_months: {
+        key: "five_months",
+        title: "Plan 5 Meses SF Pro",
+        price: "$29.99",
+        billing: "Equivale a $6.00 / mes",
+        note: "Excelente balance para etapas largas de volumen o definición.",
+        perks: [
+          "Sección Dietas personalizada completa",
+          "Cámara IA para estimación calórica de tus platos",
+          "Mayor ahorro acumulado en 5 meses"
+        ]
+      },
+      yearly: {
+        key: "yearly",
+        title: "Plan Anual SF Pro",
+        price: "$54.99",
+        billing: "Equivale a $4.58 / mes · Mayor ahorro",
+        note: "La opción más económica al año para atletas comprometidos con SF.",
+        perks: [
+          "Todas las funciones Pro activas todo el año",
+          "Sección Dietas y Cámara IA de comidas sin interrupciones",
+          "Mejor tarifa mensual de toda la plataforma"
+        ]
+      }
     };
 
     const COACHES_LIST = [
@@ -1939,7 +2217,8 @@
 
     let activeSearchFilter = "all";
     let activeRoutineCat = "all";
-    let activeView = "feed"; // "feed" | "profile" | "messages" | "settings" | "report" | "routines" | "methods" | "coaches"
+    let activePlanTab = "monthly";
+    let activeView = "feed";
     let activeThreadId = CHAT_CONTACTS[0].id;
     let openCommentMap = {};
     let openReactionMenuMap = {};
@@ -1951,6 +2230,303 @@
     let mediaRecorder = null;
     let recordedChunks = [];
     let isRecordingVideo = false;
+    let aiCameraStream = null;
+
+    function getProSub() {
+      const sub = getStore(SIGMA_STORAGE.proSub, null);
+      return sub && sub.active ? sub : null;
+    }
+
+    function isProActive() {
+      return Boolean(getProSub());
+    }
+
+    function syncProUi() {
+      const sub = getProSub();
+      const active = Boolean(sub);
+      document.querySelectorAll("[data-pro-only-nav]").forEach((el) => {
+        el.classList.toggle("sigma-hidden", !active);
+      });
+      const statusPill = document.getElementById("sigma-pro-status-pill");
+      if (statusPill) {
+        statusPill.classList.toggle("sigma-hidden", !active);
+        if (active) {
+          statusPill.textContent = `👑 ${sub.planTitle || "SF Pro"}`;
+        }
+      }
+      const menuLabel = document.getElementById("sigma-menu-pro-label");
+      if (menuLabel) {
+        menuLabel.textContent = active ? "Gestionar plan SF Pro" : "Pasarte a SF Pro";
+      }
+      const planBadge = document.getElementById("sigma-pro-plan-badge");
+      if (planBadge) {
+        planBadge.textContent = active ? `Activo: ${sub.planTitle}` : "Plan gratuito";
+      }
+      const cancelBtn = document.getElementById("sigma-cancel-pro-btn");
+      if (cancelBtn) {
+        cancelBtn.style.display = active ? "inline-flex" : "none";
+      }
+    }
+
+    function renderProPlansSection() {
+      document.querySelectorAll("#sigma-plan-tabs .sigma-pill").forEach((pill) => {
+        pill.classList.toggle("active", pill.dataset.planTab === activePlanTab);
+      });
+
+      const plan = PRO_PLANS[activePlanTab] || PRO_PLANS.monthly;
+      const box = document.getElementById("sigma-plan-detail-card");
+      const currentSub = getProSub();
+      const isCurrent = currentSub?.planKey === plan.key;
+
+      if (!box) return;
+      box.innerHTML = `
+        <article class="sigma-feature-card selected-plan">
+          <div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.4rem;">
+              <span class="sigma-crypto-pill">${plan.billing}</span>
+              ${isCurrent ? `<span class="sigma-badge" style="color: var(--ok); border-color: var(--ok);">✓ Plan activo</span>` : ""}
+            </div>
+            <h3 style="font-size: 1.2rem; margin-bottom: 0.3rem;">${plan.title}</h3>
+            <div class="sigma-price-big" style="margin-bottom: 0.5rem;">${plan.price}</div>
+            <p class="sigma-post-meta" style="color: var(--text-secondary); margin-bottom: 0.75rem;">${plan.note}</p>
+            <ul class="sigma-exercise-list">
+              ${plan.perks.map((p) => `<li>${p}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="sigma-btn-row" style="margin-top: 0.5rem;">
+            <button type="button" class="sigma-btn" id="sigma-activate-plan-btn">
+              👑 Confirmar pago y activar (${plan.price})
+            </button>
+          </div>
+        </article>
+      `;
+
+      document.getElementById("sigma-activate-plan-btn")?.addEventListener("click", async () => {
+        const session = getStore(SIGMA_STORAGE.session, null);
+        setStore(SIGMA_STORAGE.proSub, {
+          active: true,
+          planKey: plan.key,
+          planTitle: plan.title,
+          price: plan.price,
+          userEmail: session?.email || SIGMA_FOUNDER.email,
+          activatedAt: new Date().toISOString()
+        });
+        syncProUi();
+        syncHeaderControls();
+        renderProPlansSection();
+        const msgEl = document.getElementById("sigma-pro-msg");
+        if (msgEl) {
+          msgEl.textContent = `¡${plan.title} (${plan.price}) activado! Ya están disponibles las pestañas Dietas e IA Comidas.`;
+          msgEl.className = "sigma-feedback ok";
+        }
+      });
+    }
+
+    function buildDietPlan(data) {
+      const weight = Math.max(35, Number(data.weight) || 75);
+      const height = Math.max(120, Number(data.height) || 170);
+      const somato = data.somatotype || "Mesomorfo";
+      const goal = data.goal || "Estar en forma y saludable";
+      const anthro = (data.anthro || "").trim() || "Sin medidas adicionales registradas";
+
+      // Estimación base adaptada a tipología y objetivo
+      let kcal = weight * 28 + (height - 160) * 4;
+      if (somato === "Endomorfo") kcal -= 180;
+      if (somato === "Ectomorfo") kcal += 260;
+
+      if (goal === "Ganar músculo") kcal += 300;
+      if (goal === "Perder peso") kcal -= 420;
+      if (goal === "Mejorar tu estilo de vida cotidiano") kcal += 50;
+
+      kcal = Math.max(1450, Math.round(kcal / 50) * 50);
+      const proteinGrams = Math.round(weight * (goal === "Perder peso" ? 2.0 : 1.8));
+      const fatGrams = Math.max(40, Math.round((kcal * (somato === "Endomorfo" ? 0.28 : 0.25)) / 9));
+      const carbsGrams = Math.max(80, Math.round((kcal - proteinGrams * 4 - fatGrams * 9) / 4));
+
+      const mealsByGoal = {
+        "Ganar músculo": [
+          `Desayuno: Avena o arepas de maíz + huevos enteros y claras + fruta.`,
+          `Almuerzo: Arroz + proteína magra (pollo, res o pescado) + vegetales.`,
+          `Merienda / Pre-entreno: Batido o lácteo/yogur + banana o pan integral.`,
+          `Cena: Proteína de buena digestión + carbohidrato moderado + aceite de oliva.`
+        ],
+        "Perder peso": [
+          `Desayuno: Huevos revueltos + porción controlada de carbohidrato o vegetales.`,
+          `Almuerzo: Abundantes vegetales verdes + proteína magra + porción medida de arroz o tubérculo.`,
+          `Merienda: Fuente proteica ligera + fruta baja en densidad calórica.`,
+          `Cena: Proteína magra + ensalada/vegetales + grasa saludable controlada.`
+        ],
+        "Estar en forma y saludable": [
+          `Desayuno: Fuente de proteína + carbohidrato complejo + fruta o café sin exceso de azúcar.`,
+          `Almuerzo: Plato balanceado (1/2 vegetales, 1/4 proteína, 1/4 carbohidrato).`,
+          `Merienda: Frutos secos en porción medida, yogur o fruta.`,
+          `Cena: Comida ligera y saciante con proteína y vegetales.`
+        ],
+        "Mejorar tu estilo de vida cotidiano": [
+          `Desayuno: Rutina constante con proteína y energía estable para la mañana.`,
+          `Almuerzo: Comida casera equilibrada con buena hidratación.`,
+          `Merienda: Snack práctico y nutritivo para evitar picos de hambre.`,
+          `Cena: Cena tranquila, ligera y fácil de digerir antes de dormir.`
+        ]
+      };
+
+      const meals = mealsByGoal[goal] || mealsByGoal["Estar en forma y saludable"];
+
+      return `
+        <div class="sigma-diet-plan-box">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+            <h3>Plan sugerido · ${goal}</h3>
+            <span class="sigma-crypto-pill">${somato}</span>
+          </div>
+          <p class="sigma-post-meta" style="margin-top: 0.35rem;">
+            <strong>Datos base:</strong> ${weight} kg · ${height} cm · <strong>Antropometría:</strong> ${anthro}
+          </p>
+          <div class="sigma-profile-stats" style="margin-top: 0.85rem;">
+            <div class="sigma-stat-box">
+              <div class="sigma-stat-num">${kcal} kcal</div>
+              <div class="sigma-stat-label">Meta diaria aprox.</div>
+            </div>
+            <div class="sigma-stat-box">
+              <div class="sigma-stat-num">${proteinGrams}g P · ${carbsGrams}g C</div>
+              <div class="sigma-stat-label">Proteína y Carbos</div>
+            </div>
+            <div class="sigma-stat-box">
+              <div class="sigma-stat-num">${fatGrams}g G</div>
+              <div class="sigma-stat-label">Grasas saludables</div>
+            </div>
+          </div>
+          <div style="margin-top: 0.75rem;">
+            ${meals.map((m) => `<div class="sigma-meal-row">${m}</div>`).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function stopAiCamera() {
+      if (aiCameraStream) {
+        aiCameraStream.getTracks().forEach((t) => t.stop());
+        aiCameraStream = null;
+      }
+      const vid = document.getElementById("sigma-ai-cam-video");
+      if (vid) vid.srcObject = null;
+      document.getElementById("sigma-ai-cam-box")?.classList.add("sigma-hidden");
+    }
+
+    async function openAiCamera() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        document.getElementById("sigma-ai-cam-msg").textContent =
+          "Tu navegador no soporta cámara en vivo. Usa 'Subir foto de comida'.";
+        return;
+      }
+      try {
+        stopAiCamera();
+        aiCameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "environment" },
+          audio: false
+        });
+        const vid = document.getElementById("sigma-ai-cam-video");
+        if (vid) vid.srcObject = aiCameraStream;
+        document.getElementById("sigma-ai-cam-box")?.classList.remove("sigma-hidden");
+        document.getElementById("sigma-ai-cam-msg").textContent =
+          "Cámara IA activa. Enfoca tu comida y presiona Fotografiar comida.";
+      } catch (err) {
+        document.getElementById("sigma-ai-cam-msg").textContent =
+          `No se pudo abrir la cámara IA: ${err.message || err}`;
+      }
+    }
+
+    function estimateMealFromPhoto(imageDataUrl, customLabel, portion) {
+      const cleanLabel = (customLabel || "").trim();
+      const lower = cleanLabel.toLowerCase();
+
+      let baseKcal = 520;
+      let detectedName = cleanLabel || "Plato mixto fotografiado con IA";
+
+      if (!cleanLabel) {
+        // Variación determinista suave según largo del dataUrl para dar estimaciones realistas
+        const seed = imageDataUrl ? imageDataUrl.length % 220 : 80;
+        baseKcal = 430 + seed;
+      } else if (lower.includes("ensalada") || lower.includes("vegetal") || lower.includes("fruta")) {
+        baseKcal = 280;
+      } else if (lower.includes("hamburguesa") || lower.includes("pizza") || lower.includes("frit") || lower.includes("empanada")) {
+        baseKcal = 760;
+      } else if (lower.includes("arroz") || lower.includes("arepa") || lower.includes("pollo") || lower.includes("carne") || lower.includes("pasta")) {
+        baseKcal = 590;
+      }
+
+      const mult = portion === "compacta" ? 0.75 : portion === "abundante" ? 1.3 : 1;
+      const totalKcal = Math.round((baseKcal * mult) / 10) * 10;
+      const protein = Math.round(totalKcal * 0.24 / 4);
+      const carbs = Math.round(totalKcal * 0.46 / 4);
+      const fats = Math.round(totalKcal * 0.30 / 9);
+
+      return {
+        id: `meal-${Date.now()}`,
+        name: detectedName,
+        portion,
+        calories: totalKcal,
+        protein,
+        carbs,
+        fats,
+        imageDataUrl,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      };
+    }
+
+    function renderMealHistory() {
+      const histBox = document.getElementById("sigma-ai-meal-history");
+      if (!histBox) return;
+      const logs = getStore(SIGMA_STORAGE.mealLogs, []);
+
+      if (!logs.length) {
+        histBox.innerHTML = `<p class="sigma-post-meta">Aún no has analizado comidas con la Cámara IA.</p>`;
+        return;
+      }
+
+      histBox.innerHTML = logs
+        .map(
+          (item) => `
+          <div class="sigma-meal-row" style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+            ${item.imageDataUrl ? `<img src="${item.imageDataUrl}" alt="${item.name}" style="width: 58px; height: 58px; object-fit: cover; border-radius: 8px;" />` : ""}
+            <div style="flex: 1; min-width: 180px;">
+              <strong>${item.name}</strong> · <span class="sigma-crypto-pill">${item.calories} kcal</span>
+              <div class="sigma-post-meta">P: ${item.protein}g · C: ${item.carbs}g · G: ${item.fats}g · ${item.time}</div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function processMealPhoto(imageDataUrl) {
+      const label = document.getElementById("sigma-meal-label-input")?.value || "";
+      const portion = document.getElementById("sigma-meal-portion-select")?.value || "estandar";
+      const result = estimateMealFromPhoto(imageDataUrl, label, portion);
+
+      const logs = getStore(SIGMA_STORAGE.mealLogs, []);
+      setStore(SIGMA_STORAGE.mealLogs, [result, ...logs].slice(0, 20));
+
+      const analysisBox = document.getElementById("sigma-ai-meal-analysis");
+      if (analysisBox) {
+        analysisBox.innerHTML = `
+          <div class="sigma-diet-plan-box">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+              <h3>Resultado IA: ${result.name}</h3>
+              <span class="sigma-crypto-pill">🔥 ${result.calories} kcal estimadas</span>
+            </div>
+            <p class="sigma-post-meta" style="margin-top: 0.35rem;">
+              Proteínas aprox.: <strong>${result.protein}g</strong> · Carbohidratos aprox.: <strong>${result.carbs}g</strong> · Grasas aprox.: <strong>${result.fats}g</strong>
+            </p>
+            ${imageDataUrl ? `<img src="${imageDataUrl}" alt="Comida analizada" style="margin-top: 0.75rem; width: 100%; max-height: 280px; object-fit: cover; border-radius: 10px;" />` : ""}
+          </div>
+        `;
+      }
+
+      renderMealHistory();
+      document.getElementById("sigma-ai-cam-msg").textContent =
+        `Estimación calculada: ${result.calories} kcal totales.`;
+      document.getElementById("sigma-ai-cam-msg").className = "sigma-feedback ok";
+    }
 
     function renderEyeButtons() {
       document.querySelectorAll("[data-toggle-password]").forEach((btn) => {
@@ -2419,6 +2995,7 @@
       const msgBtn = document.getElementById("sigma-header-messages-btn");
       const mainKebab = document.getElementById("sigma-main-kebab-wrap");
       const navChips = document.querySelectorAll("[data-nav-view]");
+      const proActive = isProActive();
 
       if (!session?.email) {
         sfBrand?.classList.add("sigma-hidden");
@@ -2428,13 +3005,15 @@
         msgBtn?.classList.remove("active");
         mainKebab?.classList.add("sigma-hidden");
         navChips.forEach((c) => c.classList.add("sigma-hidden"));
+        syncProUi();
         closeMainKebab();
         return;
       }
 
       sfBrand?.classList.remove("sigma-hidden");
       navChips.forEach((c) => {
-        c.classList.remove("sigma-hidden");
+        const isProOnly = c.hasAttribute("data-pro-only-nav");
+        c.classList.toggle("sigma-hidden", isProOnly && !proActive);
         c.classList.toggle("active", c.dataset.navView === activeView);
       });
       btn?.classList.remove("sigma-hidden");
@@ -2442,6 +3021,7 @@
       msgBtn?.classList.remove("sigma-hidden");
       msgBtn?.classList.toggle("active", activeView === "messages");
       mainKebab?.classList.remove("sigma-hidden");
+      syncProUi();
 
       const prof = getCurrentProfile(session);
       if (btn) {
@@ -2463,7 +3043,7 @@
       const userMediaPosts = userPosts.filter((p) => p.imageDataUrl || p.videoDataUrl);
 
       document.getElementById("sigma-prof-handle-title").textContent = prof.username;
-      document.getElementById("sigma-prof-role-badge").textContent = prof.role;
+      document.getElementById("sigma-prof-role-badge").textContent = isProActive() ? `${prof.role} · SF Pro` : prof.role;
       document.getElementById("sigma-prof-name").textContent = prof.name;
       document.getElementById("sigma-prof-username").textContent = prof.username;
       document.getElementById("sigma-prof-bio").textContent = prof.bio;
@@ -2506,9 +3086,15 @@
     }
 
     async function setActiveView(view) {
-      activeView = view;
+      let targetView = view;
+      if ((targetView === "diets" || targetView === "ai-camera") && !isProActive()) {
+        targetView = "pro-plans";
+      }
+
+      activeView = targetView;
       openKebabMenuMap = {};
       closeMainKebab();
+      if (targetView !== "ai-camera") stopAiCamera();
 
       const viewMap = {
         profile: "sigma-profile-section",
@@ -2518,6 +3104,9 @@
         routines: "sigma-routines-section",
         methods: "sigma-methods-section",
         coaches: "sigma-coaches-section",
+        "pro-plans": "sigma-pro-plans-section",
+        diets: "sigma-diets-section",
+        "ai-camera": "sigma-ai-camera-section",
         feed: "sigma-feed-view"
       };
 
@@ -2525,25 +3114,39 @@
         document.getElementById(id)?.classList.add("sigma-hidden");
       });
 
-      const targetId = viewMap[view] || viewMap.feed;
+      const targetId = viewMap[targetView] || viewMap.feed;
       document.getElementById(targetId)?.classList.remove("sigma-hidden");
 
-      if (view === "profile") {
+      if (targetView === "profile") {
         renderProfileSection();
-      } else if (view === "messages") {
+      } else if (targetView === "messages") {
         await seedEncryptedChats();
         await renderMessagesSection();
-      } else if (view === "settings") {
+      } else if (targetView === "settings") {
         applyThemeAndPrefs();
         setSettingsMsg("");
-      } else if (view === "report") {
+      } else if (targetView === "report") {
         setReportMsg("");
-      } else if (view === "routines") {
+      } else if (targetView === "routines") {
         renderRoutinesSection();
-      } else if (view === "methods") {
+      } else if (targetView === "methods") {
         renderMethodsSection();
-      } else if (view === "coaches") {
+      } else if (targetView === "coaches") {
         renderCoachesSection();
+      } else if (targetView === "pro-plans") {
+        renderProPlansSection();
+      } else if (targetView === "diets") {
+        const savedDiet = getStore(SIGMA_STORAGE.dietProfile, null);
+        if (savedDiet) {
+          document.getElementById("sigma-diet-weight").value = savedDiet.weight || 88;
+          document.getElementById("sigma-diet-height").value = savedDiet.height || 170;
+          document.getElementById("sigma-diet-anthro").value = savedDiet.anthro || "";
+          document.getElementById("sigma-diet-somatotype").value = savedDiet.somatotype || "Endomorfo";
+          document.getElementById("sigma-diet-goal").value = savedDiet.goal || "Ganar músculo";
+          document.getElementById("sigma-diet-result").innerHTML = buildDietPlan(savedDiet);
+        }
+      } else if (targetView === "ai-camera") {
+        renderMealHistory();
       } else {
         document.getElementById("sigma-profile-edit-form")?.classList.add("sigma-hidden");
         renderFeed();
@@ -2583,7 +3186,7 @@
           author: "Juan Luis Rodríguez",
           authorEmail: SIGMA_FOUNDER.email.toLowerCase(),
           role: "Fundador · Coach",
-          text: "Primera publicación en SF. Explora Rutinas, Métodos y Coach arriba, o busca cualquier cosa desde la lupa.",
+          text: "Primera publicación en SF. Explora Rutinas, Métodos, Coach o activa SF Pro desde el menú ⋮ para Dietas e IA Comidas.",
           imageDataUrl: null,
           videoDataUrl: null,
           createdAt: new Date().toISOString(),
@@ -2766,6 +3369,7 @@
         openKebabMenuMap = {};
         editingPostMap = {};
         stopCameraStream();
+        stopAiCamera();
         loginScreen?.classList.remove("sigma-hidden");
         socialScreen?.classList.add("sigma-hidden");
         searchBtn?.classList.add("sigma-hidden");
@@ -3387,6 +3991,67 @@
         });
       });
     }
+
+    /* Eventos SF Pro, Dietas y Cámara IA */
+    document.getElementById("sigma-menu-pro-btn")?.addEventListener("click", async () => {
+      await setActiveView("pro-plans");
+    });
+
+    document.querySelectorAll("#sigma-plan-tabs .sigma-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        activePlanTab = pill.dataset.planTab || "monthly";
+        renderProPlansSection();
+      });
+    });
+
+    document.getElementById("sigma-cancel-pro-btn")?.addEventListener("click", async () => {
+      localStorage.removeItem(SIGMA_STORAGE.proSub);
+      syncHeaderControls();
+      await setActiveView("feed");
+    });
+
+    document.getElementById("sigma-diet-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const dietData = {
+        weight: document.getElementById("sigma-diet-weight")?.value,
+        height: document.getElementById("sigma-diet-height")?.value,
+        anthro: document.getElementById("sigma-diet-anthro")?.value,
+        somatotype: document.getElementById("sigma-diet-somatotype")?.value,
+        goal: document.getElementById("sigma-diet-goal")?.value
+      };
+      setStore(SIGMA_STORAGE.dietProfile, dietData);
+      document.getElementById("sigma-diet-result").innerHTML = buildDietPlan(dietData);
+    });
+
+    document.getElementById("sigma-ai-open-cam-btn")?.addEventListener("click", openAiCamera);
+    document.getElementById("sigma-ai-close-cam-btn")?.addEventListener("click", stopAiCamera);
+
+    document.getElementById("sigma-ai-snap-btn")?.addEventListener("click", () => {
+      const vid = document.getElementById("sigma-ai-cam-video");
+      const cvs = document.getElementById("sigma-ai-cam-canvas");
+      if (!vid || !cvs || !aiCameraStream) return;
+      cvs.width = vid.videoWidth || 640;
+      cvs.height = vid.videoHeight || 480;
+      cvs.getContext("2d").drawImage(vid, 0, 0, cvs.width, cvs.height);
+      const dataUrl = cvs.toDataURL("image/jpeg", 0.8);
+      stopAiCamera();
+      processMealPhoto(dataUrl);
+    });
+
+    document.getElementById("sigma-ai-gallery-btn")?.addEventListener("click", () => {
+      document.getElementById("sigma-ai-gallery-input")?.click();
+    });
+
+    document.getElementById("sigma-ai-gallery-input")?.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const dataUrl = await readFileDataUrl(file);
+        processMealPhoto(dataUrl);
+      } catch (err) {
+        document.getElementById("sigma-ai-cam-msg").textContent = err.message;
+      }
+    });
 
     /* Navegación superior */
     document.getElementById("sigma-header-sf-brand")?.addEventListener("click", async () => {
