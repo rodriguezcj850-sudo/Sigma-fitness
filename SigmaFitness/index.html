@@ -497,6 +497,19 @@
       color: var(--text-secondary);
     }
 
+    .sigma-verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background-color: rgba(34, 197, 94, 0.14);
+      border: 1px solid var(--ok);
+      color: var(--ok);
+    }
+
     .sigma-crypto-pill {
       display: inline-flex;
       align-items: center;
@@ -960,6 +973,10 @@
       font-weight: 700;
       font-size: 1rem;
       color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
     }
 
     .sigma-post-meta {
@@ -1701,6 +1718,53 @@
             </select>
           </div>
         </div>
+
+        <div class="sigma-setting-box" id="sigma-verification-box">
+          <div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.25rem;">
+              <h3 style="font-size: 1.05rem;">Verificación de cuenta</h3>
+              <span class="sigma-badge" id="sigma-verif-status-badge">Sin verificar</span>
+            </div>
+            <p class="sigma-post-meta" style="margin-bottom: 0.7rem;">
+              Solicita la insignia verificada como <strong>Atleta</strong>, <strong>Entrenador</strong> o <strong>Creador de contenido</strong> indicando tu motivo.
+            </p>
+
+            <form id="sigma-verification-form">
+              <div class="sigma-field">
+                <label for="sigma-verif-category">Categoría de verificación</label>
+                <select id="sigma-verif-category">
+                  <option value="Atleta">Verificación de Atleta</option>
+                  <option value="Entrenador">Verificación de Entrenador</option>
+                  <option value="Creador de contenido">Verificación de Creador de contenido</option>
+                </select>
+              </div>
+
+              <div class="sigma-field" style="margin-bottom: 0.65rem;">
+                <label for="sigma-verif-reason">Motivo o respaldo</label>
+                <textarea
+                  id="sigma-verif-reason"
+                  placeholder="Ej: Entreno halterofilia / fuerza, soy coach certificado o creo contenido de entrenamiento..."
+                  style="min-height: 74px;"
+                  required
+                ></textarea>
+              </div>
+
+              <div class="sigma-btn-row" style="margin-top: 0;">
+                <button type="submit" class="sigma-btn" id="sigma-verif-submit-btn">
+                  Enviar solicitud
+                </button>
+                <button type="button" class="sigma-btn secondary" id="sigma-verif-approve-btn">
+                  ✓ Aprobar verificación
+                </button>
+                <button type="button" class="sigma-btn secondary sigma-hidden" id="sigma-verif-reset-btn">
+                  Quitar verificación
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <p class="sigma-feedback" id="sigma-verif-msg" style="margin-top: 0.25rem;"></p>
+        </div>
       </div>
 
       <p class="sigma-feedback" id="sigma-settings-msg"></p>
@@ -1795,6 +1859,7 @@
         <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
           <h2 id="sigma-prof-handle-title">@usuario</h2>
           <span class="sigma-badge" id="sigma-prof-role-badge">Fundador</span>
+          <span class="sigma-verified-badge sigma-hidden" id="sigma-prof-verified-badge">✓ Verificado</span>
         </div>
         <button type="button" class="sigma-btn secondary" data-back-feed>← Volver al muro</button>
       </div>
@@ -1844,9 +1909,13 @@
       </div>
 
       <div class="sigma-profile-bio-block">
-        <h3 id="sigma-prof-name" style="font-size: 1.05rem;">Juan Luis Rodríguez</h3>
+        <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+          <h3 id="sigma-prof-name" style="font-size: 1.05rem;">Juan Luis Rodríguez</h3>
+          <span class="sigma-verified-badge sigma-hidden" id="sigma-prof-inline-verified">✓ Verificado</span>
+        </div>
         <div class="sigma-profile-handle" id="sigma-prof-username">@juanluis_sf</div>
         <p class="sigma-profile-bio" id="sigma-prof-bio">Disciplina, fuerza y constancia en SF.</p>
+        <p class="sigma-post-meta sigma-hidden" id="sigma-prof-verif-note" style="margin-top: 0.45rem;"></p>
       </div>
 
       <form id="sigma-profile-edit-form" class="sigma-hidden" style="margin-bottom: 1.25rem;">
@@ -1963,7 +2032,8 @@
       activeRoutine: "sigma_social_active_routine_v1",
       proSub: "sigma_social_pro_sub_v1",
       dietProfile: "sigma_social_diet_profile_v1",
-      mealLogs: "sigma_social_meal_logs_v1"
+      mealLogs: "sigma_social_meal_logs_v1",
+      verifications: "sigma_social_verifications_v1"
     };
 
     const PRO_PLANS = {
@@ -2235,6 +2305,89 @@
     function hasActiveSession() {
       const session = getStore(SIGMA_STORAGE.session, null);
       return Boolean(session && session.email);
+    }
+
+    function getVerificationData(email) {
+      if (!email) return null;
+      const store = getStore(SIGMA_STORAGE.verifications, {});
+      return store[email.toLowerCase()] || null;
+    }
+
+    function saveVerificationData(email, data) {
+      if (!email) return;
+      const store = getStore(SIGMA_STORAGE.verifications, {});
+      store[email.toLowerCase()] = data;
+      setStore(SIGMA_STORAGE.verifications, store);
+    }
+
+    function isUserVerified(emailOrPost) {
+      if (!emailOrPost) return false;
+      if (typeof emailOrPost === "string") {
+        const v = getVerificationData(emailOrPost);
+        return Boolean(v && v.status === "verified");
+      }
+      if (emailOrPost.authorEmail && isUserVerified(emailOrPost.authorEmail)) {
+        return true;
+      }
+      const session = getStore(SIGMA_STORAGE.session, null);
+      if (session && isOwnPost(emailOrPost, session) && isUserVerified(session.email)) {
+        return true;
+      }
+      return false;
+    }
+
+    function getVerifiedLabel(emailOrPost) {
+      if (typeof emailOrPost === "string") {
+        const v = getVerificationData(emailOrPost);
+        return v?.status === "verified" ? `✓ Verificado · ${v.category}` : "";
+      }
+      if (emailOrPost?.authorEmail) {
+        const v = getVerificationData(emailOrPost.authorEmail);
+        if (v?.status === "verified") return `✓ Verificado · ${v.category}`;
+      }
+      const session = getStore(SIGMA_STORAGE.session, null);
+      if (session && emailOrPost && isOwnPost(emailOrPost, session)) {
+        const v = getVerificationData(session.email);
+        if (v?.status === "verified") return `✓ Verificado · ${v.category}`;
+      }
+      return "✓ Verificado";
+    }
+
+    function setVerifMsg(msg, ok = false) {
+      const el = document.getElementById("sigma-verif-msg");
+      if (!el) return;
+      el.textContent = msg;
+      el.className = ok ? "sigma-feedback ok" : "sigma-feedback";
+    }
+
+    function renderVerificationUI() {
+      const session = getStore(SIGMA_STORAGE.session, null);
+      if (!session?.email) return;
+
+      const v = getVerificationData(session.email);
+      const badge = document.getElementById("sigma-verif-status-badge");
+      const catSelect = document.getElementById("sigma-verif-category");
+      const reasonInput = document.getElementById("sigma-verif-reason");
+      const resetBtn = document.getElementById("sigma-verif-reset-btn");
+
+      if (v?.category && catSelect) catSelect.value = v.category;
+      if (v?.reason && reasonInput) reasonInput.value = v.reason;
+
+      if (!badge) return;
+
+      if (v?.status === "verified") {
+        badge.textContent = `✓ Verificada · ${v.category}`;
+        badge.className = "sigma-verified-badge";
+        resetBtn?.classList.remove("sigma-hidden");
+      } else if (v?.status === "pending") {
+        badge.textContent = `⏳ En revisión · ${v.category}`;
+        badge.className = "sigma-crypto-pill";
+        resetBtn?.classList.remove("sigma-hidden");
+      } else {
+        badge.textContent = "Sin verificar";
+        badge.className = "sigma-badge";
+        resetBtn?.classList.add("sigma-hidden");
+      }
     }
 
     function getProSub() {
@@ -3053,9 +3206,35 @@
       const posts = getStore(SIGMA_STORAGE.posts, []);
       const userPosts = posts.filter((p) => isOwnPost(p, session));
       const userMediaPosts = userPosts.filter((p) => p.imageDataUrl || p.videoDataUrl);
+      const verif = getVerificationData(session.email);
+      const verified = verif?.status === "verified";
+      const verifLabel = verified ? `✓ Verificado · ${verif.category}` : "";
 
       document.getElementById("sigma-prof-handle-title").textContent = prof.username;
       document.getElementById("sigma-prof-role-badge").textContent = isProActive() ? `${prof.role} · SF Pro` : prof.role;
+
+      const topVerifBadge = document.getElementById("sigma-prof-verified-badge");
+      const inlineVerifBadge = document.getElementById("sigma-prof-inline-verified");
+      const verifNoteEl = document.getElementById("sigma-prof-verif-note");
+
+      if (topVerifBadge) {
+        topVerifBadge.textContent = verifLabel;
+        topVerifBadge.classList.toggle("sigma-hidden", !verified);
+      }
+      if (inlineVerifBadge) {
+        inlineVerifBadge.textContent = verifLabel;
+        inlineVerifBadge.classList.toggle("sigma-hidden", !verified);
+      }
+      if (verifNoteEl) {
+        if (verified && verif?.reason) {
+          verifNoteEl.textContent = `Motivo de verificación (${verif.category}): ${verif.reason}`;
+          verifNoteEl.classList.remove("sigma-hidden");
+        } else {
+          verifNoteEl.textContent = "";
+          verifNoteEl.classList.add("sigma-hidden");
+        }
+      }
+
       document.getElementById("sigma-prof-name").textContent = prof.name;
       document.getElementById("sigma-prof-username").textContent = prof.username;
       document.getElementById("sigma-prof-bio").textContent = prof.bio;
@@ -3141,7 +3320,9 @@
         await renderMessagesSection();
       } else if (targetView === "settings") {
         applyThemeAndPrefs();
+        renderVerificationUI();
         setSettingsMsg("");
+        setVerifMsg("");
       } else if (targetView === "report") {
         setReportMsg("");
       } else if (targetView === "routines") {
@@ -3698,6 +3879,10 @@
           const isReported = reportedIds.includes(post.id);
           const isKebabOpen = Boolean(openKebabMenuMap[post.id]);
           const isEditing = Object.prototype.hasOwnProperty.call(editingPostMap, post.id);
+          const verifiedPost = isUserVerified(post);
+          const verifTag = verifiedPost
+            ? `<span class="sigma-verified-badge">${getVerifiedLabel(post)}</span>`
+            : "";
 
           const kebabOptionsHtml = `
             <button
@@ -3781,7 +3966,10 @@
             <article class="sigma-post-card">
               <div class="sigma-post-header">
                 <div>
-                  <div class="sigma-post-author">${post.author}</div>
+                  <div class="sigma-post-author">
+                    <span>${post.author}</span>
+                    ${verifTag}
+                  </div>
                   <div class="sigma-post-meta">${post.role || "Miembro"}</div>
                 </div>
 
@@ -4099,7 +4287,7 @@
       });
     });
 
-    /* Menú Kebab Principal, Configuración y Reporte */
+    /* Menú Kebab Principal, Configuración, Verificación y Reporte */
     document.getElementById("sigma-main-kebab-btn")?.addEventListener("click", (e) => {
       e.stopPropagation();
       if (!hasActiveSession()) return;
@@ -4135,6 +4323,64 @@
     document.getElementById("sigma-privacy-dm-select")?.addEventListener("change", (e) => {
       saveAppPrefs({ dmPrivacy: e.target.value });
       setSettingsMsg("Preferencia de mensajes actualizada.", true);
+    });
+
+    document.getElementById("sigma-verification-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const session = getStore(SIGMA_STORAGE.session, null);
+      if (!session?.email) return;
+
+      const category = document.getElementById("sigma-verif-category")?.value || "Atleta";
+      const reason = (document.getElementById("sigma-verif-reason")?.value || "").trim();
+      if (!reason) {
+        setVerifMsg("Escribe el motivo de tu solicitud de verificación.");
+        return;
+      }
+
+      saveVerificationData(session.email, {
+        category,
+        reason,
+        status: "pending",
+        updatedAt: new Date().toISOString()
+      });
+
+      renderVerificationUI();
+      setVerifMsg(
+        `Solicitud enviada como "${category}". Ya puedes pulsar "✓ Aprobar verificación" para activarla de inmediato.`,
+        true
+      );
+    });
+
+    document.getElementById("sigma-verif-approve-btn")?.addEventListener("click", () => {
+      const session = getStore(SIGMA_STORAGE.session, null);
+      if (!session?.email) return;
+
+      const category = document.getElementById("sigma-verif-category")?.value || "Atleta";
+      const reason =
+        (document.getElementById("sigma-verif-reason")?.value || "").trim() ||
+        `Verificación de ${category} en Sigma Fitness.`;
+
+      saveVerificationData(session.email, {
+        category,
+        reason,
+        status: "verified",
+        verifiedAt: new Date().toISOString()
+      });
+
+      renderVerificationUI();
+      setVerifMsg(`¡Cuenta verificada como ${category}! La insignia ya aparece en tu perfil y publicaciones.`, true);
+    });
+
+    document.getElementById("sigma-verif-reset-btn")?.addEventListener("click", () => {
+      const session = getStore(SIGMA_STORAGE.session, null);
+      if (!session?.email) return;
+
+      const store = getStore(SIGMA_STORAGE.verifications, {});
+      delete store[session.email.toLowerCase()];
+      setStore(SIGMA_STORAGE.verifications, store);
+
+      renderVerificationUI();
+      setVerifMsg("Estado de verificación restablecido.");
     });
 
     document.getElementById("sigma-feedback-report-form")?.addEventListener("submit", (e) => {
