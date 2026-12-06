@@ -375,6 +375,23 @@
       line-height: 1.15;
     }
 
+    /* Bloque de reclutamiento y alta de coaches en la sección Coach */
+    .sigma-coach-join-box {
+      margin-top: 1.35rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .sigma-coach-panel {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
     /* Selector de métodos de pago en SF Pro */
     .sigma-pay-methods-grid {
       display: grid;
@@ -571,6 +588,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
+      text-decoration: none;
     }
 
     .sigma-btn:hover {
@@ -1773,6 +1791,116 @@
       </p>
 
       <div class="sigma-grid-cards" id="sigma-coaches-grid"></div>
+
+      <div class="sigma-coach-join-box">
+        <div class="sigma-coach-panel">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.45rem;">
+            <h3 style="font-size: 1.05rem;">¿Eres entrenador y quieres unirte al equipo?</h3>
+            <span class="sigma-crypto-pill">Equipo SF</span>
+          </div>
+          <p class="sigma-post-meta" style="color: var(--text-secondary); margin-bottom: 0.65rem;">
+            Mientras automatizamos el alta de entrenadores en la plataforma, el proceso es directo contigo:
+          </p>
+          <ul class="sigma-exercise-list" style="margin-bottom: 0.85rem;">
+            <li>Escríbeme por WhatsApp o correo con tu experiencia, especialidad y modalidad de trabajo.</li>
+            <li>Conversamos sobre cómo funcionan las dinámicas, el enfoque técnico y la atención a los atletas en SF.</li>
+            <li>Una vez acordado, te agrego manualmente a la app como coach (y puedes quitar coaches agregados si lo necesitas).</li>
+          </ul>
+          <div class="sigma-pay-details-box" style="margin-top: 0; margin-bottom: 0.85rem;">
+            <div class="sigma-pay-row">
+              <div>
+                <div class="sigma-post-meta">WhatsApp / Teléfono directo</div>
+                <strong>+584145574866</strong>
+              </div>
+              <button type="button" class="sigma-pay-copy-btn" data-copy-phone="+584145574866">Copiar número</button>
+            </div>
+            <div class="sigma-pay-row">
+              <div>
+                <div class="sigma-post-meta">Correo del equipo SF</div>
+                <strong>sigmaf.group@gmail.com</strong>
+              </div>
+              <button type="button" class="sigma-pay-copy-btn" data-copy-phone="sigmaf.group@gmail.com">Copiar correo</button>
+            </div>
+          </div>
+          <div class="sigma-btn-row" style="margin-top: 0;">
+            <a
+              class="sigma-btn"
+              href="https://wa.me/584145574866?text=Hola%20Juan%2C%20soy%20entrenador%20y%20quiero%20informaci%C3%B3n%20para%20formar%20parte%20del%20equipo%20de%20Sigma%20Fitness%20y%20saber%20c%C3%B3mo%20funciona."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              💬 Contactar por WhatsApp (+584145574866)
+            </a>
+            <button type="button" class="sigma-btn secondary" id="sigma-coach-open-chat-btn">
+              🔒 Chat interno SF
+            </button>
+          </div>
+        </div>
+
+        <div class="sigma-coach-panel">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.45rem;">
+            <h3 style="font-size: 1.05rem;">Agregar coach manualmente a la app</h3>
+            <span class="sigma-badge">Alta manual</span>
+          </div>
+          <p class="sigma-post-meta" style="margin-bottom: 0.75rem;">
+            Usa este formulario para sumar un entrenador aprobado directamente a la lista de <strong>Coach</strong> y a la búsqueda.
+          </p>
+          <form id="sigma-add-coach-form">
+            <div class="sigma-form-grid-2">
+              <div class="sigma-field">
+                <label for="sigma-new-coach-name">Nombre del coach</label>
+                <input
+                  id="sigma-new-coach-name"
+                  type="text"
+                  placeholder="Ej: Carlos Mendoza"
+                  required
+                />
+              </div>
+              <div class="sigma-field">
+                <label for="sigma-new-coach-handle">Usuario (@handle, opcional)</label>
+                <input
+                  id="sigma-new-coach-handle"
+                  type="text"
+                  placeholder="@carlos_sf"
+                />
+              </div>
+            </div>
+            <div class="sigma-form-grid-2">
+              <div class="sigma-field">
+                <label for="sigma-new-coach-spec">Especialidad</label>
+                <input
+                  id="sigma-new-coach-spec"
+                  type="text"
+                  placeholder="Ej: Halterofilia, hipertrofia o recomposición"
+                  required
+                />
+              </div>
+              <div class="sigma-field">
+                <label for="sigma-new-coach-avail">Disponibilidad / Modalidad</label>
+                <input
+                  id="sigma-new-coach-avail"
+                  type="text"
+                  placeholder="Ej: Disponible · Presencial y online"
+                  value="Disponible · SF"
+                />
+              </div>
+            </div>
+            <div class="sigma-field" style="margin-bottom: 0.65rem;">
+              <label for="sigma-new-coach-bio">Descripción breve</label>
+              <textarea
+                id="sigma-new-coach-bio"
+                style="min-height: 68px;"
+                placeholder="Enfoque de trabajo, experiencia o metodología..."
+                required
+              ></textarea>
+            </div>
+            <div class="sigma-btn-row" style="margin-top: 0;">
+              <button type="submit" class="sigma-btn">+ Agregar a la app como coach</button>
+            </div>
+          </form>
+          <p class="sigma-feedback" id="sigma-add-coach-msg"></p>
+        </div>
+      </div>
     </section>
 
     <!-- SECCIÓN DE CONFIGURACIÓN -->
@@ -2121,6 +2249,7 @@
     };
 
     const SIGMA_SUPPORT_EMAIL = "sigmaf.group@gmail.com";
+    const SIGMA_COACH_PHONE = "+584145574866";
 
     const PAYMENT_METHODS_CONFIG = {
       pagoMovil: {
@@ -2160,7 +2289,8 @@
       paymentOrders: "sigma_social_payment_orders_v1",
       dietProfile: "sigma_social_diet_profile_v1",
       mealLogs: "sigma_social_meal_logs_v1",
-      verifications: "sigma_social_verifications_v1"
+      verifications: "sigma_social_verifications_v1",
+      customCoaches: "sigma_social_custom_coaches_v1"
     };
 
     const PRO_PLANS = {
@@ -2226,7 +2356,7 @@
       }
     };
 
-    const COACHES_LIST = [
+    const BASE_COACHES_LIST = [
       {
         id: "coach-juan-luis",
         chatId: "coach-fuerza",
@@ -2234,7 +2364,8 @@
         handle: "@juanluis_sf",
         specialty: "Fuerza, hipertrofia natural y técnica",
         availability: "Disponible · SF",
-        bio: "Fundador de SF. Enfoque en técnica limpia, constancia y progresión inteligente."
+        bio: "Fundador de SF. Enfoque en técnica limpia, constancia y progresión inteligente.",
+        isCustom: false
       },
       {
         id: "coach-fuerza-natural",
@@ -2243,7 +2374,8 @@
         handle: "@fuerza_sf",
         specialty: "Fuerza básica y control de cargas",
         availability: "Disponible · Online / Presencial",
-        bio: "Trabajo de bases sólidas, control excéntrico y organización semanal."
+        bio: "Trabajo de bases sólidas, control excéntrico y organización semanal.",
+        isCustom: false
       },
       {
         id: "coach-tecnica-levantamiento",
@@ -2252,9 +2384,15 @@
         handle: "@tecnica_sf",
         specialty: "Técnica de levantamiento y postura",
         availability: "Disponible · Asesoría",
-        bio: "Corrección de trayectorias, estabilidad y coordinación motora."
+        bio: "Corrección de trayectorias, estabilidad y coordinación motora.",
+        isCustom: false
       }
     ];
+
+    function getAllCoaches() {
+      const custom = getStore(SIGMA_STORAGE.customCoaches, []);
+      return [...BASE_COACHES_LIST, ...(Array.isArray(custom) ? custom : [])];
+    }
 
     const ROUTINES_LIST = [
       {
@@ -2389,9 +2527,6 @@
     ];
 
     const BASE_DIRECTORY_ITEMS = [
-      { id: "d-1", name: "Juan Luis Rodríguez", type: "entrenador", meta: "Coach · Fundador SF", actionView: "coaches" },
-      { id: "d-2", name: "Coach de Fuerza Natural", type: "entrenador", meta: "Coach · Fuerza y control de cargas", actionView: "coaches" },
-      { id: "d-3", name: "Profe Raúl · Técnica y Base", type: "entrenador", meta: "Coach · Técnica de levantamiento", actionView: "coaches" },
       { id: "d-4", name: "Andrea Muñoz", type: "persona", meta: "Miembro de la comunidad", actionView: "messages", chatId: "user-andrea" },
       { id: "d-5", name: "Team Fuerza Yaracuy", type: "grupo", meta: "Grupo de entrenamiento", actionView: "messages", chatId: "group-yaracuy" },
       { id: "d-6", name: "Atletas SIGMA", type: "grupo", meta: "Comunidad general", actionView: "messages", chatId: "comm-sigma" }
@@ -3354,15 +3489,24 @@
       });
     }
 
+    function setAddCoachMsg(msg, ok = false) {
+      const el = document.getElementById("sigma-add-coach-msg");
+      if (!el) return;
+      el.textContent = msg;
+      el.className = ok ? "sigma-feedback ok" : "sigma-feedback";
+    }
+
     function renderCoachesSection() {
       const grid = document.getElementById("sigma-coaches-grid");
       const countEl = document.getElementById("sigma-coaches-count");
       if (!grid) return;
 
-      if (countEl) countEl.textContent = `${COACHES_LIST.length} disponibles`;
+      const coaches = getAllCoaches();
+      if (countEl) countEl.textContent = `${coaches.length} disponibles`;
 
-      grid.innerHTML = COACHES_LIST.map(
-        (c) => `
+      grid.innerHTML = coaches
+        .map(
+          (c) => `
           <article class="sigma-feature-card">
             <div>
               <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.4rem;">
@@ -3374,18 +3518,36 @@
               <p class="sigma-post-meta">${c.bio}</p>
             </div>
             <div class="sigma-btn-row" style="margin-top: 0.25rem;">
-              <button type="button" class="sigma-btn" data-chat-coach="${c.chatId}">
+              <button type="button" class="sigma-btn" data-chat-coach="${c.chatId || "coach-fuerza"}">
                 💬 Chatear con coach
               </button>
+              ${
+                c.isCustom
+                  ? `<button type="button" class="sigma-btn secondary" data-remove-coach="${c.id}">Quitar</button>`
+                  : ""
+              }
             </div>
           </article>
         `
-      ).join("");
+        )
+        .join("");
 
       grid.querySelectorAll("[data-chat-coach]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           activeThreadId = btn.dataset.chatCoach;
           await setActiveView("messages");
+        });
+      });
+
+      grid.querySelectorAll("[data-remove-coach]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.removeCoach;
+          const custom = getStore(SIGMA_STORAGE.customCoaches, []);
+          const next = (Array.isArray(custom) ? custom : []).filter((item) => item.id !== targetId);
+          setStore(SIGMA_STORAGE.customCoaches, next);
+          renderCoachesSection();
+          renderSearchResults();
+          setAddCoachMsg("Coach eliminado de la lista manual.", true);
         });
       });
     }
@@ -3621,6 +3783,7 @@
       } else if (targetView === "methods") {
         renderMethodsSection();
       } else if (targetView === "coaches") {
+        setAddCoachMsg("");
         renderCoachesSection();
       } else if (targetView === "pro-plans") {
         renderProPlansSection();
@@ -4418,6 +4581,14 @@
     });
 
     function getFullDirectory() {
+      const coachItems = getAllCoaches().map((c) => ({
+        id: `dir-${c.id}`,
+        name: c.name,
+        type: "entrenador",
+        meta: `${c.handle} · ${c.specialty}`,
+        actionView: "coaches",
+        chatId: c.chatId || "coach-fuerza"
+      }));
       const routineItems = ROUTINES_LIST.map((r) => ({
         id: `dir-${r.id}`,
         name: r.name,
@@ -4432,7 +4603,7 @@
         meta: `Método · ${m.tag}`,
         actionView: "methods"
       }));
-      return [...BASE_DIRECTORY_ITEMS, ...routineItems, ...methodItems];
+      return [...coachItems, ...BASE_DIRECTORY_ITEMS, ...routineItems, ...methodItems];
     }
 
     function renderSearchResults() {
@@ -4496,6 +4667,71 @@
         });
       });
     }
+
+    /* Eventos Coach (contacto + alta manual) */
+    document.querySelectorAll("[data-copy-phone]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const val = btn.dataset.copyPhone || SIGMA_COACH_PHONE;
+        try {
+          if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(val);
+          }
+          const prev = btn.textContent;
+          btn.textContent = "Copiado";
+          setTimeout(() => {
+            btn.textContent = prev;
+          }, 1300);
+        } catch {}
+      });
+    });
+
+    document.getElementById("sigma-coach-open-chat-btn")?.addEventListener("click", async () => {
+      activeThreadId = "coach-fuerza";
+      await setActiveView("messages");
+    });
+
+    document.getElementById("sigma-add-coach-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!hasActiveSession()) return;
+
+      const name = (document.getElementById("sigma-new-coach-name")?.value || "").trim();
+      let handle = (document.getElementById("sigma-new-coach-handle")?.value || "").trim();
+      const specialty = (document.getElementById("sigma-new-coach-spec")?.value || "").trim();
+      const availability = (document.getElementById("sigma-new-coach-avail")?.value || "").trim() || "Disponible · SF";
+      const bio = (document.getElementById("sigma-new-coach-bio")?.value || "").trim();
+
+      if (!name || !specialty || !bio) {
+        setAddCoachMsg("Completa nombre, especialidad y descripción del coach.");
+        return;
+      }
+
+      if (!handle) {
+        handle = makeHandleFromName(name);
+      } else if (!handle.startsWith("@")) {
+        handle = `@${handle}`;
+      }
+
+      const newCoach = {
+        id: `coach-custom-${Date.now()}`,
+        chatId: "coach-fuerza",
+        name,
+        handle,
+        specialty,
+        availability,
+        bio,
+        isCustom: true
+      };
+
+      const custom = getStore(SIGMA_STORAGE.customCoaches, []);
+      const next = [...(Array.isArray(custom) ? custom : []), newCoach];
+      setStore(SIGMA_STORAGE.customCoaches, next);
+
+      document.getElementById("sigma-add-coach-form").reset();
+      document.getElementById("sigma-new-coach-avail").value = "Disponible · SF";
+      renderCoachesSection();
+      renderSearchResults();
+      setAddCoachMsg(`${name} (${handle}) agregado como coach en la app.`, true);
+    });
 
     /* Eventos SF Pro, Dietas y Cámara IA */
     document.getElementById("sigma-menu-pro-btn")?.addEventListener("click", async () => {
