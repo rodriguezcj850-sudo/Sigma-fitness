@@ -1826,7 +1826,7 @@
               <div class="sigma-stat-label">Publicaciones</div>
             </div>
             <div class="sigma-stat-box">
-              <div class="sigma-stat-num" id="sigma-stat-followers">0</div>
+              <div class="sigma-stat-num" id="sigma-stat-followers">5.5K</div>
               <div class="sigma-stat-label">Seguidores</div>
             </div>
             <div class="sigma-stat-box">
@@ -2969,7 +2969,9 @@
         role: existing?.role || session.role || "Miembro",
         bio: existing?.bio || "Disciplina, fuerza y constancia en SF.",
         avatarDataUrl: existing?.avatarDataUrl || null,
-        followers: Number(existing?.followers) || 0,
+        followers: existing && Object.prototype.hasOwnProperty.call(existing, "followers")
+          ? Number(existing.followers) || 0
+          : 5500,
         following: Number(existing?.following) || 0
       };
     }
