@@ -3,44 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#b91c1c" />
-  <link rel="manifest" href="./manifest.json" />
-  <title>Sigma Fitness — Comunidad y Entrenamiento</title>
+  <title>Sigma Fitness</title>
   <style>
     :root {
-      --bg-main: #0f1115;
-      --bg-card: #181b22;
-      --bg-elevated: #222630;
-      --bg-media: #090b0e;
-      --text-main: #ffffff;
-      --text-secondary: #e5e7eb;
-      --text-muted: #9ca3af;
-      --accent: #b91c1c;
-      --accent-hover: #991b1b;
-      --accent-soft: rgba(185, 28, 28, 0.18);
-      --border: #2c313d;
+      --bg-app: #0f1115;
+      --bg-surface: #171a21;
+      --bg-surface-2: #1f242e;
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --border: #2b313e;
       --ok: #22c55e;
-      --handle-color: #f87171;
-      --warn: #f59e0b;
-      --danger-soft: rgba(239, 68, 68, 0.16);
+      --danger: #ef4444;
+      --pro-gold: #f59e0b;
     }
 
     body.sigma-theme-light {
-      --bg-main: #f1f5f9;
-      --bg-card: #ffffff;
-      --bg-elevated: #e2e8f0;
-      --bg-media: #cbd5e1;
-      --text-main: #0f172a;
-      --text-secondary: #1e293b;
-      --text-muted: #475569;
-      --accent: #b91c1c;
-      --accent-hover: #991b1b;
-      --accent-soft: rgba(185, 28, 28, 0.12);
-      --border: #cbd5e1;
+      --bg-app: #eef1f5;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #e5e9f0;
+      --text-primary: #181c24;
+      --text-secondary: #525b6c;
+      --accent: #dc2626;
+      --accent-hover: #b91c1c;
+      --border: #cfd6e2;
       --ok: #15803d;
-      --handle-color: #b91c1c;
-      --warn: #b45309;
-      --danger-soft: rgba(220, 38, 38, 0.12);
+      --danger: #dc2626;
+      --pro-gold: #d97706;
     }
 
     * {
@@ -50,199 +40,239 @@
     }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-main);
-      color: var(--text-main);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
       min-height: 100vh;
       line-height: 1.5;
-      transition: background-color 0.2s, color 0.2s;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .sigma-hidden {
       display: none !important;
     }
 
-    header.sigma-header {
+    .sigma-header {
       position: sticky;
       top: 0;
-      z-index: 25;
-      background-color: var(--bg-card);
+      z-index: 30;
+      background-color: var(--bg-surface);
       border-bottom: 1px solid var(--border);
-      padding: 0.75rem 1.15rem;
+      padding: 0.7rem 1rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.65rem;
+      gap: 0.6rem;
       flex-wrap: wrap;
     }
 
     .sigma-header-left {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.65rem;
+      min-width: 0;
       flex-wrap: wrap;
     }
 
     .sigma-brand {
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      color: var(--text-main);
-      line-height: 1;
-      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
     }
 
     .sigma-brand span {
       color: var(--accent);
     }
 
-    .sigma-login-logo {
-      font-size: 1.45rem;
+    .sigma-sf-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.78rem;
       font-weight: 800;
-      letter-spacing: 0.02em;
-      color: var(--text-main);
-      line-height: 1.1;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      border: none;
+      white-space: nowrap;
     }
 
-    .sigma-login-logo span {
-      color: var(--accent);
+    .sigma-sf-chip:hover {
+      background: var(--accent-hover);
+    }
+
+    .sigma-nav-chips {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
     }
 
     .sigma-nav-chip {
-      background-color: var(--bg-elevated);
-      color: var(--text-secondary);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 0.34rem 0.72rem;
-      font-size: 0.82rem;
+      padding: 0.28rem 0.65rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .sigma-nav-chip:hover,
-    .sigma-nav-chip.active {
-      background-color: var(--accent);
-      color: #ffffff;
+    .sigma-nav-chip:hover {
       border-color: var(--accent);
+    }
+
+    .sigma-nav-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
     }
 
     .sigma-nav-chip.pro-chip {
-      border-color: var(--accent);
-      background-color: var(--accent-soft);
-      color: var(--text-main);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: var(--pro-gold);
     }
 
     .sigma-nav-chip.pro-chip.active {
-      background-color: var(--accent);
-      color: #ffffff;
+      background: var(--pro-gold);
+      border-color: var(--pro-gold);
+      color: #111318;
     }
 
     .sigma-nav-chip.founder-chip {
-      border-color: #ef4444;
-      background-color: var(--danger-soft);
-      color: var(--text-main);
+      border-color: rgba(225, 29, 72, 0.65);
+      color: #ff6b8b;
+    }
+
+    body.sigma-theme-light .sigma-nav-chip.founder-chip {
+      color: #be123c;
     }
 
     .sigma-nav-chip.founder-chip.active {
-      background-color: #dc2626;
-      border-color: #dc2626;
+      background: var(--accent);
+      border-color: var(--accent);
       color: #ffffff;
     }
 
-    .sigma-founder-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.28rem;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      background-color: var(--danger-soft);
-      border: 1px solid #ef4444;
-      color: var(--handle-color);
-    }
-
-    .sigma-ban-banner {
-      background-color: var(--danger-soft);
-      border: 1px solid #ef4444;
-      border-radius: 10px;
-      padding: 0.85rem 1rem;
-      margin-bottom: 0.9rem;
-      font-size: 0.88rem;
-      color: var(--text-main);
-    }
-
-    .sigma-mod-item {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.9rem;
+    .sigma-header-actions {
       display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
     }
 
-    .sigma-avatar-circle-btn {
+    .sigma-icon-btn {
       width: 36px;
       height: 36px;
-      border-radius: 999px;
-      background-color: var(--bg-elevated);
-      color: var(--text-main);
-      border: 1.5px solid var(--border);
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface-2);
+      color: var(--text-primary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      overflow: hidden;
-      padding: 0;
       font-size: 0.95rem;
-      transition: border-color 0.2s, transform 0.15s;
+      font-weight: 700;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      padding: 0;
+      overflow: hidden;
     }
 
-    .sigma-avatar-circle-btn:hover,
-    .sigma-avatar-circle-btn.active {
+    .sigma-icon-btn:hover,
+    .sigma-icon-btn.active {
       border-color: var(--accent);
-      transform: scale(1.03);
     }
 
-    .sigma-avatar-circle-btn img {
+    .sigma-icon-btn.active {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .sigma-icon-btn img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .sigma-header-right {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
+    .sigma-user-pill {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      background-color: var(--bg-surface-2);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      max-width: 190px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
-    .sigma-icon-btn {
-      width: 36px;
-      height: 36px;
+    .sigma-pro-pill {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #111318;
+      background-color: var(--pro-gold);
+      padding: 0.25rem 0.6rem;
       border-radius: 999px;
-      background-color: var(--bg-elevated);
-      color: var(--text-main);
-      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .sigma-founder-pill {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #ffffff;
+      background-color: var(--accent);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .sigma-btn {
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 0.98rem;
-      transition: border-color 0.2s, background-color 0.2s;
+      gap: 0.35rem;
+      text-decoration: none;
     }
 
-    .sigma-icon-btn:hover,
-    .sigma-icon-btn.active {
+    .sigma-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .sigma-btn.secondary {
+      background-color: var(--bg-surface-2);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .sigma-btn.secondary:hover {
       border-color: var(--accent);
-      background-color: var(--accent-soft);
+    }
+
+    .sigma-btn.recording {
+      background-color: var(--danger);
+      color: #ffffff;
     }
 
     .sigma-login-screen {
-      min-height: calc(100vh - 64px);
+      min-height: calc(100vh - 58px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -251,31 +281,42 @@
 
     .sigma-login-box {
       width: 100%;
-      max-width: 450px;
-      background-color: var(--bg-card);
+      max-width: 420px;
+      background-color: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1.5rem;
+      padding: 1.75rem;
+    }
+
+    .sigma-login-logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+    }
+
+    .sigma-login-logo span {
+      color: var(--accent);
     }
 
     .sigma-auth-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.4rem;
-      margin: 1.1rem 0;
-      background-color: var(--bg-elevated);
-      padding: 0.3rem;
+      gap: 0.35rem;
+      background-color: var(--bg-surface-2);
+      padding: 0.25rem;
       border-radius: 10px;
       border: 1px solid var(--border);
+      margin-top: 1rem;
+      margin-bottom: 1.1rem;
     }
 
     .sigma-auth-tab {
       background: transparent;
-      color: var(--text-muted);
       border: none;
+      color: var(--text-secondary);
+      padding: 0.45rem 0.35rem;
       border-radius: 8px;
-      padding: 0.45rem 0.4rem;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -285,295 +326,26 @@
       color: #ffffff;
     }
 
-    .sigma-remember-row {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      margin-bottom: 0.85rem;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .sigma-remember-row input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    main#sigma-social-screen {
-      max-width: 1080px;
-      margin: 1.5rem auto;
-      padding: 0 1.15rem 3.5rem;
-    }
-
-    .sigma-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.4rem;
-      margin-bottom: 1.15rem;
-    }
-
-    .sigma-search-panel {
-      display: none;
-      margin-bottom: 1rem;
-    }
-
-    .sigma-search-panel.open {
-      display: block;
-    }
-
-    .sigma-search-bar {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .sigma-search-bar input {
-      flex: 1;
-      min-width: 210px;
-      background-color: var(--bg-elevated);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.6rem 0.8rem;
-      font-size: 0.95rem;
-    }
-
-    .sigma-filter-pills {
-      display: flex;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-      margin-top: 0.7rem;
-    }
-
-    .sigma-pill {
-      background-color: var(--bg-elevated);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.3rem 0.78rem;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .sigma-pill.active {
-      background-color: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-
-    .sigma-results-list {
-      margin-top: 0.85rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 0.65rem;
-    }
-
-    .sigma-result-item {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.85rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.55rem;
-    }
-
-    .sigma-grid-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 1rem;
-      margin-top: 0.85rem;
-    }
-
-    .sigma-form-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.75rem;
-    }
-
-    .sigma-feature-card {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.15rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .sigma-feature-card.selected-plan {
-      border-color: var(--accent);
-      background-color: var(--accent-soft);
-    }
-
-    .sigma-price-big {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.15;
-    }
-
-    .sigma-coach-join-box {
-      margin-top: 1.35rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1rem;
-    }
-
-    .sigma-coach-panel {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.15rem;
-    }
-
-    .sigma-pay-methods-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.65rem;
-      margin-top: 0.75rem;
-    }
-
-    @media (max-width: 600px) {
-      .sigma-pay-methods-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .sigma-pay-method-btn {
-      background-color: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.75rem 0.9rem;
-      text-align: left;
-      cursor: pointer;
-      transition: border-color 0.15s, background-color 0.15s;
-    }
-
-    .sigma-pay-method-btn:hover {
-      border-color: var(--accent);
-    }
-
-    .sigma-pay-method-btn.active {
-      border-color: var(--accent);
-      background-color: var(--accent-soft);
-    }
-
-    .sigma-pay-method-btn strong {
-      display: block;
-      font-size: 0.92rem;
-    }
-
-    .sigma-pay-method-btn span {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 0.15rem;
-    }
-
-    .sigma-pay-details-box {
-      margin-top: 0.85rem;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.85rem 0.95rem;
-    }
-
-    .sigma-pay-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      padding: 0.45rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .sigma-pay-row:last-child {
-      border-bottom: none;
-    }
-
-    .sigma-pay-copy-btn {
-      background-color: var(--bg-elevated);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 0.28rem 0.6rem;
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .sigma-pay-copy-btn:hover {
-      border-color: var(--accent);
-    }
-
-    .sigma-diet-plan-box {
-      margin-top: 1rem;
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.15rem;
-    }
-
-    .sigma-meal-row {
-      padding: 0.6rem 0.75rem;
-      border-radius: 8px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      margin-top: 0.5rem;
-      font-size: 0.9rem;
-    }
-
-    .sigma-exercise-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      padding-left: 0.25rem;
-    }
-
-    .sigma-exercise-list li::before {
-      content: "• ";
-      color: var(--accent);
-      font-weight: 700;
-    }
-
     .sigma-field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.95rem;
     }
 
     .sigma-field label {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      font-weight: 600;
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.35rem;
     }
 
     .sigma-field input,
     .sigma-field textarea,
     .sigma-field select {
-      background-color: var(--bg-elevated);
-      color: var(--text-main);
+      width: 100%;
+      background-color: var(--bg-surface-2);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0.6rem 0.75rem;
+      color: var(--text-primary);
       font-size: 0.95rem;
       font-family: inherit;
     }
@@ -585,280 +357,828 @@
     }
 
     .sigma-password-wrap input {
-      width: 100%;
       padding-right: 2.6rem;
     }
 
     .sigma-eye-btn {
       position: absolute;
       right: 0.45rem;
+      top: 50%;
+      transform: translateY(-50%);
       background: transparent;
       border: none;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       cursor: pointer;
-      padding: 0.25rem;
+      width: 32px;
+      height: 32px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       border-radius: 6px;
-      transition: color 0.15s, background-color 0.15s;
     }
 
     .sigma-eye-btn:hover {
-      color: var(--text-main);
-      background-color: var(--accent-soft);
+      color: var(--text-primary);
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .sigma-remember-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .sigma-remember-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
     }
 
     .sigma-field textarea {
-      min-height: 92px;
+      min-height: 84px;
       resize: vertical;
     }
 
-    .sigma-btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-      margin-top: 0.5rem;
-    }
-
-    .sigma-btn {
-      background-color: var(--accent);
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      padding: 0.58rem 0.95rem;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      text-decoration: none;
-    }
-
-    .sigma-btn:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .sigma-btn.secondary {
-      background-color: var(--bg-elevated);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-    }
-
-    .sigma-btn.recording {
-      background-color: #7f1d1d;
-      outline: 2px solid #fca5a5;
-    }
-
-    .sigma-badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      padding: 0.22rem 0.6rem;
-      border-radius: 999px;
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-    }
-
-    .sigma-verified-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.28rem;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 0.22rem 0.65rem;
-      border-radius: 999px;
-      background-color: rgba(34, 197, 94, 0.14);
-      border: 1px solid var(--ok);
-      color: var(--ok);
-    }
-
-    .sigma-crypto-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0.22rem 0.6rem;
-      border-radius: 999px;
-      background-color: var(--accent-soft);
-      border: 1px solid var(--accent);
-      color: var(--text-main);
+    .sigma-field input:focus,
+    .sigma-field textarea:focus,
+    .sigma-field select:focus {
+      outline: none;
+      border-color: var(--accent);
     }
 
     .sigma-feedback {
       margin-top: 0.75rem;
-      font-size: 0.86rem;
-      color: var(--text-muted);
+      font-size: 0.85rem;
+      min-height: 1.2em;
+      color: var(--danger);
     }
 
     .sigma-feedback.ok {
       color: var(--ok);
     }
 
-    .sigma-settings-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 1rem;
+    .sigma-ban-banner {
+      background-color: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.86rem;
+      margin-bottom: 0.9rem;
     }
 
-    .sigma-setting-box {
-      background-color: var(--bg-elevated);
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    .sigma-card {
+      background-color: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.1rem;
+      border-radius: 14px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .sigma-search-panel {
+      display: none;
+      margin-bottom: 1.25rem;
+    }
+
+    .sigma-search-panel.open {
+      display: block;
+    }
+
+    .sigma-search-bar {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .sigma-search-bar input {
+      flex: 1;
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.55rem 0.95rem;
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    .sigma-search-bar input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .sigma-filter-pills {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+
+    .sigma-pill {
+      background-color: var(--bg-surface-2);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sigma-pill.active {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .sigma-results-list {
+      margin-top: 0.9rem;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 0.85rem;
+      gap: 0.6rem;
     }
 
-    .sigma-setting-row {
+    .sigma-result-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-    }
-
-    .sigma-switch-btn {
-      min-width: 112px;
-      justify-content: center;
-    }
-
-    .sigma-chat-shell {
-      display: grid;
-      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
-      gap: 1rem;
-      margin-top: 0.85rem;
-      min-height: 490px;
-    }
-
-    @media (max-width: 780px) {
-      .sigma-chat-shell {
-        grid-template-columns: minmax(0, 1fr);
-        min-height: auto;
-      }
-    }
-
-    .sigma-chat-threads {
-      background-color: var(--bg-elevated);
+      padding: 0.7rem 0.85rem;
+      border-radius: 10px;
+      background-color: var(--bg-surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.75rem;
+    }
+
+    .sigma-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background-color: rgba(225, 29, 72, 0.16);
+      color: #ff6b8b;
+      border: 1px solid rgba(225, 29, 72, 0.35);
+    }
+
+    body.sigma-theme-light .sigma-badge {
+      color: #be123c;
+    }
+
+    .sigma-verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background-color: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    body.sigma-theme-light .sigma-verified-badge {
+      color: #15803d;
+    }
+
+    .sigma-crypto-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background-color: rgba(245, 158, 11, 0.15);
+      color: var(--pro-gold);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .sigma-founder-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background-color: rgba(225, 29, 72, 0.18);
+      color: #ff6b8b;
+      border: 1px solid rgba(225, 29, 72, 0.5);
+    }
+
+    body.sigma-theme-light .sigma-founder-badge {
+      color: #be123c;
+    }
+
+    .sigma-media-picker {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    .sigma-camera-box {
+      margin-top: 0.85rem;
+      padding: 0.85rem;
+      border-radius: 10px;
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .sigma-camera-box video {
+      width: 100%;
+      max-height: 300px;
+      border-radius: 8px;
+      background: #000000;
+      display: block;
+    }
+
+    .sigma-draft-preview {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+
+    .sigma-draft-preview img,
+    .sigma-draft-preview video {
+      max-width: 180px;
+      max-height: 140px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+
+    .sigma-btn-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.85rem;
+    }
+
+    .sigma-feed-list {
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
-      max-height: 540px;
-      overflow-y: auto;
-      overflow-x: hidden;
-      min-width: 0;
+      gap: 1rem;
+      margin-top: 0.75rem;
     }
 
-    .sigma-thread-btn {
+    .sigma-post-card {
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .sigma-post-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .sigma-post-author {
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .sigma-post-meta {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .sigma-post-text {
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 0.65rem;
+      font-size: 0.95rem;
+    }
+
+    .sigma-post-edit-box {
+      margin-bottom: 0.75rem;
+    }
+
+    .sigma-post-edit-box textarea {
       width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      overflow: hidden;
-      background-color: var(--bg-card);
-      color: var(--text-main);
+      min-height: 76px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem;
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-family: inherit;
+      resize: vertical;
+    }
+
+    .sigma-post-media {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .sigma-post-media img,
+    .sigma-post-media video {
+      width: 100%;
+      max-height: 320px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+      background: #000000;
+    }
+
+    .sigma-kebab-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .sigma-kebab-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sigma-kebab-btn:hover,
+    .sigma-kebab-btn.active {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border);
+    }
+
+    .sigma-kebab-menu {
+      display: none;
+      position: absolute;
+      top: 36px;
+      right: 0;
+      min-width: 215px;
+      background-color: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0.7rem 0.8rem;
+      padding: 0.35rem;
+      z-index: 40;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .sigma-kebab-menu.open {
+      display: block;
+    }
+
+    .sigma-kebab-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 7px;
+      padding: 0.5rem 0.65rem;
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 500;
       text-align: left;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 0.65rem;
-      transition: border-color 0.15s, background-color 0.15s;
+      gap: 0.5rem;
     }
 
-    .sigma-thread-btn:hover {
+    .sigma-kebab-item:hover {
+      background-color: var(--bg-surface-2);
+    }
+
+    .sigma-kebab-item.danger {
+      color: var(--danger);
+    }
+
+    .sigma-kebab-item.saved {
+      color: #facc15;
+    }
+
+    .sigma-kebab-item.pro-option {
+      color: var(--pro-gold);
+      font-weight: 700;
+    }
+
+    .sigma-kebab-divider {
+      height: 1px;
+      background-color: var(--border);
+      margin: 0.3rem 0;
+    }
+
+    .sigma-reactions-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      padding-top: 0.55rem;
+      border-top: 1px solid var(--border);
+      margin-bottom: 0.45rem;
+      min-height: 1.5rem;
+    }
+
+    .sigma-reaction-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+    }
+
+    .sigma-post-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .sigma-action-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .sigma-action-btn:hover,
+    .sigma-action-btn.active {
+      color: var(--text-primary);
       border-color: var(--accent);
     }
 
+    .sigma-reaction-picker {
+      display: none;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+      margin-top: 0.55rem;
+      padding: 0.45rem;
+      border-radius: 10px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+    }
+
+    .sigma-reaction-picker.open {
+      display: flex;
+    }
+
+    .sigma-reaction-option {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.28rem 0.58rem;
+      font-size: 0.8rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .sigma-reaction-option:hover {
+      border-color: var(--accent);
+    }
+
+    .sigma-reaction-option.reacted {
+      background-color: rgba(225, 29, 72, 0.2);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .sigma-comments-box {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+
+    .sigma-comments-box.open {
+      display: block;
+    }
+
+    .sigma-comment-item {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.65rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    .sigma-comment-form {
+      display: flex;
+      gap: 0.45rem;
+      margin-top: 0.5rem;
+    }
+
+    .sigma-comment-form input {
+      flex: 1;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.65rem;
+      color: var(--text-primary);
+      font-size: 0.85rem;
+    }
+
+    .sigma-profile-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .sigma-profile-hero {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .sigma-profile-avatar-wrap {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      flex-shrink: 0;
+    }
+
+    .sigma-profile-avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background-color: var(--bg-surface-2);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      overflow: hidden;
+    }
+
+    .sigma-profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sigma-profile-avatar-plus {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      color: #ffffff;
+      border: 2px solid var(--bg-surface);
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sigma-profile-avatar-plus:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .sigma-profile-stats-block {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .sigma-profile-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .sigma-stat-box {
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.5rem 0.4rem;
+      text-align: center;
+    }
+
+    .sigma-stat-num {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .sigma-stat-label {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .sigma-profile-bio-block {
+      margin-bottom: 1rem;
+    }
+
+    .sigma-profile-handle {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.35rem;
+    }
+
+    .sigma-profile-bio {
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+    }
+
+    .sigma-profile-grid-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+
+    .sigma-profile-grid-header h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .sigma-profile-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+    }
+
+    .sigma-profile-tile {
+      aspect-ratio: 1 / 1;
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .sigma-profile-tile img,
+    .sigma-profile-tile video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #000000;
+    }
+
+    .sigma-profile-empty-box {
+      text-align: center;
+      padding: 1.75rem 1rem;
+      border-radius: 12px;
+      background-color: var(--bg-surface-2);
+      border: 1px dashed var(--border);
+      color: var(--text-secondary);
+    }
+
+    .sigma-chat-shell {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 0.85rem;
+      min-height: 390px;
+    }
+
+    .sigma-chat-threads {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .sigma-thread-btn {
+      width: 100%;
+      text-align: left;
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .sigma-thread-btn:hover,
     .sigma-thread-btn.active {
       border-color: var(--accent);
-      background-color: var(--accent-soft);
+      background-color: rgba(225, 29, 72, 0.12);
     }
 
     .sigma-thread-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 999px;
-      background-color: var(--bg-elevated);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--bg-surface);
       border: 1px solid var(--border);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
-      font-weight: 700;
+      font-size: 0.95rem;
       flex-shrink: 0;
     }
 
     .sigma-thread-info {
-      display: block;
       min-width: 0;
       flex: 1;
-      overflow: hidden;
     }
 
     .sigma-thread-name {
-      display: block;
+      font-size: 0.86rem;
       font-weight: 700;
-      font-size: 0.92rem;
-      color: var(--text-main);
-      white-space: nowrap;
+      display: block;
       overflow: hidden;
       text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .sigma-thread-sub {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
       display: block;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .sigma-chat-room {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
       display: flex;
       flex-direction: column;
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       overflow: hidden;
-      min-height: 460px;
-      min-width: 0;
     }
 
     .sigma-chat-room-header {
-      padding: 0.85rem 1rem;
-      background-color: var(--bg-card);
+      padding: 0.7rem 0.9rem;
+      background-color: var(--bg-surface);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.65rem;
+      gap: 0.5rem;
       flex-wrap: wrap;
     }
 
     .sigma-chat-messages {
       flex: 1;
-      padding: 1rem;
+      padding: 0.85rem;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
-      max-height: 360px;
+      gap: 0.55rem;
+      max-height: 290px;
       overflow-y: auto;
     }
 
     .sigma-msg-bubble {
-      max-width: 78%;
-      padding: 0.65rem 0.85rem;
-      border-radius: 14px;
-      font-size: 0.92rem;
+      max-width: 82%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
       word-break: break-word;
     }
 
@@ -871,592 +1191,307 @@
 
     .sigma-msg-bubble.theirs {
       align-self: flex-start;
-      background-color: var(--bg-card);
-      color: var(--text-main);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
       border: 1px solid var(--border);
       border-bottom-left-radius: 4px;
     }
 
     .sigma-msg-meta {
-      font-size: 0.72rem;
-      opacity: 0.82;
+      font-size: 0.7rem;
+      opacity: 0.8;
       margin-top: 0.25rem;
       display: flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.3rem;
     }
 
     .sigma-chat-input-bar {
-      padding: 0.75rem;
-      background-color: var(--bg-card);
-      border-top: 1px solid var(--border);
       display: flex;
-      gap: 0.5rem;
-      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 0.75rem;
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border);
     }
 
     .sigma-chat-input-bar input {
       flex: 1;
-      min-width: 0;
-      background-color: var(--bg-elevated);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.6rem 0.95rem;
-      font-size: 0.92rem;
-      font-family: inherit;
-    }
-
-    .sigma-profile-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.15rem;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .sigma-profile-hero {
-      display: flex;
-      align-items: center;
-      gap: 1.4rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.15rem;
-    }
-
-    .sigma-profile-avatar-wrap {
-      position: relative;
-      width: 92px;
-      height: 92px;
-      flex-shrink: 0;
-    }
-
-    .sigma-profile-avatar {
-      width: 92px;
-      height: 92px;
-      border-radius: 999px;
-      background-color: var(--bg-elevated);
-      border: 2px solid var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      font-size: 2.1rem;
-    }
-
-    .sigma-profile-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .sigma-profile-avatar-plus {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      background-color: var(--accent);
-      color: #ffffff;
-      border: 2px solid var(--bg-card);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
-
-    .sigma-profile-stats-block {
-      flex: 1;
-      min-width: 240px;
-    }
-
-    .sigma-profile-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.6rem;
-      margin-bottom: 0.8rem;
-      text-align: center;
-    }
-
-    .sigma-stat-box {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.55rem 0.4rem;
-    }
-
-    .sigma-stat-num {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .sigma-stat-label {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .sigma-profile-bio-block {
-      margin-bottom: 1.15rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .sigma-profile-handle {
-      font-size: 0.85rem;
-      color: var(--handle-color);
-      font-weight: 600;
-      margin-bottom: 0.35rem;
-    }
-
-    .sigma-profile-bio {
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-      white-space: pre-wrap;
-    }
-
-    .sigma-profile-grid-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.85rem;
-      padding-bottom: 0.55rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .sigma-profile-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.65rem;
-    }
-
-    .sigma-profile-tile {
-      aspect-ratio: 1 / 1;
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      padding: 0.5rem;
-      text-align: center;
-    }
-
-    .sigma-profile-tile img,
-    .sigma-profile-tile video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .sigma-profile-empty-box {
-      background-color: var(--bg-elevated);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 2rem 1rem;
-      text-align: center;
-      color: var(--text-muted);
-    }
-
-    .sigma-media-picker {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .sigma-camera-box {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.9rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .sigma-camera-box video {
-      width: 100%;
-      max-height: 360px;
-      border-radius: 10px;
-      background-color: var(--bg-media);
-      display: block;
-    }
-
-    .sigma-draft-preview {
-      margin-top: 0.65rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.75rem;
-    }
-
-    .sigma-draft-preview img,
-    .sigma-draft-preview video,
-    .sigma-post-media img,
-    .sigma-post-media video {
-      width: 100%;
-      max-height: 400px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background-color: var(--bg-media);
-    }
-
-    .sigma-feed-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1.15rem;
-      margin-top: 1rem;
-    }
-
-    .sigma-post-card {
-      position: relative;
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.2rem;
-    }
-
-    .sigma-post-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 0.55rem;
-    }
-
-    .sigma-post-author {
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--text-main);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-    }
-
-    .sigma-post-meta {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .sigma-kebab-wrap {
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .sigma-kebab-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      background-color: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 1.15rem;
-      line-height: 1;
-    }
-
-    .sigma-header .sigma-kebab-btn {
-      background-color: var(--bg-elevated);
-      width: 38px;
-      height: 38px;
-    }
-
-    .sigma-kebab-btn:hover,
-    .sigma-kebab-btn.active {
-      border-color: var(--accent);
-      background-color: var(--accent-soft);
-    }
-
-    .sigma-kebab-menu {
-      display: none;
-      position: absolute;
-      right: 0;
-      top: 42px;
-      z-index: 30;
-      min-width: 225px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.4rem;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-    }
-
-    .sigma-kebab-menu.open {
-      display: flex;
-      flex-direction: column;
-      gap: 0.22rem;
-    }
-
-    .sigma-kebab-item {
-      width: 100%;
-      background: transparent;
-      color: var(--text-main);
-      border: none;
-      border-radius: 7px;
-      padding: 0.55rem 0.7rem;
-      text-align: left;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .sigma-kebab-item:hover {
-      background-color: var(--bg-elevated);
-    }
-
-    .sigma-kebab-item.saved {
-      color: var(--ok);
-    }
-
-    .sigma-kebab-item.pro-option {
-      color: var(--handle-color);
-    }
-
-    .sigma-kebab-item.danger {
-      color: #ef4444;
-    }
-
-    .sigma-kebab-item.danger:hover {
-      background-color: var(--accent-soft);
-    }
-
-    .sigma-kebab-divider {
-      height: 1px;
-      background-color: var(--border);
-      margin: 0.2rem 0;
-    }
-
-    .sigma-post-edit-box {
-      margin-bottom: 0.85rem;
-      padding: 0.75rem;
-      border-radius: 10px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-    }
-
-    .sigma-post-edit-box textarea {
-      width: 100%;
-      min-height: 82px;
-      background-color: var(--bg-elevated);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.55rem 0.7rem;
-      font-family: inherit;
-      font-size: 0.94rem;
-      resize: vertical;
-    }
-
-    .sigma-post-text {
-      white-space: pre-wrap;
-      margin-bottom: 0.8rem;
-      font-size: 0.98rem;
-      color: var(--text-secondary);
-    }
-
-    .sigma-post-media {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 0.75rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .sigma-reactions-row {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.65rem;
-      font-size: 0.86rem;
-      color: var(--text-main);
-    }
-
-    .sigma-reaction-stat {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-      font-weight: 600;
-    }
-
-    .sigma-post-actions {
-      display: flex;
-      gap: 0.55rem;
-      flex-wrap: wrap;
-      padding-top: 0.65rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .sigma-action-btn {
-      background-color: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.45rem 0.85rem;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .sigma-action-btn:hover,
-    .sigma-action-btn.active {
-      border-color: var(--accent);
-      background-color: var(--accent-soft);
-    }
-
-    .sigma-reaction-picker {
-      display: none;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 0.65rem;
-      padding: 0.6rem 0.75rem;
-      border-radius: 10px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-    }
-
-    .sigma-reaction-picker.open {
-      display: flex;
-    }
-
-    .sigma-reaction-option {
-      background-color: var(--bg-elevated);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.3rem 0.78rem;
-      font-size: 0.85rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.38rem;
-    }
-
-    .sigma-reaction-option:hover,
-    .sigma-reaction-option.reacted {
-      border-color: var(--accent);
-      background-color: var(--accent-soft);
-      font-weight: 600;
-    }
-
-    .sigma-comments-box {
-      display: none;
-      margin-top: 0.8rem;
-      padding-top: 0.75rem;
-      border-top: 1px dashed var(--border);
-    }
-
-    .sigma-comments-box.open {
-      display: block;
-    }
-
-    .sigma-comment-item {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.55rem 0.75rem;
-      margin-bottom: 0.5rem;
-      font-size: 0.88rem;
-    }
-
-    .sigma-comment-form {
-      display: flex;
-      gap: 0.5rem;
-      margin-top: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .sigma-comment-form input {
-      flex: 1;
-      min-width: 170px;
-      background-color: var(--bg-card);
-      color: var(--text-main);
+      background-color: var(--bg-surface-2);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0.5rem 0.7rem;
+      color: var(--text-primary);
       font-size: 0.88rem;
+    }
+
+    .sigma-chat-input-bar input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .sigma-settings-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .sigma-setting-box {
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .sigma-setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .sigma-switch-btn {
+      min-width: 155px;
+      justify-content: center;
+    }
+
+    .sigma-grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.85rem;
+    }
+
+    .sigma-feature-card {
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .sigma-feature-card.selected-plan {
+      border-color: var(--pro-gold);
+    }
+
+    .sigma-price-big {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .sigma-exercise-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .sigma-form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .sigma-diet-plan-box {
+      margin-top: 1rem;
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .sigma-meal-row {
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      margin-top: 0.55rem;
+      font-size: 0.88rem;
+    }
+
+    .sigma-pay-methods-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+    }
+
+    .sigma-pay-method-btn {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .sigma-pay-method-btn strong {
+      font-size: 0.9rem;
+    }
+
+    .sigma-pay-method-btn span {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .sigma-pay-method-btn.active {
+      border-color: var(--pro-gold);
+      background-color: rgba(245, 158, 11, 0.12);
+    }
+
+    .sigma-pay-details-box {
+      margin-top: 0.75rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.85rem;
+    }
+
+    .sigma-pay-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .sigma-pay-row:last-child {
+      border-bottom: none;
+    }
+
+    .sigma-pay-copy-btn {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 6px;
+      padding: 0.22rem 0.5rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sigma-pay-copy-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .sigma-coach-join-box {
+      margin-top: 1.15rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .sigma-coach-panel {
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .sigma-mod-item {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    @media (max-width: 600px) {
+      .sigma-chat-shell {
+        grid-template-columns: 1fr;
+      }
+      .sigma-form-grid-2,
+      .sigma-pay-methods-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
   <header class="sigma-header">
     <div class="sigma-header-left">
-      <div class="sigma-brand sigma-hidden" id="sigma-header-sf-brand" title="Ir al muro">S<span>F</span></div>
+      <div class="sigma-brand">Sigma<span>Fitness</span></div>
+      <button type="button" class="sigma-sf-chip sigma-hidden" id="sigma-header-sf-brand" title="Ir al muro SF">
+        SF
+      </button>
+      <span class="sigma-founder-pill sigma-hidden" id="sigma-founder-status-pill">🛡️ Fundador</span>
+      <span class="sigma-pro-pill sigma-hidden" id="sigma-pro-status-pill">👑 SF Pro</span>
+      <nav class="sigma-nav-chips" aria-label="Secciones de Sigma Fitness">
+        <button type="button" class="sigma-nav-chip sigma-hidden" data-nav-view="routines">Rutinas</button>
+        <button type="button" class="sigma-nav-chip sigma-hidden" data-nav-view="methods">Métodos</button>
+        <button type="button" class="sigma-nav-chip sigma-hidden" data-nav-view="coaches">Coach</button>
+        <button type="button" class="sigma-nav-chip pro-chip sigma-hidden" data-pro-only-nav data-nav-view="diets">🥗 Dietas</button>
+        <button type="button" class="sigma-nav-chip pro-chip sigma-hidden" data-pro-only-nav data-nav-view="ai-camera">📸 IA Comidas</button>
+        <button type="button" class="sigma-nav-chip founder-chip sigma-hidden" data-founder-only-nav data-nav-view="founder">🛡️ Moderación</button>
+      </nav>
+    </div>
+
+    <div class="sigma-header-actions">
       <button
         type="button"
         class="sigma-icon-btn sigma-hidden"
         id="sigma-search-toggle"
-        title="Buscar personas, coaches, grupos, rutinas o métodos"
-        aria-label="Buscar"
+        title="Buscar en Sigma Fitness"
+        aria-label="Buscar en Sigma Fitness"
       >
         🔍
       </button>
-      <button type="button" class="sigma-nav-chip sigma-hidden" data-nav-view="routines">Rutinas</button>
-      <button type="button" class="sigma-nav-chip sigma-hidden" data-nav-view="methods">Métodos</button>
-      <button type="button" class="sigma-nav-chip sigma-hidden" data-nav-view="coaches">Coach</button>
-      <button type="button" class="sigma-nav-chip pro-chip sigma-hidden" data-pro-only-nav data-nav-view="diets">
-        🥗 Dietas
-      </button>
-      <button type="button" class="sigma-nav-chip pro-chip sigma-hidden" data-pro-only-nav data-nav-view="ai-camera">
-        📸 IA Comidas
-      </button>
-      <button type="button" class="sigma-nav-chip founder-chip sigma-hidden" data-founder-only-nav data-nav-view="founder">
-        🛡️ Fundador
-      </button>
-      <button
-        type="button"
-        class="sigma-avatar-circle-btn sigma-hidden"
-        id="sigma-header-profile-btn"
-        title="Abrir mi perfil"
-        aria-label="Abrir mi perfil"
-      >
-        👤
-      </button>
-    </div>
 
-    <div class="sigma-header-right">
-      <span class="sigma-founder-badge sigma-hidden" id="sigma-founder-status-pill">🛡️ Fundador / Moderador</span>
-      <span class="sigma-crypto-pill sigma-hidden" id="sigma-pro-status-pill">👑 SF Pro</span>
       <button
         type="button"
         class="sigma-icon-btn sigma-hidden"
         id="sigma-header-messages-btn"
-        title="Mensajes cifrados"
-        aria-label="Mensajes cifrados"
+        title="Mensajes cifrados SF"
+        aria-label="Mensajes cifrados SF"
       >
-        💬
+        ✉️
       </button>
-      <span class="sigma-badge" id="sigma-header-user">Iniciar sesión</span>
+
+      <button
+        type="button"
+        class="sigma-icon-btn sigma-hidden"
+        id="sigma-header-profile-btn"
+        title="Ver perfil"
+        aria-label="Ver perfil"
+      >
+        👤
+      </button>
+
+      <span class="sigma-user-pill" id="sigma-header-user">Iniciar sesión</span>
 
       <div class="sigma-kebab-wrap sigma-hidden" id="sigma-main-kebab-wrap">
         <button
           type="button"
           class="sigma-kebab-btn"
           id="sigma-main-kebab-btn"
-          title="Menú principal"
-          aria-label="Menú principal"
+          title="Más opciones"
+          aria-label="Más opciones"
         >
           ⋮
         </button>
         <div class="sigma-kebab-menu" id="sigma-main-kebab-menu">
-          <button type="button" class="sigma-kebab-item pro-option sigma-hidden" data-founder-only-nav id="sigma-menu-founder-btn">
+          <button type="button" class="sigma-kebab-item sigma-hidden" data-founder-only-nav id="sigma-menu-founder-btn">
             <span>🛡️</span>
-            <span>Panel Fundador y Moderación</span>
+            <span>Panel de Fundador y Moderación</span>
           </button>
           <button type="button" class="sigma-kebab-item pro-option" id="sigma-menu-pro-btn">
             <span>👑</span>
@@ -2106,16 +2141,15 @@
               <span class="sigma-badge" id="sigma-verif-status-badge">Sin verificar</span>
             </div>
             <p class="sigma-post-meta" style="margin-bottom: 0.7rem;">
-              Solicita la insignia verificada como <strong>Atleta</strong>, <strong>Entrenador</strong> o <strong>Creador de contenido</strong> indicando tu motivo.
+              Solicita o administra la insignia verificada como <strong>Entrenador</strong> o <strong>Atleta</strong> indicando tu motivo.
             </p>
 
             <form id="sigma-verification-form">
               <div class="sigma-field">
                 <label for="sigma-verif-category">Categoría de verificación</label>
                 <select id="sigma-verif-category">
-                  <option value="Atleta">Verificación de Atleta</option>
                   <option value="Entrenador">Verificación de Entrenador</option>
-                  <option value="Creador de contenido">Verificación de Creador de contenido</option>
+                  <option value="Atleta">Verificación de Atleta</option>
                 </select>
               </div>
 
@@ -2123,7 +2157,7 @@
                 <label for="sigma-verif-reason">Motivo o respaldo</label>
                 <textarea
                   id="sigma-verif-reason"
-                  placeholder="Ej: Entreno halterofilia / fuerza, soy coach certificado o creo contenido de entrenamiento..."
+                  placeholder="Ej: Entrenador certificado en SF, halterofilia, hipertrofia o preparación física..."
                   style="min-height: 74px;"
                   required
                 ></textarea>
@@ -2239,7 +2273,7 @@
         <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
           <h2 id="sigma-prof-handle-title">@usuario</h2>
           <span class="sigma-badge" id="sigma-prof-role-badge">Fundador</span>
-          <span class="sigma-verified-badge sigma-hidden" id="sigma-prof-verified-badge">✓ Verificado</span>
+          <span class="sigma-verified-badge sigma-hidden" id="sigma-prof-verified-badge">✓ Verificado · Entrenador</span>
         </div>
         <button type="button" class="sigma-btn secondary" data-back-feed>← Volver al muro</button>
       </div>
@@ -2291,7 +2325,7 @@
       <div class="sigma-profile-bio-block">
         <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
           <h3 id="sigma-prof-name" style="font-size: 1.05rem;">Juan Luis Rodríguez</h3>
-          <span class="sigma-verified-badge sigma-hidden" id="sigma-prof-inline-verified">✓ Verificado</span>
+          <span class="sigma-verified-badge sigma-hidden" id="sigma-prof-inline-verified">✓ Entrenador</span>
         </div>
         <div class="sigma-profile-handle" id="sigma-prof-username">@juanluis_sf</div>
         <p class="sigma-profile-bio" id="sigma-prof-bio">Disciplina, fuerza y constancia en SF.</p>
@@ -2616,7 +2650,7 @@
           handle: "@juanluis_sf",
           role: "Fundador",
           verified: true,
-          verificationCategory: "Creador de contenido",
+          verificationCategory: "Entrenador",
           text: "Bienvenidos a Sigma Fitness (SF). Este espacio es para entrenar con cabeza, compartir avances reales, conectar con coaches y crecer en comunidad.",
           media: [],
           createdAt: "Hoy",
@@ -2654,7 +2688,7 @@
       let currentDmPrivacy = "everyone";
       let currentVerification = {
         status: "none",
-        category: "Atleta",
+        category: "Entrenador",
         reason: "",
         updatedAt: ""
       };
@@ -2682,8 +2716,16 @@
         return Boolean(activeUser && isFounderEmail(activeUser.email));
       }
 
+      function sanitizeCategory(cat) {
+        if (!cat || cat === "Creador de contenido") return "Entrenador";
+        return cat;
+      }
+
       function buildFounderRecord(existing) {
         const base = existing && typeof existing === "object" ? existing : {};
+        const prevVerif = base.verification && typeof base.verification === "object" ? base.verification : {};
+        const cleanCategory = sanitizeCategory(prevVerif.category);
+
         return {
           ...base,
           name: base.name || "Juan Luis Rodríguez",
@@ -2698,14 +2740,15 @@
           savedPosts: Array.isArray(base.savedPosts) ? base.savedPosts : [],
           privacyAccount: base.privacyAccount || "public",
           privacyDm: base.privacyDm || "everyone",
-          verification: base.verification && base.verification.status === "verified"
-            ? base.verification
-            : {
-                status: "verified",
-                category: "Creador de contenido",
-                reason: "Cuenta oficial del fundador y moderador de Sigma Fitness.",
-                updatedAt: new Date().toISOString()
-              }
+          verification: {
+            status: "verified",
+            category: cleanCategory,
+            reason:
+              prevVerif.reason && !prevVerif.reason.toLowerCase().includes("creador de contenido")
+                ? prevVerif.reason
+                : "Cuenta verificada como Entrenador en Sigma Fitness.",
+            updatedAt: prevVerif.updatedAt || new Date().toISOString()
+          }
         };
       }
 
@@ -3388,8 +3431,9 @@
         const submitBtn = document.getElementById("sigma-verif-submit-btn");
         const resetBtn = document.getElementById("sigma-verif-reset-btn");
 
-        if (catSelect && currentVerification.category) {
-          catSelect.value = currentVerification.category;
+        const cleanCategory = sanitizeCategory(currentVerification.category);
+        if (catSelect) {
+          catSelect.value = cleanCategory;
         }
         if (reasonInput && typeof currentVerification.reason === "string") {
           reasonInput.value = currentVerification.reason;
@@ -3401,9 +3445,9 @@
         if (badge) {
           badge.className = isVerified ? "sigma-verified-badge" : "sigma-badge";
           if (isVerified) {
-            badge.textContent = `✓ Verificado · ${currentVerification.category || "Atleta"}`;
+            badge.textContent = `✓ Verificado · ${cleanCategory}`;
           } else if (isPending) {
-            badge.textContent = `⏳ Pendiente · ${currentVerification.category || "Atleta"}`;
+            badge.textContent = `⏳ Pendiente · ${cleanCategory}`;
           } else {
             badge.textContent = "Sin verificar";
           }
@@ -4042,17 +4086,19 @@
         if (roleBadge) roleBadge.textContent = isCurrentUserFounder() ? `${role} · Moderador` : role;
 
         const isVerified = currentVerification.status === "verified";
+        const displayVerifCategory = sanitizeCategory(currentVerification.category);
+
         if (profVerifiedBadge) {
           profVerifiedBadge.classList.toggle("sigma-hidden", !isVerified);
-          profVerifiedBadge.textContent = `✓ Verificado · ${currentVerification.category || "Atleta"}`;
+          profVerifiedBadge.textContent = `✓ Verificado · ${displayVerifCategory}`;
         }
         if (inlineVerifiedBadge) {
           inlineVerifiedBadge.classList.toggle("sigma-hidden", !isVerified);
-          inlineVerifiedBadge.textContent = `✓ ${currentVerification.category || "Verificado"}`;
+          inlineVerifiedBadge.textContent = `✓ ${displayVerifCategory}`;
         }
         if (verifNote) {
           if (isVerified && currentVerification.reason) {
-            verifNote.textContent = `Verificación (${currentVerification.category}): ${currentVerification.reason}`;
+            verifNote.textContent = `Verificación (${displayVerifCategory}): ${currentVerification.reason}`;
             verifNote.classList.remove("sigma-hidden");
           } else {
             verifNote.classList.add("sigma-hidden");
@@ -4198,12 +4244,24 @@
         const rec = getCurrentUserRecord();
         currentAccountPrivacy = (rec && rec.privacyAccount) || "public";
         currentDmPrivacy = (rec && rec.privacyDm) || "everyone";
-        currentVerification = (rec && rec.verification) || {
-          status: "none",
-          category: (rec && rec.role) === "Entrenador" ? "Entrenador" : "Atleta",
+
+        const rawVerif = (rec && rec.verification) || {
+          status: isFounderEmail(user.email) ? "verified" : "none",
+          category: "Entrenador",
           reason: "",
           updatedAt: ""
         };
+        const cleanCat = sanitizeCategory(rawVerif.category);
+        currentVerification = {
+          ...rawVerif,
+          category: cleanCat
+        };
+        if (rawVerif.category !== cleanCat) {
+          updateCurrentUserRecord((u) => {
+            u.verification = { ...currentVerification };
+          });
+        }
+
         loadUserProState(user.email);
         loadUserAiMeals(user.email);
         activeSanctions = getSanctions().filter((s) => !isSanctionExpired(s));
@@ -4631,7 +4689,9 @@
                 : "";
 
             const showVerified = Boolean(post.verified || (isOwner && currentVerification.status === "verified"));
-            const verifLabel = (isOwner && currentVerification.category) || post.verificationCategory || "Verificado";
+            const verifLabel = sanitizeCategory(
+              (isOwner && currentVerification.category) || post.verificationCategory || "Entrenador"
+            );
 
             return `
               <article class="sigma-post-card" data-post-id="${escapeAttr(post.id)}">
@@ -5434,7 +5494,7 @@
       document.getElementById("sigma-verification-form")?.addEventListener("submit", (e) => {
         e.preventDefault();
         if (!activeUser) return;
-        const cat = document.getElementById("sigma-verif-category")?.value || "Atleta";
+        const cat = sanitizeCategory(document.getElementById("sigma-verif-category")?.value || "Entrenador");
         const reason = (document.getElementById("sigma-verif-reason")?.value || "").trim();
         const vMsg = document.getElementById("sigma-verif-msg");
 
@@ -5468,7 +5528,7 @@
 
       document.getElementById("sigma-verif-approve-btn")?.addEventListener("click", () => {
         if (!activeUser) return;
-        const cat = document.getElementById("sigma-verif-category")?.value || "Atleta";
+        const cat = sanitizeCategory(document.getElementById("sigma-verif-category")?.value || "Entrenador");
         const reason =
           (document.getElementById("sigma-verif-reason")?.value || "").trim() ||
           `Cuenta verificada como ${cat} en Sigma Fitness.`;
@@ -5497,7 +5557,7 @@
         if (!activeUser) return;
         currentVerification = {
           status: "none",
-          category: "Atleta",
+          category: "Entrenador",
           reason: "",
           updatedAt: ""
         };
@@ -5807,6 +5867,7 @@
         const authorHandle = (rec && rec.username) || activeUser.username || slugHandle(authorName);
         const authorRole = (rec && rec.role) || activeUser.role || "Miembro";
         const isVerif = currentVerification.status === "verified";
+        const cleanVerifCat = sanitizeCategory(currentVerification.category);
 
         const posts = getPosts();
         const newPost = {
@@ -5815,7 +5876,7 @@
           handle: authorHandle,
           role: authorRole,
           verified: isVerif,
-          verificationCategory: isVerif ? currentVerification.category : "",
+          verificationCategory: isVerif ? cleanVerifCat : "",
           text,
           media: [...draftMedia],
           createdAt: "Ahora",
