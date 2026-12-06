@@ -241,7 +241,6 @@
       background-color: var(--accent-soft);
     }
 
-    /* Vista exclusiva de Acceso */
     .sigma-login-screen {
       min-height: calc(100vh - 64px);
       display: flex;
@@ -304,7 +303,6 @@
       cursor: pointer;
     }
 
-    /* Vista principal de la red social */
     main#sigma-social-screen {
       max-width: 1080px;
       margin: 1.5rem auto;
@@ -424,7 +422,6 @@
       line-height: 1.15;
     }
 
-    /* Bloque de reclutamiento y alta de coaches en la sección Coach */
     .sigma-coach-join-box {
       margin-top: 1.35rem;
       padding-top: 1.25rem;
@@ -441,7 +438,6 @@
       padding: 1.15rem;
     }
 
-    /* Selector de métodos de pago en SF Pro */
     .sigma-pay-methods-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2610,13 +2606,14 @@
       };
 
       const FOUNDER_EMAIL = "rodriguezcj850@gmail.com";
+      const FOUNDER_PASSWORD = "Rodriguez0210";
       const REPORT_EMAIL = "sigmaf.group@gmail.com";
 
       const defaultSeedPosts = [
         {
           id: DEFAULT_POST_ID,
-          author: "Fundador SF",
-          handle: "@sigma_oficial",
+          author: "Juan Luis Rodríguez",
+          handle: "@juanluis_sf",
           role: "Fundador",
           verified: true,
           verificationCategory: "Creador de contenido",
@@ -2683,6 +2680,51 @@
 
       function isCurrentUserFounder() {
         return Boolean(activeUser && isFounderEmail(activeUser.email));
+      }
+
+      function buildFounderRecord(existing) {
+        const base = existing && typeof existing === "object" ? existing : {};
+        return {
+          ...base,
+          name: base.name || "Juan Luis Rodríguez",
+          role: "Fundador",
+          email: FOUNDER_EMAIL,
+          password: FOUNDER_PASSWORD,
+          username: base.username || "@juanluis_sf",
+          bio: base.bio || "Fundador y moderador de Sigma Fitness (SF).",
+          avatarUrl: base.avatarUrl || "",
+          followers: typeof base.followers === "number" ? base.followers : 5500,
+          following: Array.isArray(base.following) ? base.following : [],
+          savedPosts: Array.isArray(base.savedPosts) ? base.savedPosts : [],
+          privacyAccount: base.privacyAccount || "public",
+          privacyDm: base.privacyDm || "everyone",
+          verification: base.verification && base.verification.status === "verified"
+            ? base.verification
+            : {
+                status: "verified",
+                category: "Creador de contenido",
+                reason: "Cuenta oficial del fundador y moderador de Sigma Fitness.",
+                updatedAt: new Date().toISOString()
+              }
+        };
+      }
+
+      function ensureFounderSeeded() {
+        let users = [];
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          users = Array.isArray(parsed) ? parsed : [];
+        } catch (_err) {
+          users = [];
+        }
+
+        const idx = users.findIndex((u) => normalizeEmail(u && u.email) === FOUNDER_EMAIL);
+        if (idx === -1) {
+          users.unshift(buildFounderRecord(null));
+        } else {
+          users[idx] = buildFounderRecord(users[idx]);
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
       }
 
       function getSanctions() {
@@ -2910,6 +2952,7 @@
       }
 
       function getUsers() {
+        ensureFounderSeeded();
         try {
           const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
           return Array.isArray(parsed) ? parsed : [];
@@ -2919,24 +2962,25 @@
       }
 
       function saveUsers(users) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.isArray(users) ? users : []));
+        ensureFounderSeeded();
       }
 
       function getCurrentUserRecord() {
         if (!activeUser) return null;
-        return getUsers().find((u) => u.email === activeUser.email) || null;
+        return getUsers().find((u) => normalizeEmail(u.email) === normalizeEmail(activeUser.email)) || null;
       }
 
       function updateCurrentUserRecord(mutator) {
         if (!activeUser) return null;
         const users = getUsers();
-        const idx = users.findIndex((u) => u.email === activeUser.email);
+        const idx = users.findIndex((u) => normalizeEmail(u.email) === normalizeEmail(activeUser.email));
         if (idx === -1) return null;
         const updated = { ...users[idx] };
         mutator(updated);
         users[idx] = updated;
         saveUsers(users);
-        return updated;
+        return getUsers().find((u) => normalizeEmail(u.email) === normalizeEmail(activeUser.email)) || updated;
       }
 
       function getProStorageMap() {
@@ -4186,6 +4230,7 @@
       function showLoginScreen() {
         stopCameraStream();
         stopAiCameraStream();
+        ensureFounderSeeded();
         activeUser = null;
         currentProState = { active: false, planId: "weekly", paymentMethod: "pagomovil", activatedAt: "" };
         aiMealsHistory = [];
@@ -4199,14 +4244,14 @@
         if (socialScreen) socialScreen.classList.add("sigma-hidden");
         if (loginScreen) loginScreen.classList.remove("sigma-hidden");
 
-        const savedEmail = localStorage.getItem(REMEMBER_KEY) || "";
+        const savedEmail = localStorage.getItem(REMEMBER_KEY) || FOUNDER_EMAIL;
         const emailInput = document.getElementById("sigma-in-email");
         const rememberChk = document.getElementById("sigma-remember-login");
         if (emailInput && savedEmail) {
           emailInput.value = savedEmail;
         }
         if (rememberChk) {
-          rememberChk.checked = Boolean(savedEmail);
+          rememberChk.checked = Boolean(localStorage.getItem(REMEMBER_KEY));
         }
 
         syncHeaderUserBadge();
@@ -4991,7 +5036,6 @@
         });
       });
 
-      // Panel Fundador: tipo de baneo (temporal / permanente)
       document.getElementById("sigma-ban-type")?.addEventListener("change", (e) => {
         const isTemp = e.target.value === "temporary";
         const durWrap = document.getElementById("sigma-ban-duration-wrap");
@@ -5000,7 +5044,6 @@
         }
       });
 
-      // Panel Fundador: aplicar baneo temporal o permanente
       document.getElementById("sigma-founder-ban-form")?.addEventListener("submit", (e) => {
         e.preventDefault();
         if (!isCurrentUserFounder()) return;
@@ -5063,7 +5106,6 @@
         }
       });
 
-      // Panel Fundador: levantar sanciones y moderar publicaciones
       document.getElementById("sigma-founder-section")?.addEventListener("click", (e) => {
         if (!isCurrentUserFounder()) return;
         const liftBtn = e.target.closest("[data-lift-ban]");
@@ -5105,7 +5147,6 @@
         }
       });
 
-      // Alta manual de coach (exclusiva para cuenta de fundador)
       document.getElementById("sigma-add-coach-form")?.addEventListener("submit", (e) => {
         e.preventDefault();
         if (!isCurrentUserFounder()) return;
@@ -5159,7 +5200,6 @@
         setView("messages");
       });
 
-      // Selector de pestañas de planes SF Pro
       document.querySelectorAll("#sigma-plan-tabs .sigma-pill").forEach((btn) => {
         btn.addEventListener("click", () => {
           const tabId = btn.getAttribute("data-plan-tab");
@@ -5170,7 +5210,6 @@
         });
       });
 
-      // Selección de método de pago (Pago Móvil / USDT), copia de datos y activación Pro
       document.getElementById("sigma-plan-detail-card")?.addEventListener("click", (e) => {
         const methodBtn = e.target.closest("[data-select-pay-method]");
         if (methodBtn) {
@@ -6043,6 +6082,7 @@
         }
       });
 
+      ensureFounderSeeded();
       applyTheme(localStorage.getItem(THEME_KEY) || "dark");
       initPasswordToggles();
       updateBiometricBadge();
