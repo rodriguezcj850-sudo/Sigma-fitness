@@ -2232,7 +2232,13 @@
     let isRecordingVideo = false;
     let aiCameraStream = null;
 
+    function hasActiveSession() {
+      const session = getStore(SIGMA_STORAGE.session, null);
+      return Boolean(session && session.email);
+    }
+
     function getProSub() {
+      if (!hasActiveSession()) return null;
       const sub = getStore(SIGMA_STORAGE.proSub, null);
       return sub && sub.active ? sub : null;
     }
@@ -2242,8 +2248,10 @@
     }
 
     function syncProUi() {
-      const sub = getProSub();
-      const active = Boolean(sub);
+      const loggedIn = hasActiveSession();
+      const sub = loggedIn ? getProSub() : null;
+      const active = Boolean(loggedIn && sub);
+
       document.querySelectorAll("[data-pro-only-nav]").forEach((el) => {
         el.classList.toggle("sigma-hidden", !active);
       });
@@ -2269,6 +2277,8 @@
     }
 
     function renderProPlansSection() {
+      if (!hasActiveSession()) return;
+
       document.querySelectorAll("#sigma-plan-tabs .sigma-pill").forEach((pill) => {
         pill.classList.toggle("active", pill.dataset.planTab === activePlanTab);
       });
@@ -2303,12 +2313,13 @@
 
       document.getElementById("sigma-activate-plan-btn")?.addEventListener("click", async () => {
         const session = getStore(SIGMA_STORAGE.session, null);
+        if (!session?.email) return;
         setStore(SIGMA_STORAGE.proSub, {
           active: true,
           planKey: plan.key,
           planTitle: plan.title,
           price: plan.price,
-          userEmail: session?.email || SIGMA_FOUNDER.email,
+          userEmail: session.email,
           activatedAt: new Date().toISOString()
         });
         syncProUi();
@@ -2329,7 +2340,6 @@
       const goal = data.goal || "Estar en forma y saludable";
       const anthro = (data.anthro || "").trim() || "Sin medidas adicionales registradas";
 
-      // Estimación base adaptada a tipología y objetivo
       let kcal = weight * 28 + (height - 160) * 4;
       if (somato === "Endomorfo") kcal -= 180;
       if (somato === "Ectomorfo") kcal += 260;
@@ -2443,7 +2453,6 @@
       let detectedName = cleanLabel || "Plato mixto fotografiado con IA";
 
       if (!cleanLabel) {
-        // Variación determinista suave según largo del dataUrl para dar estimaciones realistas
         const seed = imageDataUrl ? imageDataUrl.length % 220 : 80;
         baseKcal = 430 + seed;
       } else if (lower.includes("ensalada") || lower.includes("vegetal") || lower.includes("fruta")) {
@@ -2721,8 +2730,7 @@
     }
 
     async function renderMessagesSection() {
-      const session = getStore(SIGMA_STORAGE.session, null);
-      if (!session?.email) return;
+      if (!hasActiveSession()) return;
 
       const statusBadge = document.getElementById("sigma-crypto-status");
       if (statusBadge) {
@@ -2995,7 +3003,7 @@
       const msgBtn = document.getElementById("sigma-header-messages-btn");
       const mainKebab = document.getElementById("sigma-main-kebab-wrap");
       const navChips = document.querySelectorAll("[data-nav-view]");
-      const proActive = isProActive();
+      const statusPill = document.getElementById("sigma-pro-status-pill");
 
       if (!session?.email) {
         sfBrand?.classList.add("sigma-hidden");
@@ -3004,12 +3012,14 @@
         msgBtn?.classList.add("sigma-hidden");
         msgBtn?.classList.remove("active");
         mainKebab?.classList.add("sigma-hidden");
+        statusPill?.classList.add("sigma-hidden");
         navChips.forEach((c) => c.classList.add("sigma-hidden"));
         syncProUi();
         closeMainKebab();
         return;
       }
 
+      const proActive = isProActive();
       sfBrand?.classList.remove("sigma-hidden");
       navChips.forEach((c) => {
         const isProOnly = c.hasAttribute("data-pro-only-nav");
@@ -3086,6 +3096,11 @@
     }
 
     async function setActiveView(view) {
+      if (!hasActiveSession()) {
+        syncHeaderControls();
+        return;
+      }
+
       let targetView = view;
       if ((targetView === "diets" || targetView === "ai-camera") && !isProActive()) {
         targetView = "pro-plans";
@@ -3994,6 +4009,7 @@
 
     /* Eventos SF Pro, Dietas y Cámara IA */
     document.getElementById("sigma-menu-pro-btn")?.addEventListener("click", async () => {
+      if (!hasActiveSession()) return;
       await setActiveView("pro-plans");
     });
 
@@ -4012,6 +4028,7 @@
 
     document.getElementById("sigma-diet-form")?.addEventListener("submit", (e) => {
       e.preventDefault();
+      if (!hasActiveSession() || !isProActive()) return;
       const dietData = {
         weight: document.getElementById("sigma-diet-weight")?.value,
         height: document.getElementById("sigma-diet-height")?.value,
@@ -4083,6 +4100,7 @@
     /* Menú Kebab Principal, Configuración y Reporte */
     document.getElementById("sigma-main-kebab-btn")?.addEventListener("click", (e) => {
       e.stopPropagation();
+      if (!hasActiveSession()) return;
       openKebabMenuMap = {};
       isMainKebabOpen = !isMainKebabOpen;
       document.getElementById("sigma-main-kebab-menu")?.classList.toggle("open", isMainKebabOpen);
