@@ -1,24 +1,43 @@
 {
-  "short_name": "Sigma",
   "name": "Sigma Fitness",
-  "description": "Fitness para todxs en cualquier lugar",
-  "start_url": "/",
-  "background_color": "#050505",
-  "theme_color": "#ff5500",
+  "short_name": "Sigma Fitness",
+  "description": "Red social, entrenamiento, nutrición y comunidad de Sigma Fitness (SF).",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "orientation": "any",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0d0f14",
+  "theme_color": "#dc143c",
+  "lang": "es",
+  "dir": "ltr",
+  "categories": ["health", "fitness", "social"],
+  "prefer_related_applications": false,
   "icons": [
     {
-      "src": "https://via.placeholder.com/192/050505/ff5500.png?text=SF",
+      "src": "./1794964867514.jpg",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/jpeg",
+      "purpose": "any"
     },
     {
-      "src": "https://via.placeholder.com/512/050505/ff5500.png?text=SF",
+      "src": "./1794964867514.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./1794964867514.jpg",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "./1794964867514.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "maskable"
     }
   ]
 }
