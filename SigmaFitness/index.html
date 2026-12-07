@@ -134,8 +134,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.72rem 1.25rem;
+      gap: 1.1rem;
+      padding: 0.85rem 1.35rem;
       background: rgba(11, 11, 14, 0.78);
       backdrop-filter: blur(18px) saturate(150%);
       -webkit-backdrop-filter: blur(18px) saturate(150%);
@@ -149,17 +149,17 @@
     .sigma-header-left {
       display: flex;
       align-items: center;
-      gap: 0.9rem;
+      gap: 1.1rem;
       min-width: 0;
     }
 
     .sigma-brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.42rem;
+      gap: 0.48rem;
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: 1.42rem;
+      font-size: 1.45rem;
       letter-spacing: 0.03em;
       text-transform: uppercase;
       line-height: 1;
@@ -182,7 +182,7 @@
     .sigma-nav-chips {
       display: flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
     }
 
@@ -193,7 +193,7 @@
       font-family: inherit;
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 0.34rem 0.72rem;
+      padding: 0.36rem 0.76rem;
       border-radius: 999px;
       cursor: pointer;
       transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -213,7 +213,7 @@
     .sigma-header-actions {
       display: flex;
       align-items: center;
-      gap: 0.48rem;
+      gap: 0.72rem;
       flex-shrink: 0;
     }
 
@@ -225,13 +225,13 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      margin-right: 0.15rem;
     }
 
     .sigma-icon-btn,
-    .sigma-avatar-btn,
     .sigma-kebab-btn {
-      width: 37px;
-      height: 37px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--bg-elevated);
@@ -251,7 +251,6 @@
     }
 
     .sigma-icon-btn:hover,
-    .sigma-avatar-btn:hover,
     .sigma-kebab-btn:hover {
       background: var(--surface-3);
       border-color: var(--border-strong);
@@ -259,18 +258,10 @@
     }
 
     .sigma-icon-btn.active,
-    .sigma-avatar-btn.active,
     .sigma-kebab-btn.active {
       border-color: var(--accent);
       background: var(--accent-soft);
       color: var(--accent);
-    }
-
-    .sigma-avatar-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
     }
 
     .sigma-kebab-wrap {
@@ -1310,7 +1301,6 @@
       white-space: nowrap;
     }
 
-    /* Muro abierto sin caja envolvente */
     .sigma-feed-stream-wrap {
       display: flex;
       flex-direction: column;
@@ -1485,7 +1475,6 @@
       gap: 0.25rem;
     }
 
-    /* Solo íconos + contador, sin texto */
     .sigma-post-actions {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2215,16 +2204,16 @@
 
     @media (max-width: 640px) {
       .sigma-header {
-        padding: 0.65rem 0.75rem;
-        gap: 0.45rem;
+        padding: 0.8rem 0.95rem;
+        gap: 0.85rem;
       }
 
       .sigma-header-left {
-        gap: 0.5rem;
+        gap: 0.65rem;
       }
 
       .sigma-brand {
-        font-size: 1.24rem;
+        font-size: 1.28rem;
       }
 
       .sigma-nav-chips,
@@ -2232,15 +2221,18 @@
         display: none;
       }
 
+      .sigma-header-actions {
+        gap: 0.75rem;
+      }
+
       .sigma-icon-btn,
-      .sigma-avatar-btn,
       .sigma-kebab-btn {
-        width: 34px;
-        height: 34px;
+        width: 36px;
+        height: 36px;
       }
 
       .sigma-main {
-        padding: 0.85rem 0.65rem 1.5rem;
+        padding: 0.9rem 0.65rem 1.5rem;
       }
 
       .sigma-card {
@@ -2325,15 +2317,6 @@
         aria-label="Mensajes cifrados SF"
       >
         <i data-lucide="message-circle" class="lucide-ico"></i>
-      </button>
-      <button
-        type="button"
-        id="sigma-header-profile-btn"
-        class="sigma-avatar-btn sigma-hidden"
-        title="Mi perfil"
-        aria-label="Mi perfil"
-      >
-        <i data-lucide="user" class="lucide-ico"></i>
       </button>
       <button
         type="button"
@@ -3963,7 +3946,6 @@
       const navChipsEl = document.getElementById("sigma-nav-chips");
       const headerUser = document.getElementById("sigma-header-user");
       const headerMessagesBtn = document.getElementById("sigma-header-messages-btn");
-      const headerProfileBtn = document.getElementById("sigma-header-profile-btn");
       const searchToggleBtn = document.getElementById("sigma-search-toggle");
       const mainKebabWrap = document.getElementById("sigma-main-kebab-wrap");
       const mainKebabBtn = document.getElementById("sigma-main-kebab-btn");
@@ -4019,18 +4001,10 @@
       }
 
       function updateHeaderAvatarBtn() {
-        const btn = document.getElementById("sigma-header-profile-btn");
         const composerAvatar = document.getElementById("sigma-composer-avatar");
         const prof = getProfile();
         const initial = (prof.name || "J").trim().charAt(0).toUpperCase() || "J";
 
-        if (btn) {
-          if (prof.avatarUrl) {
-            btn.innerHTML = `<img src="${escapeAttr(prof.avatarUrl)}" alt="${escapeAttr(prof.name)}" />`;
-          } else {
-            btn.textContent = initial;
-          }
-        }
         if (composerAvatar) {
           if (prof.avatarUrl) {
             composerAvatar.innerHTML = `<img src="${escapeAttr(prof.avatarUrl)}" alt="${escapeAttr(prof.name)}" />`;
@@ -4153,7 +4127,6 @@
         coachesSectionEl.classList.toggle("sigma-hidden", sectionName !== "coaches");
         founderSectionEl.classList.toggle("sigma-hidden", sectionName !== "founder");
 
-        headerProfileBtn.classList.toggle("active", sectionName === "profile");
         headerMessagesBtn.classList.toggle("active", sectionName === "messages");
         syncNavIndicators(sectionName);
 
@@ -4213,7 +4186,6 @@
         socialScreen.classList.remove("sigma-hidden");
         if (navChipsEl) navChipsEl.classList.remove("sigma-hidden");
         headerMessagesBtn.classList.remove("sigma-hidden");
-        headerProfileBtn.classList.remove("sigma-hidden");
         searchToggleBtn.classList.remove("sigma-hidden");
         mainKebabWrap.classList.remove("sigma-hidden");
         bottomNavEl.classList.remove("sigma-hidden");
@@ -4239,7 +4211,6 @@
         socialScreen.classList.add("sigma-hidden");
         if (navChipsEl) navChipsEl.classList.add("sigma-hidden");
         headerMessagesBtn.classList.add("sigma-hidden");
-        headerProfileBtn.classList.add("sigma-hidden");
         searchToggleBtn.classList.add("sigma-hidden");
         mainKebabWrap.classList.add("sigma-hidden");
         bottomNavEl.classList.add("sigma-hidden");
@@ -4353,10 +4324,6 @@
         showLoginScreen("");
         switchAuthTab("login");
         setFeedback(authMsg, "Sesión cerrada correctamente.", true);
-      });
-
-      headerProfileBtn.addEventListener("click", () => {
-        showSection(activeSection === "profile" ? "feed" : "profile");
       });
 
       headerMessagesBtn.addEventListener("click", () => {
@@ -5966,163 +5933,157 @@
         privacyDmSelect.value = s.dmPrivacy || "everyone";
         renderVerificationUi();
         syncRoleBasedUi();
-
-        const proPill = document.getElementById("sigma-pro-status-pill");
-        const proPlan = getProPlan();
-        if (proPill) {
-          if (isProActive() && proPlan) {
-            proPill.textContent = `SF Pro · ${proPlan.name}`;
-            proPill.classList.remove("sigma-hidden");
-          } else {
-            proPill.classList.add("sigma-hidden");
-          }
-        }
       }
 
       document.getElementById("sigma-toggle-theme-btn").addEventListener("click", () => {
-        const current = getSettings();
-        const nextTheme = current.theme === "light" ? "dark" : "light";
-        saveSettings({ ...current, theme: nextTheme });
-        applyTheme(nextTheme);
-        setFeedback(settingsMsgEl, nextTheme === "light" ? "Tema claro activado." : "Tema oscuro activado.", true);
+        const s = getSettings();
+        s.theme = s.theme === "light" ? "dark" : "light";
+        saveSettings(s);
+        applyTheme(s.theme);
+        setFeedback(settingsMsgEl, `Apariencia cambiada a ${s.theme === "light" ? "tema claro" : "tema oscuro"}.`, true);
       });
 
       privacyAccountSelect.addEventListener("change", () => {
-        const current = getSettings();
-        saveSettings({ ...current, accountPrivacy: privacyAccountSelect.value });
-        setFeedback(settingsMsgEl, "Privacidad de cuenta guardada.", true);
+        const s = getSettings();
+        s.accountPrivacy = privacyAccountSelect.value;
+        saveSettings(s);
+        setFeedback(settingsMsgEl, "Privacidad de cuenta actualizada.", true);
       });
 
       privacyDmSelect.addEventListener("change", () => {
-        const current = getSettings();
-        saveSettings({ ...current, dmPrivacy: privacyDmSelect.value });
-        setFeedback(settingsMsgEl, "Privacidad de mensajes directos guardada.", true);
+        const s = getSettings();
+        s.dmPrivacy = privacyDmSelect.value;
+        saveSettings(s);
+        setFeedback(settingsMsgEl, "Preferencia de mensajes directos guardada.", true);
       });
+
+      function applyVerificationState(verifiedBool, statusStr, categoryStr, reasonStr) {
+        const prof = getProfile();
+        prof.verified = Boolean(verifiedBool);
+        prof.verificationStatus = statusStr;
+        prof.verificationCategory = categoryStr || "Entrenador";
+        prof.verificationReason = reasonStr || "";
+        saveProfile(prof);
+
+        const posts = getPosts();
+        const session = getSession();
+        const myName = (session && session.name) || prof.name || "";
+        posts.forEach((p) => {
+          if (p.isFounder || p.author === myName || p.author === prof.name) {
+            p.verified = Boolean(verifiedBool);
+          }
+        });
+        savePosts(posts);
+
+        renderVerificationUi();
+        renderFeed();
+        if (activeSection === "profile") renderProfileView();
+      }
 
       verifFormEl.addEventListener("submit", (e) => {
         e.preventDefault();
         const category = document.getElementById("sigma-verif-category").value;
         const reason = document.getElementById("sigma-verif-reason").value.trim();
-        if (!reason) {
-          setFeedback(verifMsgEl, "Escribe un motivo o respaldo para solicitar la verificación.", false);
-          return;
-        }
-        const prof = getProfile();
-        prof.verificationCategory = category;
-        prof.verificationReason = reason;
-        prof.verificationStatus = "pending";
-        saveProfile(prof);
-        renderVerificationUi();
-        setFeedback(verifMsgEl, "Solicitud de verificación enviada.", true);
+        applyVerificationState(false, "pending", category, reason);
+        setFeedback(verifMsgEl, "Solicitud de verificación enviada. Ya puedes activarla o esperar revisión.", true);
       });
 
       verifApproveBtn.addEventListener("click", () => {
         const category = document.getElementById("sigma-verif-category").value;
         const reason = document.getElementById("sigma-verif-reason").value.trim() || "Verificado en Sigma Fitness";
-        const prof = getProfile();
-        prof.verified = true;
-        prof.verificationStatus = "verified";
-        prof.verificationCategory = category;
-        prof.verificationReason = reason;
-        saveProfile(prof);
-        renderVerificationUi();
-        renderProfileView();
-        renderFeed();
-        setFeedback(verifMsgEl, "¡Cuenta verificada! Tu insignia ahora aparece en tu perfil y muro.", true);
+        applyVerificationState(true, "verified", category, reason);
+        setFeedback(verifMsgEl, `¡Listo! Tu cuenta ahora muestra '${VERIFIED_TRAINER_LABEL}'.`, true);
       });
 
-      verifResetBtn.addEventListener("click", () => {
-        const prof = getProfile();
-        prof.verified = false;
-        prof.verificationStatus = "none";
-        saveProfile(prof);
-        renderVerificationUi();
-        renderProfileView();
-        renderFeed();
-        setFeedback(verifMsgEl, "Verificación retirada.", true);
-      });
+      if (verifResetBtn) {
+        verifResetBtn.addEventListener("click", () => {
+          applyVerificationState(false, "none", "Entrenador", "");
+          setFeedback(verifMsgEl, "Verificación retirada.", true);
+        });
+      }
 
-      const reportFormEl = document.getElementById("sigma-feedback-report-form");
+      const feedbackReportForm = document.getElementById("sigma-feedback-report-form");
       const reportMsgEl = document.getElementById("sigma-report-msg");
 
-      reportFormEl.addEventListener("submit", (e) => {
+      feedbackReportForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const session = getSession();
         const type = document.getElementById("sigma-report-type").value;
         const subject = document.getElementById("sigma-report-subject").value.trim();
         const details = document.getElementById("sigma-report-details").value.trim();
+        const session = getSession();
+        const prof = getProfile();
+        const sender = (session && session.email) || prof.username || "Usuario SF";
+
         if (!subject || !details) {
-          setFeedback(reportMsgEl, "Completa el asunto y los detalles antes de enviar.", false);
+          setFeedback(reportMsgEl, "Completa el asunto y los detalles.", false);
           return;
         }
 
-        const senderLabel = (session && (session.name || session.email)) || "Usuario SF";
         const bodyLines = [
           `Tipo: ${type}`,
-          `Enviado por: ${senderLabel} (${(session && session.email) || "sin correo"})`,
+          `Enviado por: ${prof.name || "Miembro SF"} (${sender})`,
           `Asunto: ${subject}`,
           "",
           "Detalles:",
           details
         ].join("\n");
 
-        const mailtoUrl = `mailto:${FOUNDER_EMAIL}?subject=${encodeURIComponent(`[Sigma Fitness] ${type}: ${subject}`)}&body=${encodeURIComponent(bodyLines)}`;
+        const mailtoUrl = `mailto:${encodeURIComponent(FOUNDER_EMAIL)}?subject=${encodeURIComponent("[Sigma Fitness] " + type + ": " + subject)}&body=${encodeURIComponent(bodyLines)}`;
         window.location.href = mailtoUrl;
 
-        reportFormEl.reset();
-        setFeedback(reportMsgEl, `Listo para enviar a ${FOUNDER_EMAIL}. Si no se abrió tu correo, escríbenos directo a ${FOUNDER_EMAIL}.`, true);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(`Para: ${FOUNDER_EMAIL}\n${bodyLines}`).catch(() => {});
+        }
+
+        setFeedback(reportMsgEl, `Se abrió tu correo hacia ${FOUNDER_EMAIL} (y se copió un respaldo al portapapeles).`, true);
+        feedbackReportForm.reset();
       });
 
-      const planDetailCardEl = document.getElementById("sigma-plan-detail-card");
       const proMsgEl = document.getElementById("sigma-pro-msg");
-      const proPlanBadgeEl = document.getElementById("sigma-pro-plan-badge");
-      const cancelProBtnEl = document.getElementById("sigma-cancel-pro-btn");
+      const planTabsEl = document.getElementById("sigma-plan-tabs");
+      const planDetailCardEl = document.getElementById("sigma-plan-detail-card");
+      const cancelProBtn = document.getElementById("sigma-cancel-pro-btn");
 
-      function getPlanDurationMs(planId) {
-        const day = 24 * 60 * 60 * 1000;
-        if (planId === "weekly") return 7 * day;
-        if (planId === "monthly") return 30 * day;
-        if (planId === "quarterly") return 90 * day;
-        if (planId === "five_months") return 150 * day;
-        if (planId === "yearly") return 365 * day;
-        return 30 * day;
+      function updateProHeaderBadge() {
+        const active = isProActive();
+        const plan = getProPlan();
+        const menuLabel = document.getElementById("sigma-menu-pro-label");
+        const settingsPill = document.getElementById("sigma-pro-status-pill");
+        const plansBadge = document.getElementById("sigma-pro-plan-badge");
+
+        if (menuLabel) {
+          menuLabel.textContent = active && plan ? `SF Pro (${plan.name})` : "Pasarte a SF Pro";
+        }
+        if (settingsPill) {
+          settingsPill.classList.toggle("sigma-hidden", !active);
+          if (active && plan) settingsPill.textContent = `SF Pro · ${plan.name}`;
+        }
+        if (plansBadge) {
+          plansBadge.textContent = active && plan ? `${plan.name} activo` : "Plan gratuito";
+        }
+        if (cancelProBtn) {
+          cancelProBtn.style.display = active ? "inline-flex" : "none";
+        }
+        syncRoleBasedUi();
       }
 
       function renderProPlansView() {
+        updateProHeaderBadge();
         const activePlan = getProPlan();
-        const proOk = isProActive();
+        const plan = PRO_PLANS[selectedPlanTab] || PRO_PLANS.weekly;
+        const isCurrent = Boolean(isProActive() && activePlan && activePlan.id === plan.id);
+        const payMethod = PAYMENT_METHODS.find((m) => m.id === selectedPaymentMethod) || PAYMENT_METHODS[0];
 
-        if (proOk && activePlan) {
-          proPlanBadgeEl.textContent = `Activo · ${activePlan.name}`;
-          proPlanBadgeEl.className = "sigma-crypto-pill";
-          cancelProBtnEl.style.display = "inline-flex";
-        } else {
-          proPlanBadgeEl.textContent = "Plan gratuito";
-          proPlanBadgeEl.className = "sigma-badge";
-          cancelProBtnEl.style.display = "none";
-        }
-
-        document.querySelectorAll("[data-plan-tab]").forEach((btn) => {
-          btn.classList.toggle("active", btn.getAttribute("data-plan-tab") === selectedPlanTab);
+        planTabsEl.querySelectorAll("[data-plan-tab]").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-plan-tab") === plan.id);
         });
 
-        const plan = PRO_PLANS[selectedPlanTab] || PRO_PLANS.weekly;
-        const payMethodObj = PAYMENT_METHODS.find((m) => m.id === selectedPaymentMethod) || PAYMENT_METHODS[0];
-
-        const paymentButtonsHtml = PAYMENT_METHODS.map((m) => `
-          <button
-            type="button"
-            class="sigma-pay-method-btn ${m.id === selectedPaymentMethod ? "active" : ""}"
-            data-select-pay-method="${escapeAttr(m.id)}"
-          >
-            <strong>${escapeHtml(m.name)}</strong>
-            <span>${escapeHtml(m.subtitle)}</span>
-          </button>
-        `).join("");
-
-        const paymentFieldsHtml = payMethodObj.fields.map((f) => `
+        const payFieldsHtml = payMethod.fields.map((f) => `
           <div class="sigma-pay-row">
-            <span><strong>${escapeHtml(f.label)}:</strong> ${escapeHtml(f.value)}</span>
+            <div>
+              <span class="sigma-post-meta">${escapeHtml(f.label)}:</span>
+              <strong style="margin-left: 0.25rem;">${escapeHtml(f.value)}</strong>
+            </div>
             <button type="button" class="sigma-pay-copy-btn" data-copy-val="${escapeAttr(f.value)}">
               <i data-lucide="copy" class="lucide-ico-sm"></i>
               <span>Copiar</span>
@@ -6134,29 +6095,35 @@
           <div class="sigma-feature-card selected-plan">
             <div>
               <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+                <span style="font-weight: 800; font-size: 1.05rem;">${escapeHtml(plan.name)}</span>
                 <span class="sigma-badge">${escapeHtml(plan.badge)}</span>
-                <span class="sigma-post-meta">${escapeHtml(plan.billing)}</span>
               </div>
-              <div style="font-weight: 800; font-size: 1.08rem; margin-top: 0.55rem;">${escapeHtml(plan.name)}</div>
-              <div class="sigma-price-big" style="margin: 0.25rem 0 0.65rem;">${escapeHtml(plan.price)}</div>
-              <ul class="sigma-exercise-list">
-                <li>• Dietas personalizadas según peso, talla, medidas, somatotipo y objetivo</li>
-                <li>• Cámara IA para estimar calorías y macros de tus comidas</li>
-                <li>• Historial de planes nutricionales y registro de comidas</li>
+              <div class="sigma-price-big" style="margin-top: 0.45rem;">${escapeHtml(plan.price)} <span class="sigma-post-meta" style="font-size: 0.85rem;">${escapeHtml(plan.billing)}</span></div>
+              <ul class="sigma-exercise-list" style="margin-top: 0.65rem;">
+                <li>• Dietas personalizadas por peso, talla, medidas, somatotipo y objetivo</li>
+                <li>• Cámara IA para estimar calorías y macronutrientes de tus comidas</li>
+                <li>• Historial de planes alimenticios y comidas guardadas</li>
               </ul>
 
               <div style="margin-top: 0.85rem;">
-                <div style="font-weight: 700; font-size: 0.84rem;">Método de pago</div>
-                <div class="sigma-pay-methods-grid">${paymentButtonsHtml}</div>
+                <div style="font-weight: 700; font-size: 0.84rem;">Método de pago:</div>
+                <div class="sigma-pay-methods-grid">
+                  ${PAYMENT_METHODS.map((pm) => `
+                    <button type="button" class="sigma-pay-method-btn ${pm.id === payMethod.id ? "active" : ""}" data-select-pay="${escapeAttr(pm.id)}">
+                      <strong>${escapeHtml(pm.name)}</strong>
+                      <span>${escapeHtml(pm.subtitle)}</span>
+                    </button>
+                  `).join("")}
+                </div>
                 <div class="sigma-pay-details-box">
-                  <div style="font-weight: 700; font-size: 0.82rem;">Datos para pagar con ${escapeHtml(payMethodObj.name)} (${escapeHtml(plan.price)}):</div>
-                  ${paymentFieldsHtml}
+                  ${payFieldsHtml}
                 </div>
               </div>
             </div>
-            <div class="sigma-btn-row" style="margin-top: 0.65rem;">
+
+            <div class="sigma-btn-row" style="margin-top: 0.35rem;">
               <button type="button" class="sigma-btn" data-activate-plan="${escapeAttr(plan.id)}">
-                Activar ${escapeHtml(plan.name)} (${escapeHtml(plan.price)})
+                ${isCurrent ? "Plan activo · Renovar" : `Activar ${plan.name} (${plan.price})`}
               </button>
             </div>
           </div>
@@ -6164,17 +6131,18 @@
         refreshIcons();
       }
 
-      document.getElementById("sigma-plan-tabs").addEventListener("click", (e) => {
-        const tab = e.target.closest("[data-plan-tab]");
-        if (!tab) return;
-        selectedPlanTab = tab.getAttribute("data-plan-tab") || "weekly";
+      planTabsEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-plan-tab]");
+        if (!btn) return;
+        selectedPlanTab = btn.getAttribute("data-plan-tab") || "weekly";
+        setFeedback(proMsgEl, "", true);
         renderProPlansView();
       });
 
       planDetailCardEl.addEventListener("click", (e) => {
-        const payBtn = e.target.closest("[data-select-pay-method]");
+        const payBtn = e.target.closest("[data-select-pay]");
         if (payBtn) {
-          selectedPaymentMethod = payBtn.getAttribute("data-select-pay-method") || "pago_movil";
+          selectedPaymentMethod = payBtn.getAttribute("data-select-pay") || "pago_movil";
           renderProPlansView();
           return;
         }
@@ -6190,170 +6158,187 @@
         }
 
         const actBtn = e.target.closest("[data-activate-plan]");
-        if (!actBtn) return;
-        const planId = actBtn.getAttribute("data-activate-plan");
-        const plan = PRO_PLANS[planId];
-        if (!plan) return;
+        if (actBtn) {
+          const planId = actBtn.getAttribute("data-activate-plan");
+          const chosen = PRO_PLANS[planId];
+          if (!chosen) return;
 
-        const now = Date.now();
-        saveProPlan({
-          id: plan.id,
-          name: plan.name,
-          price: plan.price,
-          paymentMethod: selectedPaymentMethod,
-          active: true,
-          activatedAt: now,
-          expiresAt: now + getPlanDurationMs(plan.id)
+          const durationDaysMap = {
+            weekly: 7,
+            monthly: 30,
+            quarterly: 90,
+            five_months: 150,
+            yearly: 365
+          };
+          const days = durationDaysMap[planId] || 30;
+          const record = {
+            id: chosen.id,
+            name: chosen.name,
+            price: chosen.price,
+            paymentMethod: selectedPaymentMethod,
+            active: true,
+            activatedAt: Date.now(),
+            expiresAt: Date.now() + days * 24 * 60 * 60 * 1000
+          };
+          saveProPlan(record);
+          updateProHeaderBadge();
+          renderProPlansView();
+          setFeedback(proMsgEl, `¡${chosen.name} activado! Ya tienes acceso a Dietas y Cámara IA.`, true);
+        }
+      });
+
+      if (cancelProBtn) {
+        cancelProBtn.addEventListener("click", () => {
+          saveProPlan(null);
+          updateProHeaderBadge();
+          renderProPlansView();
+          setFeedback(proMsgEl, "Suscripción SF Pro desactivada.", true);
         });
-
-        syncRoleBasedUi();
-        renderProPlansView();
-        setFeedback(proMsgEl, `${plan.name} activado con ${selectedPaymentMethod === "binance" ? "Binance Pay" : "Pago Móvil"}. Ya tienes acceso a Dietas y Cámara IA.`, true);
-      });
-
-      cancelProBtnEl.addEventListener("click", () => {
-        saveProPlan(null);
-        syncRoleBasedUi();
-        renderProPlansView();
-        setFeedback(proMsgEl, "Plan SF Pro desactivado.", true);
-      });
+      }
 
       const dietFormEl = document.getElementById("sigma-diet-form");
       const dietResultEl = document.getElementById("sigma-diet-result");
 
-      function calculateDietPlan({ weight, height, anthro, somatotype, goal }) {
-        const w = Math.max(35, Number(weight) || 75);
-        const h = Math.max(120, Number(height) || 170);
-        const heightM = h / 100;
-        const imc = Number((w / (heightM * heightM)).toFixed(1));
+      function computePersonalizedDiet({ weight, height, anthro, somatotype, goal }) {
+        let baseKcal = 10 * weight + 6.25 * height - 5 * 26 + 5;
+        baseKcal *= 1.48;
 
-        let baseKcal = Math.round(w * 24 + (h - 150) * 4);
-        if (somatotype === "Ectomorfo") baseKcal += 220;
-        if (somatotype === "Endomorfo") baseKcal -= 180;
+        if (somatotype === "Ectomorfo") baseKcal += 160;
+        if (somatotype === "Endomorfo") baseKcal -= 150;
 
-        let targetKcal = baseKcal;
-        let goalNote = "Balance equilibrado para energía sostenida y salud diaria.";
+        if (goal === "Ganar músculo") baseKcal += 320;
+        else if (goal === "Perder peso") baseKcal -= 420;
+
+        const targetKcal = Math.max(1350, Math.round(baseKcal / 10) * 10);
+
+        let proteinRatio = 0.28;
+        let fatRatio = 0.27;
         if (goal === "Ganar músculo") {
-          targetKcal = Math.round(baseKcal * 1.14);
-          goalNote = "Superávit controlado para favorecer hipertrofia con ganancia limpia.";
+          proteinRatio = 0.27;
+          fatRatio = 0.25;
         } else if (goal === "Perder peso") {
-          targetKcal = Math.round(baseKcal * 0.82);
-          goalNote = "Déficit moderado protegiendo masa magra y saciedad.";
+          proteinRatio = 0.34;
+          fatRatio = 0.28;
         }
+        const carbRatio = Math.max(0.2, Number((1 - proteinRatio - fatRatio).toFixed(2)));
 
-        const proteinFactor = goal === "Perder peso" ? 2.1 : goal === "Ganar músculo" ? 2.0 : 1.7;
-        const fatFactor = somatotype === "Endomorfo" ? 0.75 : 0.9;
-        const proteinG = Math.round(w * proteinFactor);
-        const fatsG = Math.max(35, Math.round(w * fatFactor));
-        const carbsG = Math.max(60, Math.round((targetKcal - (proteinG * 4 + fatsG * 9)) / 4));
+        const proteinGrams = Math.round((targetKcal * proteinRatio) / 4);
+        const fatGrams = Math.round((targetKcal * fatRatio) / 9);
+        const carbGrams = Math.round((targetKcal * carbRatio) / 4);
 
-        const meals = [
-          {
-            title: "Desayuno",
-            detail: `Huevos enteros + claras, avena o pan integral y fruta. (~${Math.round(targetKcal * 0.28)} kcal)`
-          },
-          {
-            title: "Almuerzo",
-            detail: `Proteína magra (pollo, pescado o carne magra), arroz/papa/tubérculo y vegetales verdes. (~${Math.round(targetKcal * 0.36)} kcal)`
-          },
-          {
-            title: "Merienda / Pre o Post entreno",
-            detail: `Yogur griego o batido de proteína con fruta o frutos secos. (~${Math.round(targetKcal * 0.14)} kcal)`
-          },
-          {
-            title: "Cena",
-            detail: `Pescado, pollo o pavo, ensalada abundante y porción moderada de carbohidrato o grasa saludable. (~${Math.round(targetKcal * 0.22)} kcal)`
-          }
-        ];
+        const m1Kcal = Math.round(targetKcal * 0.25);
+        const m2Kcal = Math.round(targetKcal * 0.35);
+        const m3Kcal = Math.round(targetKcal * 0.15);
+        const m4Kcal = Math.max(200, targetKcal - m1Kcal - m2Kcal - m3Kcal);
+
+        const meals = goal === "Perder peso"
+          ? [
+              { title: `Desayuno (~${m1Kcal} kcal)`, desc: "3 huevos revueltos con espinaca, 1 rebanada de pan integral y fruta baja en azúcar." },
+              { title: `Almuerzo (~${m2Kcal} kcal)`, desc: "160 g de pechuga de pollo o pescado a la plancha, 120 g de arroz o batata cocida y ensalada verde abundante." },
+              { title: `Merienda (~${m3Kcal} kcal)`, desc: "Yogur griego natural sin azúcar o requesón con semillas de chía o frutos secos medidos." },
+              { title: `Cena (~${m4Kcal} kcal)`, desc: "150 g de proteína magra (atún, pavo o tofu), vegetales al vapor y 1 cucharadita de aceite de oliva." }
+            ]
+          : [
+              { title: `Desayuno (~${m1Kcal} kcal)`, desc: "Avena en hojuelas con leche o bebida vegetal, 3 huevos o clara extra, banano y canela." },
+              { title: `Almuerzo (~${m2Kcal} kcal)`, desc: "170 g de carne magra, pollo o legumbres, porción generosa de arroz/pasta/papa y ensalada fresca." },
+              { title: `Merienda pre/post entreno (~${m3Kcal} kcal)`, desc: "Batido proteico o lácteo fermentado con fruta y frutos secos o tostadas." },
+              { title: `Cena (~${m4Kcal} kcal)`, desc: "160 g de pescado, pollo o huevos, carbohidrato complejo moderado y vegetales salteados." }
+            ];
 
         return {
-          weight: w,
-          height: h,
-          imc,
+          weight,
+          height,
           anthro: anthro || "No especificadas",
           somatotype,
           goal,
           targetKcal,
-          proteinG,
-          carbsG,
-          fatsG,
-          goalNote,
+          proteinGrams,
+          carbGrams,
+          fatGrams,
           meals,
-          createdAt: new Date().toLocaleString()
+          createdAt: new Date().toLocaleDateString()
         };
       }
 
-      function renderDietCardHtml(plan) {
-        const mealsHtml = (plan.meals || []).map((m) => `
-          <div class="sigma-meal-row">
-            <strong>${escapeHtml(m.title)}:</strong> ${escapeHtml(m.detail)}
-          </div>
-        `).join("");
-
-        return `
+      function renderDietPlanCard(plan) {
+        if (!plan || !dietResultEl) return;
+        dietResultEl.innerHTML = `
           <div class="sigma-diet-plan-box">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
               <div>
-                <div style="font-weight: 800; font-size: 1rem;">${escapeHtml(plan.goal)} · ${escapeHtml(plan.somatotype)}</div>
-                <div class="sigma-post-meta">Peso: ${plan.weight} kg · Talla: ${plan.height} cm · IMC: ${plan.imc} · Medidas: ${escapeHtml(plan.anthro)}</div>
+                <div style="font-weight: 800; font-size: 1rem;">Objetivo: ${escapeHtml(plan.goal)} · ${escapeHtml(plan.somatotype)}</div>
+                <div class="sigma-post-meta">Peso: ${escapeHtml(plan.weight)} kg · Talla: ${escapeHtml(plan.height)} cm · Medidas: ${escapeHtml(plan.anthro)}</div>
               </div>
-              <span class="sigma-badge">${plan.targetKcal} kcal/día</span>
+              <span class="sigma-badge">${escapeHtml(plan.targetKcal)} kcal/día</span>
             </div>
 
-            <div class="sigma-profile-stats" style="min-width: 0;">
+            <div class="sigma-profile-stats">
               <div class="sigma-stat-box">
-                <div class="sigma-stat-num">${plan.proteinG}g</div>
+                <div class="sigma-stat-num">${escapeHtml(plan.proteinGrams)}g</div>
                 <div class="sigma-stat-label">Proteínas</div>
               </div>
               <div class="sigma-stat-box">
-                <div class="sigma-stat-num">${plan.carbsG}g</div>
+                <div class="sigma-stat-num">${escapeHtml(plan.carbGrams)}g</div>
                 <div class="sigma-stat-label">Carbohidratos</div>
               </div>
               <div class="sigma-stat-box">
-                <div class="sigma-stat-num">${plan.fatsG}g</div>
+                <div class="sigma-stat-num">${escapeHtml(plan.fatGrams)}g</div>
                 <div class="sigma-stat-label">Grasas</div>
               </div>
             </div>
 
-            <p class="sigma-post-meta">${escapeHtml(plan.goalNote)}</p>
-            <div style="display: flex; flex-direction: column; gap: 0.45rem;">${mealsHtml}</div>
+            <div style="display: flex; flex-direction: column; gap: 0.45rem;">
+              ${plan.meals.map((m) => `
+                <div class="sigma-meal-row">
+                  <strong>${escapeHtml(m.title)}:</strong> ${escapeHtml(m.desc)}
+                </div>
+              `).join("")}
+            </div>
           </div>
         `;
       }
 
       function renderDietView() {
         const saved = getSavedDiets();
-        if (saved.length) {
-          dietResultEl.innerHTML = renderDietCardHtml(saved[0]);
-        } else {
-          dietResultEl.innerHTML = "";
+        if (saved.length && dietResultEl) {
+          renderDietPlanCard(saved[0]);
         }
       }
 
       dietFormEl.addEventListener("submit", (e) => {
         e.preventDefault();
-        const plan = calculateDietPlan({
-          weight: document.getElementById("sigma-diet-weight").value,
-          height: document.getElementById("sigma-diet-height").value,
-          anthro: document.getElementById("sigma-diet-anthro").value.trim(),
-          somatotype: document.getElementById("sigma-diet-somatotype").value,
-          goal: document.getElementById("sigma-diet-goal").value
-        });
+        if (!isProActive()) {
+          showSection("pro-plans");
+          return;
+        }
+        const weight = parseFloat(document.getElementById("sigma-diet-weight").value);
+        const height = parseFloat(document.getElementById("sigma-diet-height").value);
+        const anthro = document.getElementById("sigma-diet-anthro").value.trim();
+        const somatotype = document.getElementById("sigma-diet-somatotype").value;
+        const goal = document.getElementById("sigma-diet-goal").value;
+
+        if (!weight || weight <= 0 || !height || height <= 0) {
+          setFeedback(dietResultEl, "Ingresa un peso y una talla válidos.", false);
+          return;
+        }
+
+        const plan = computePersonalizedDiet({ weight, height, anthro, somatotype, goal });
         saveDietRecord(plan);
-        dietResultEl.innerHTML = renderDietCardHtml(plan);
+        renderDietPlanCard(plan);
       });
 
       const aiOpenCamBtn = document.getElementById("sigma-ai-open-cam-btn");
       const aiCloseCamBtn = document.getElementById("sigma-ai-close-cam-btn");
       const aiSnapBtn = document.getElementById("sigma-ai-snap-btn");
-      const aiCamBoxEl = document.getElementById("sigma-ai-cam-box");
-      const aiCamVideoEl = document.getElementById("sigma-ai-cam-video");
-      const aiCamCanvasEl = document.getElementById("sigma-ai-cam-canvas");
+      const aiCamBox = document.getElementById("sigma-ai-cam-box");
+      const aiCamVideo = document.getElementById("sigma-ai-cam-video");
+      const aiCamCanvas = document.getElementById("sigma-ai-cam-canvas");
       const aiGalleryBtn = document.getElementById("sigma-ai-gallery-btn");
-      const aiGalleryInputEl = document.getElementById("sigma-ai-gallery-input");
+      const aiGalleryInput = document.getElementById("sigma-ai-gallery-input");
       const aiCamMsgEl = document.getElementById("sigma-ai-cam-msg");
       const aiMealAnalysisEl = document.getElementById("sigma-ai-meal-analysis");
       const aiMealHistoryEl = document.getElementById("sigma-ai-meal-history");
+
       let aiMealStream = null;
 
       function stopAiMealCamera() {
@@ -6361,70 +6346,97 @@
           aiMealStream.getTracks().forEach((t) => t.stop());
           aiMealStream = null;
         }
-        if (aiCamVideoEl) aiCamVideoEl.srcObject = null;
-        if (aiCamBoxEl) aiCamBoxEl.classList.add("sigma-hidden");
+        if (aiCamVideo) aiCamVideo.srcObject = null;
+        if (aiCamBox) aiCamBox.classList.add("sigma-hidden");
       }
 
-      function estimateMealMacros(labelText, portionSize) {
-        const clean = (labelText || "").trim().toLowerCase();
-        const mult = portionSize === "compacta" ? 0.75 : portionSize === "abundante" ? 1.35 : 1;
+      function estimateMealMacros(labelText, portionSize, imageDataUrl) {
+        const cleanLabel = (labelText || "").trim();
+        const lower = cleanLabel.toLowerCase();
 
-        let kcal = 520;
+        let calories = 520;
         let protein = 34;
         let carbs = 54;
-        let fats = 16;
-        let detectedName = labelText && labelText.trim() ? labelText.trim() : "Plato mixto de comida";
+        let fats = 17;
 
-        if (/pollo|pechuga|pavo|atun|pescado|carne|res|huevo|huevos/.test(clean)) {
-          protein += 14;
-          kcal += 95;
+        if (lower) {
+          calories = 260;
+          protein = 12;
+          carbs = 24;
+          fats = 9;
+
+          const rules = [
+            { keys: ["pollo", "pechuga", "pavo", "carne", "res", "atún", "salmon", "salmón", "pescado", "huevo", "huevos"], kcal: 175, p: 24, c: 2, f: 7 },
+            { keys: ["arroz", "pasta", "fideos", "avena", "papa", "patata", "batata", "pan", "arepa"], kcal: 165, p: 4, c: 33, f: 2 },
+            { keys: ["aguacate", "palta", "aceite", "maní", "cacahuate", "almendra", "nuez", "queso"], kcal: 130, p: 4, c: 4, f: 11 },
+            { keys: ["ensalada", "lechuga", "tomate", "brócoli", "brocoli", "verdura", "vegetales", "espinaca"], kcal: 55, p: 3, c: 9, f: 1 },
+            { keys: ["fruta", "banano", "platano", "plátano", "manzana", "fresa", "jugo"], kcal: 95, p: 1, c: 23, f: 0 }
+          ];
+
+          let matchedAny = false;
+          rules.forEach((r) => {
+            if (r.keys.some((k) => lower.includes(k))) {
+              matchedAny = true;
+              calories += r.kcal;
+              protein += r.p;
+              carbs += r.c;
+              fats += r.f;
+            }
+          });
+
+          if (!matchedAny) {
+            calories = 490;
+            protein = 28;
+            carbs = 52;
+            fats = 16;
+          }
         }
-        if (/arroz|pasta|fideos|pan|arepa|papa|platano|avena/.test(clean)) {
-          carbs += 22;
-          kcal += 110;
-        }
-        if (/aguacate|palta|aceite|queso|mani|nueces|frito|frita/.test(clean)) {
-          fats += 10;
-          kcal += 105;
-        }
-        if (/ensalada|verdura|vegetales|brocoli|lechuga|tomate/.test(clean)) {
-          kcal -= 35;
-          carbs = Math.max(15, carbs - 6);
-        }
+
+        const mult = portionSize === "compacta" ? 0.75 : portionSize === "abundante" ? 1.35 : 1;
+        calories = Math.round(calories * mult);
+        protein = Math.round(protein * mult);
+        carbs = Math.round(carbs * mult);
+        fats = Math.round(fats * mult);
 
         return {
           id: "meal-" + Date.now(),
-          name: detectedName,
+          title: cleanLabel || "Plato analizado con Cámara IA",
           portion: portionSize,
-          kcal: Math.round(kcal * mult),
-          protein: Math.round(protein * mult),
-          carbs: Math.round(carbs * mult),
-          fats: Math.round(fats * mult),
-          createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+          calories,
+          protein,
+          carbs,
+          fats,
+          imageUrl: imageDataUrl || "",
+          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
         };
       }
 
-      function renderMealAnalysisCard(meal) {
+      function renderMealAnalysis(meal) {
+        if (!meal || !aiMealAnalysisEl) return;
+        const portionLabel = meal.portion === "compacta" ? "Compacta" : meal.portion === "abundante" ? "Abundante" : "Estándar";
         aiMealAnalysisEl.innerHTML = `
           <div class="sigma-diet-plan-box">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
               <div>
-                <div style="font-weight: 800; font-size: 0.98rem;">${escapeHtml(meal.name)}</div>
-                <div class="sigma-post-meta">Porción: ${escapeHtml(meal.portion)} · ${escapeHtml(meal.createdAt)}</div>
+                <div style="font-weight: 800; font-size: 1rem;">${escapeHtml(meal.title)}</div>
+                <div class="sigma-post-meta">Porción: ${escapeHtml(portionLabel)} · Estimación IA SF Pro</div>
               </div>
-              <span class="sigma-badge">${meal.kcal} kcal</span>
+              <span class="sigma-badge">${escapeHtml(meal.calories)} kcal</span>
             </div>
-            <div class="sigma-profile-stats" style="min-width: 0;">
+
+            ${meal.imageUrl ? `<div class="sigma-post-media"><img src="${escapeAttr(meal.imageUrl)}" alt="${escapeAttr(meal.title)}" style="max-height: 240px;" /></div>` : ""}
+
+            <div class="sigma-profile-stats">
               <div class="sigma-stat-box">
-                <div class="sigma-stat-num">${meal.protein}g</div>
+                <div class="sigma-stat-num">${escapeHtml(meal.protein)}g</div>
                 <div class="sigma-stat-label">Proteínas</div>
               </div>
               <div class="sigma-stat-box">
-                <div class="sigma-stat-num">${meal.carbs}g</div>
+                <div class="sigma-stat-num">${escapeHtml(meal.carbs)}g</div>
                 <div class="sigma-stat-label">Carbohidratos</div>
               </div>
               <div class="sigma-stat-box">
-                <div class="sigma-stat-num">${meal.fats}g</div>
+                <div class="sigma-stat-num">${escapeHtml(meal.fats)}g</div>
                 <div class="sigma-stat-label">Grasas</div>
               </div>
             </div>
@@ -6434,105 +6446,127 @@
 
       function renderAiMealHistory() {
         const list = getMealHistory();
-        aiMealHistoryEl.innerHTML = "";
+        if (!aiMealHistoryEl) return;
         if (!list.length) {
           aiMealHistoryEl.innerHTML = '<p class="sigma-post-meta">Aún no has analizado comidas con la Cámara IA.</p>';
           return;
         }
+        aiMealHistoryEl.innerHTML = "";
         list.forEach((m) => {
-          const row = document.createElement("div");
-          row.className = "sigma-meal-row";
-          row.style.marginBottom = "0.45rem";
-          row.innerHTML = `<strong>${escapeHtml(m.name)}</strong> · <span class="sigma-badge">${m.kcal} kcal</span><div class="sigma-post-meta">P: ${m.protein}g · C: ${m.carbs}g · G: ${m.fats}g · ${escapeHtml(m.createdAt)}</div>`;
-          aiMealHistoryEl.appendChild(row);
+          const item = document.createElement("div");
+          item.className = "sigma-result-item";
+          item.style.marginBottom = "0.5rem";
+          item.innerHTML = `
+            <div>
+              <div style="font-weight: 700; font-size: 0.88rem;">${escapeHtml(m.title)}</div>
+              <div class="sigma-post-meta">P: ${escapeHtml(m.protein)}g · C: ${escapeHtml(m.carbs)}g · G: ${escapeHtml(m.fats)}g · ${escapeHtml(m.time)}</div>
+            </div>
+            <span class="sigma-badge">${escapeHtml(m.calories)} kcal</span>
+          `;
+          aiMealHistoryEl.appendChild(item);
         });
       }
 
-      function processMealPhotoCapture() {
-        const labelVal = document.getElementById("sigma-meal-label-input").value;
-        const portionVal = document.getElementById("sigma-meal-portion-select").value;
-        const estimate = estimateMealMacros(labelVal, portionVal);
+      function processMealCapture(dataUrl) {
+        const label = document.getElementById("sigma-meal-label-input").value;
+        const portion = document.getElementById("sigma-meal-portion-select").value;
+        const estimate = estimateMealMacros(label, portion, dataUrl);
         saveMealRecord(estimate);
-        renderMealAnalysisCard(estimate);
+        renderMealAnalysis(estimate);
         renderAiMealHistory();
-        setFeedback(aiCamMsgEl, "Cálculo nutricional estimado y guardado en tu historial.", true);
+        setFeedback(aiCamMsgEl, "Calorías y macronutrientes estimados.", true);
       }
 
       aiOpenCamBtn.addEventListener("click", async () => {
+        if (!isProActive()) {
+          showSection("pro-plans");
+          return;
+        }
         setFeedback(aiCamMsgEl, "", false);
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          setFeedback(aiCamMsgEl, "Cámara no disponible en este navegador. Usa 'Subir foto de comida'.", false);
+          setFeedback(aiCamMsgEl, "Cámara no disponible. Usa 'Subir foto de comida'.", false);
           return;
         }
         try {
           stopAiMealCamera();
-          try {
-            aiMealStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
-          } catch (_e) {
-            aiMealStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-          }
-          aiCamVideoEl.srcObject = aiMealStream;
-          await aiCamVideoEl.play().catch(() => {});
-          aiCamBoxEl.classList.remove("sigma-hidden");
+          aiMealStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+          aiCamVideo.srcObject = aiMealStream;
+          await aiCamVideo.play().catch(() => {});
+          aiCamBox.classList.remove("sigma-hidden");
         } catch (_err) {
-          setFeedback(aiCamMsgEl, "No se pudo acceder a la cámara. Revisa permisos o sube una foto.", false);
+          setFeedback(aiCamMsgEl, "No se pudo acceder a la cámara. Puedes subir una foto desde galería.", false);
         }
       });
 
       aiCloseCamBtn.addEventListener("click", stopAiMealCamera);
 
       aiSnapBtn.addEventListener("click", () => {
-        if (aiMealStream && aiCamVideoEl.videoWidth) {
-          aiCamCanvasEl.width = aiCamVideoEl.videoWidth;
-          aiCamCanvasEl.height = aiCamVideoEl.videoHeight;
-          const ctx = aiCamCanvasEl.getContext("2d");
-          ctx.drawImage(aiCamVideoEl, 0, 0, aiCamCanvasEl.width, aiCamCanvasEl.height);
-        }
-        processMealPhotoCapture();
+        if (!aiCamVideo || !aiCamCanvas) return;
+        const w = aiCamVideo.videoWidth || 640;
+        const h = aiCamVideo.videoHeight || 480;
+        aiCamCanvas.width = w;
+        aiCamCanvas.height = h;
+        const ctx = aiCamCanvas.getContext("2d");
+        ctx.drawImage(aiCamVideo, 0, 0, w, h);
+        const url = aiCamCanvas.toDataURL("image/jpeg", 0.85);
         stopAiMealCamera();
+        processMealCapture(url);
       });
 
-      aiGalleryBtn.addEventListener("click", () => aiGalleryInputEl.click());
+      aiGalleryBtn.addEventListener("click", () => {
+        if (!isProActive()) {
+          showSection("pro-plans");
+          return;
+        }
+        aiGalleryInput.click();
+      });
 
-      aiGalleryInputEl.addEventListener("change", (e) => {
+      aiGalleryInput.addEventListener("change", (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
-        if (!document.getElementById("sigma-meal-label-input").value.trim()) {
-          document.getElementById("sigma-meal-label-input").value = file.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ");
+        if (!file.type.startsWith("image/")) {
+          setFeedback(aiCamMsgEl, "Selecciona una imagen de tu comida.", false);
+          return;
         }
-        processMealPhotoCapture();
-        aiGalleryInputEl.value = "";
+        const reader = new FileReader();
+        reader.onload = () => {
+          processMealCapture(reader.result);
+        };
+        reader.readAsDataURL(file);
+        aiGalleryInput.value = "";
       });
 
       const routinesGridEl = document.getElementById("sigma-routines-grid");
       const routineFiltersEl = document.getElementById("sigma-routine-filters");
 
       function renderRoutinesView() {
+        if (!routinesGridEl) return;
         const savedIds = getSavedRoutineIds();
-        routinesGridEl.innerHTML = "";
-        const items = ROUTINES_CATALOG.filter((rt) => activeRoutineCategory === "all" || rt.category === activeRoutineCategory);
+        const filtered = ROUTINES_CATALOG.filter((r) => activeRoutineCategory === "all" || r.category === activeRoutineCategory);
 
-        items.forEach((rt) => {
+        routinesGridEl.innerHTML = "";
+        filtered.forEach((rt) => {
           const isSaved = savedIds.includes(rt.id);
           const card = document.createElement("div");
           card.className = "sigma-feature-card";
-          const exHtml = rt.exercises.map((ex) => `<li>• ${escapeHtml(ex)}</li>`).join("");
           card.innerHTML = `
             <div>
-              <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap;">
+                <span style="font-weight: 800; font-size: 0.98rem;">${escapeHtml(rt.title)}</span>
                 <span class="sigma-badge">${escapeHtml(rt.category)}</span>
-                <span class="sigma-post-meta">${escapeHtml(rt.level)}</span>
               </div>
-              <div style="font-weight: 800; font-size: 1rem; margin-top: 0.5rem;">${escapeHtml(rt.title)}</div>
-              <p class="sigma-post-meta" style="margin: 0.3rem 0 0.65rem;">${escapeHtml(rt.summary)}</p>
-              <ul class="sigma-exercise-list">${exHtml}</ul>
+              <div class="sigma-post-meta" style="margin-top: 0.2rem;">Nivel: ${escapeHtml(rt.level)}</div>
+              <p class="sigma-post-text" style="font-size: 0.85rem; margin-top: 0.45rem;">${escapeHtml(rt.summary)}</p>
+              <ul class="sigma-exercise-list" style="margin-top: 0.55rem;">
+                ${rt.exercises.map((ex) => `<li>• ${escapeHtml(ex)}</li>`).join("")}
+              </ul>
             </div>
-            <div class="sigma-btn-row" style="margin-top: 0.5rem;">
-              <button type="button" class="sigma-btn ${isSaved ? "secondary" : ""}" data-toggle-save-routine="${escapeAttr(rt.id)}">
-                ${isSaved ? "Guardada" : "Guardar rutina"}
+            <div class="sigma-btn-row" style="margin-top: 0.25rem;">
+              <button type="button" class="sigma-btn secondary" data-save-routine="${escapeAttr(rt.id)}">
+                ${isSaved ? "Guardada ✓" : "Guardar rutina"}
               </button>
-              <button type="button" class="sigma-btn secondary" data-share-routine-feed="${escapeAttr(rt.id)}">
-                Publicar en muro
+              <button type="button" class="sigma-btn" data-share-routine="${escapeAttr(rt.id)}">
+                Llevar al muro
               </button>
             </div>
           `;
@@ -6540,89 +6574,99 @@
         });
       }
 
-      routineFiltersEl.addEventListener("click", (e) => {
-        const pill = e.target.closest("[data-routine-cat]");
-        if (!pill) return;
-        activeRoutineCategory = pill.getAttribute("data-routine-cat") || "all";
-        routineFiltersEl.querySelectorAll("[data-routine-cat]").forEach((btn) => {
-          btn.classList.toggle("active", btn.getAttribute("data-routine-cat") === activeRoutineCategory);
-        });
-        renderRoutinesView();
-      });
-
-      routinesGridEl.addEventListener("click", (e) => {
-        const saveBtn = e.target.closest("[data-toggle-save-routine]");
-        if (saveBtn) {
-          const id = saveBtn.getAttribute("data-toggle-save-routine");
-          const current = getSavedRoutineIds();
-          if (current.includes(id)) {
-            setSavedRoutineIds(current.filter((x) => x !== id));
-          } else {
-            current.push(id);
-            setSavedRoutineIds(current);
-          }
-          renderRoutinesView();
-          return;
-        }
-
-        const shareBtn = e.target.closest("[data-share-routine-feed]");
-        if (shareBtn) {
-          const id = shareBtn.getAttribute("data-share-routine-feed");
-          const rt = ROUTINES_CATALOG.find((x) => x.id === id);
-          if (!rt) return;
-          const session = getSession();
-          const prof = getProfile();
-          const founder = isCurrentUserFounder();
-          const posts = getPosts();
-          posts.unshift({
-            id: "post-rt-" + Date.now(),
-            author: founder ? (prof.name || session.name) : ((session && session.name) || prof.name || "Atleta SF"),
-            handle: prof.username || "@juan_rodriguez",
-            role: founder ? "Fundador SF" : ((session && session.role) || "Atleta"),
-            verified: founder ? Boolean(prof.verified) : false,
-            isFounder: founder,
-            text: `Rutina recomendada en Sigma Fitness: ${rt.title} (${rt.category}).\n${rt.exercises.map((x) => "• " + x).join("\n")}`,
-            workoutSummary: { focus: rt.title, duration: "", volume: rt.level },
-            linkedRoutineId: rt.id,
-            linkedMethodId: "",
-            mediaType: null,
-            mediaUrl: "",
-            mediaName: "",
-            createdAt: "Justo ahora",
-            reactions: { like: 0, love: 0, fire: 0, strong: 0, clap: 0, wow: 0 },
-            userReactions: [],
-            comments: []
+      if (routineFiltersEl) {
+        routineFiltersEl.addEventListener("click", (e) => {
+          const pill = e.target.closest("[data-routine-cat]");
+          if (!pill) return;
+          activeRoutineCategory = pill.getAttribute("data-routine-cat") || "all";
+          routineFiltersEl.querySelectorAll("[data-routine-cat]").forEach((b) => {
+            b.classList.toggle("active", b.getAttribute("data-routine-cat") === activeRoutineCategory);
           });
-          savePosts(posts);
-          showSection("feed");
-          renderFeed();
-          setFeedback(postMsgEl, `Rutina "${rt.title}" publicada en el muro.`, true);
-        }
-      });
+          renderRoutinesView();
+        });
+      }
+
+      if (routinesGridEl) {
+        routinesGridEl.addEventListener("click", (e) => {
+          const saveBtn = e.target.closest("[data-save-routine]");
+          if (saveBtn) {
+            const rId = saveBtn.getAttribute("data-save-routine");
+            const current = getSavedRoutineIds();
+            if (current.includes(rId)) {
+              setSavedRoutineIds(current.filter((id) => id !== rId));
+            } else {
+              current.push(rId);
+              setSavedRoutineIds(current);
+            }
+            renderRoutinesView();
+            return;
+          }
+
+          const shareBtn = e.target.closest("[data-share-routine]");
+          if (shareBtn) {
+            const rId = shareBtn.getAttribute("data-share-routine");
+            const rt = ROUTINES_CATALOG.find((x) => x.id === rId);
+            const session = getSession();
+            const prof = getProfile();
+            if (!rt || !session) return;
+            const founder = isCurrentUserFounder();
+
+            const posts = getPosts();
+            posts.unshift({
+              id: "post-" + Date.now(),
+              author: founder ? (prof.name || session.name || session.email) : (session.name || prof.name || session.email),
+              handle: founder ? (prof.username || "@juan_rodriguez") : "@" + (session.email || "atleta").split("@")[0],
+              role: founder ? "Fundador SF" : session.role || "Atleta",
+              verified: founder ? Boolean(prof.verified) : false,
+              isFounder: founder,
+              text: `Rutina activa: ${rt.title} (${rt.category}) — ${rt.summary}`,
+              workoutSummary: { focus: rt.title, duration: "50 min", volume: rt.level },
+              linkedRoutineId: rt.id,
+              linkedMethodId: "",
+              mediaType: null,
+              mediaUrl: "",
+              mediaName: "",
+              createdAt: "Justo ahora",
+              reactions: { like: 0, love: 0, fire: 0, strong: 0, clap: 0, wow: 0 },
+              userReactions: [],
+              comments: []
+            });
+            savePosts(posts);
+            renderFeed();
+            showSection("feed");
+            setFeedback(postMsgEl, `Rutina "${rt.title}" compartida en el muro.`, true);
+          }
+        });
+      }
 
       const methodsGridEl = document.getElementById("sigma-methods-grid");
 
       function renderMethodsView() {
+        if (!methodsGridEl) return;
         const savedIds = getSavedMethodIds();
         methodsGridEl.innerHTML = "";
+
         METHODS_CATALOG.forEach((mt) => {
           const isSaved = savedIds.includes(mt.id);
           const card = document.createElement("div");
           card.className = "sigma-feature-card";
-          const ptsHtml = mt.points.map((pt) => `<li>• ${escapeHtml(pt)}</li>`).join("");
           card.innerHTML = `
             <div>
-              <span class="sigma-badge">${escapeHtml(mt.tag)}</span>
-              <div style="font-weight: 800; font-size: 1rem; margin-top: 0.5rem;">${escapeHtml(mt.title)}</div>
-              <p class="sigma-post-meta" style="margin: 0.3rem 0 0.65rem;">${escapeHtml(mt.summary)}</p>
-              <ul class="sigma-exercise-list">${ptsHtml}</ul>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap;">
+                <span style="font-weight: 800; font-size: 0.98rem;">${escapeHtml(mt.title)}</span>
+                <span class="sigma-badge">${escapeHtml(mt.tag)}</span>
+              </div>
+              <p class="sigma-post-text" style="font-size: 0.85rem; margin-top: 0.45rem;">${escapeHtml(mt.summary)}</p>
+              <ul class="sigma-exercise-list" style="margin-top: 0.55rem;">
+                ${mt.points.map((pt) => `<li>• ${escapeHtml(pt)}</li>`).join("")}
+              </ul>
             </div>
-            <div class="sigma-btn-row" style="margin-top: 0.5rem;">
-              <button type="button" class="sigma-btn ${isSaved ? "secondary" : ""}" data-toggle-save-method="${escapeAttr(mt.id)}">
-                ${isSaved ? "Guardado" : "Guardar método"}
+            <div class="sigma-btn-row" style="margin-top: 0.25rem;">
+              <button type="button" class="sigma-btn secondary" data-save-method="${escapeAttr(mt.id)}">
+                ${isSaved ? "Guardado ✓" : "Guardar método"}
               </button>
-              <button type="button" class="sigma-btn secondary" data-share-method-feed="${escapeAttr(mt.id)}">
-                Compartir en muro
+              <button type="button" class="sigma-btn" data-apply-method="${escapeAttr(mt.id)}">
+                Aplicar en muro
               </button>
             </div>
           `;
@@ -6630,89 +6674,97 @@
         });
       }
 
-      methodsGridEl.addEventListener("click", (e) => {
-        const saveBtn = e.target.closest("[data-toggle-save-method]");
-        if (saveBtn) {
-          const id = saveBtn.getAttribute("data-toggle-save-method");
-          const current = getSavedMethodIds();
-          if (current.includes(id)) {
-            setSavedMethodIds(current.filter((x) => x !== id));
-          } else {
-            current.push(id);
-            setSavedMethodIds(current);
+      if (methodsGridEl) {
+        methodsGridEl.addEventListener("click", (e) => {
+          const saveBtn = e.target.closest("[data-save-method]");
+          if (saveBtn) {
+            const mId = saveBtn.getAttribute("data-save-method");
+            const current = getSavedMethodIds();
+            if (current.includes(mId)) {
+              setSavedMethodIds(current.filter((id) => id !== mId));
+            } else {
+              current.push(mId);
+              setSavedMethodIds(current);
+            }
+            renderMethodsView();
+            return;
           }
-          renderMethodsView();
-          return;
-        }
 
-        const shareBtn = e.target.closest("[data-share-method-feed]");
-        if (shareBtn) {
-          const id = shareBtn.getAttribute("data-share-method-feed");
-          const mt = METHODS_CATALOG.find((x) => x.id === id);
-          if (!mt) return;
-          const session = getSession();
-          const prof = getProfile();
-          const founder = isCurrentUserFounder();
-          const posts = getPosts();
-          posts.unshift({
-            id: "post-mt-" + Date.now(),
-            author: founder ? (prof.name || session.name) : ((session && session.name) || prof.name || "Atleta SF"),
-            handle: prof.username || "@juan_rodriguez",
-            role: founder ? "Fundador SF" : ((session && session.role) || "Atleta"),
-            verified: founder ? Boolean(prof.verified) : false,
-            isFounder: founder,
-            text: `Método de entrenamiento SF: ${mt.title} — ${mt.summary}`,
-            workoutSummary: { focus: mt.title, duration: "", volume: mt.tag },
-            linkedRoutineId: "",
-            linkedMethodId: mt.id,
-            mediaType: null,
-            mediaUrl: "",
-            mediaName: "",
-            createdAt: "Justo ahora",
-            reactions: { like: 0, love: 0, fire: 0, strong: 0, clap: 0, wow: 0 },
-            userReactions: [],
-            comments: []
-          });
-          savePosts(posts);
-          showSection("feed");
-          renderFeed();
-          setFeedback(postMsgEl, `Método "${mt.title}" compartido en el muro.`, true);
-        }
-      });
+          const applyBtn = e.target.closest("[data-apply-method]");
+          if (applyBtn) {
+            const mId = applyBtn.getAttribute("data-apply-method");
+            const mt = METHODS_CATALOG.find((x) => x.id === mId);
+            const session = getSession();
+            const prof = getProfile();
+            if (!mt || !session) return;
+            const founder = isCurrentUserFounder();
+
+            const posts = getPosts();
+            posts.unshift({
+              id: "post-" + Date.now(),
+              author: founder ? (prof.name || session.name || session.email) : (session.name || prof.name || session.email),
+              handle: founder ? (prof.username || "@juan_rodriguez") : "@" + (session.email || "atleta").split("@")[0],
+              role: founder ? "Fundador SF" : session.role || "Atleta",
+              verified: founder ? Boolean(prof.verified) : false,
+              isFounder: founder,
+              text: `Aplicando método ${mt.title} (${mt.tag}): ${mt.summary}`,
+              workoutSummary: { focus: mt.title, duration: "45 min", volume: mt.tag },
+              linkedRoutineId: "",
+              linkedMethodId: mt.id,
+              mediaType: null,
+              mediaUrl: "",
+              mediaName: "",
+              createdAt: "Justo ahora",
+              reactions: { like: 0, love: 0, fire: 0, strong: 0, clap: 0, wow: 0 },
+              userReactions: [],
+              comments: []
+            });
+            savePosts(posts);
+            renderFeed();
+            showSection("feed");
+            setFeedback(postMsgEl, `Método "${mt.title}" publicado en el muro.`, true);
+          }
+        });
+      }
 
       const coachesGridEl = document.getElementById("sigma-coaches-grid");
-      const coachesCountEl = document.getElementById("sigma-coaches-count");
       const addCoachFormEl = document.getElementById("sigma-add-coach-form");
       const addCoachMsgEl = document.getElementById("sigma-add-coach-msg");
 
       function renderCoachesView() {
-        syncRoleBasedUi();
-        const coaches = getCoaches();
-        const prof = getProfile();
-        coachesCountEl.textContent = `${coaches.length} ${coaches.length === 1 ? "disponible" : "disponibles"}`;
-        coachesGridEl.innerHTML = "";
+        if (!coachesGridEl) return;
+        const coachesList = getCoaches();
+        const countBadge = document.getElementById("sigma-coaches-count");
+        if (countBadge) countBadge.textContent = `${coachesList.length} disponibles`;
 
-        coaches.forEach((ch) => {
-          const displayName = ch.isFounder ? (prof.name || ch.name) : ch.name;
+        syncRoleBasedUi();
+        coachesGridEl.innerHTML = "";
+        coachesList.forEach((ch) => {
           const card = document.createElement("div");
           card.className = "sigma-feature-card";
-          const badgesHtml = [
-            `<span class="sigma-badge">${escapeHtml(ch.availability || "Disponible")}</span>`,
-            ch.isFounder ? '<span class="sigma-founder-badge"><i data-lucide="shield" class="lucide-ico-sm"></i><span>Fundador</span></span>' : "",
-            ch.verified ? `<span class="sigma-verified-badge"><i data-lucide="badge-check" class="lucide-ico-sm"></i><span>${escapeHtml(VERIFIED_TRAINER_LABEL)}</span></span>` : ""
-          ].filter(Boolean).join(" ");
-
+          const verBadge = ch.verified
+            ? `<span class="sigma-verified-badge"><i data-lucide="badge-check" class="lucide-ico-sm"></i><span>${escapeHtml(VERIFIED_TRAINER_LABEL)}</span></span>`
+            : "";
           card.innerHTML = `
             <div>
-              <div style="display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap;">${badgesHtml}</div>
-              <div style="font-weight: 800; font-size: 1rem; margin-top: 0.55rem;">${escapeHtml(displayName)}</div>
-              <div class="sigma-post-meta" style="font-weight: 700; color: var(--text-primary); margin-top: 0.15rem;">${escapeHtml(ch.specialty)}</div>
-              <p class="sigma-post-meta" style="margin-top: 0.4rem;">${escapeHtml(ch.bio)}</p>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap;">
+                <span style="font-weight: 800; font-size: 0.98rem;">${escapeHtml(ch.name)}</span>
+                <span class="sigma-badge">${escapeHtml(ch.availability)}</span>
+              </div>
+              <div style="margin-top: 0.3rem; display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap;">
+                <span class="sigma-post-meta">${escapeHtml(ch.handle)}</span>
+                ${verBadge}
+              </div>
+              <div style="font-weight: 700; font-size: 0.85rem; margin-top: 0.45rem;">${escapeHtml(ch.specialty)}</div>
+              <p class="sigma-post-text" style="font-size: 0.84rem; margin-top: 0.35rem; color: var(--text-secondary);">${escapeHtml(ch.bio)}</p>
             </div>
-            <div class="sigma-btn-row" style="margin-top: 0.5rem;">
-              <button type="button" class="sigma-btn secondary" data-chat-coach="${escapeAttr(displayName)}">
-                <i data-lucide="message-circle" class="lucide-ico-sm"></i>
-                <span>Escribir por chat</span>
+            <div class="sigma-btn-row" style="margin-top: 0.25rem;">
+              <button type="button" class="sigma-btn secondary" data-copy-phone="${escapeAttr(FOUNDER_PHONE)}">
+                <i data-lucide="phone" class="lucide-ico-sm"></i>
+                <span>${escapeHtml(FOUNDER_PHONE)}</span>
+              </button>
+              <button type="button" class="sigma-btn" data-chat-coach="${escapeAttr(ch.name)}">
+                Escribir por chat SF
               </button>
             </div>
           `;
@@ -6721,248 +6773,293 @@
         refreshIcons();
       }
 
-      addCoachFormEl.addEventListener("submit", (e) => {
-        e.preventDefault();
-        if (!isCurrentUserFounder()) {
-          setFeedback(addCoachMsgEl, "Solo el Fundador puede agregar coaches manualmente.", false);
-          return;
-        }
-        const name = document.getElementById("sigma-new-coach-name").value.trim();
-        let handle = document.getElementById("sigma-new-coach-handle").value.trim();
-        const specialty = document.getElementById("sigma-new-coach-spec").value.trim();
-        const availability = document.getElementById("sigma-new-coach-avail").value.trim() || "Disponible · SF";
-        const bio = document.getElementById("sigma-new-coach-bio").value.trim();
+      if (addCoachFormEl) {
+        addCoachFormEl.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!isCurrentUserFounder()) {
+            setFeedback(addCoachMsgEl, "Solo el Fundador puede agregar coaches.", false);
+            return;
+          }
+          const name = document.getElementById("sigma-new-coach-name").value.trim();
+          let handle = document.getElementById("sigma-new-coach-handle").value.trim();
+          const specialty = document.getElementById("sigma-new-coach-spec").value.trim();
+          const availability = document.getElementById("sigma-new-coach-avail").value.trim() || "Disponible · SF";
+          const bio = document.getElementById("sigma-new-coach-bio").value.trim();
 
-        if (!name || !specialty || !bio) {
-          setFeedback(addCoachMsgEl, "Completa el nombre, especialidad y descripción del coach.", false);
-          return;
-        }
-        if (!handle) {
-          handle = "@" + name.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
-        } else if (!handle.startsWith("@")) {
-          handle = "@" + handle;
-        }
+          if (!name || !specialty || !bio) {
+            setFeedback(addCoachMsgEl, "Completa el nombre, especialidad y descripción.", false);
+            return;
+          }
+          if (!handle) {
+            handle = "@" + name.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+          } else if (!handle.startsWith("@")) {
+            handle = "@" + handle;
+          }
 
-        const coaches = getCoaches();
-        coaches.push({
-          id: "coach-" + Date.now(),
-          name,
-          handle,
-          specialty,
-          availability,
-          bio,
-          verified: true,
-          isFounder: false
+          const list = getCoaches();
+          list.unshift({
+            id: "coach-" + Date.now(),
+            name,
+            handle,
+            specialty,
+            availability,
+            bio,
+            verified: true,
+            isFounder: false
+          });
+          saveCoaches(list);
+
+          const threads = getChatThreads();
+          const threadId = "thread-" + handle.replace(/^@/, "") + "-" + Date.now();
+          threads.push({
+            id: threadId,
+            name,
+            role: `${specialty} · Coach SF`,
+            avatar: name.trim().charAt(0).toUpperCase() || "C",
+            messages: [
+              {
+                id: "m-" + Date.now(),
+                sender: name,
+                mine: false,
+                text: `¡Hola! Soy ${name}, coach en Sigma Fitness. ¿En qué te apoyo con tu entrenamiento?`,
+                time: "Ahora"
+              }
+            ]
+          });
+          saveChatThreads(threads);
+
+          addCoachFormEl.reset();
+          document.getElementById("sigma-new-coach-avail").value = "Disponible · SF";
+          renderCoachesView();
+          setFeedback(addCoachMsgEl, `Coach "${name}" agregado al directorio y al chat SF.`, true);
         });
-        saveCoaches(coaches);
-        addCoachFormEl.reset();
-        document.getElementById("sigma-new-coach-avail").value = "Disponible · SF";
-        renderCoachesView();
-        setFeedback(addCoachMsgEl, `Coach "${name}" agregado al directorio de Sigma Fitness.`, true);
-      });
+      }
 
-      coachesGridEl.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-chat-coach]");
-        if (!btn) return;
-        const coachName = btn.getAttribute("data-chat-coach") || "Coach SF";
-        const threads = getChatThreads();
-        const matched = threads.find((t) => t.name.toLowerCase().includes(coachName.toLowerCase().split(" ")[0]));
-        activeThreadId = matched ? matched.id : (threads[0] ? threads[0].id : "thread-juan");
-        mobileChatOpen = true;
-        showSection("messages");
-      });
-
-      document.getElementById("sigma-coach-open-chat-btn").addEventListener("click", () => {
-        mobileChatOpen = true;
-        showSection("messages");
-      });
-
-      document.querySelectorAll("[data-copy-phone]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const phone = btn.getAttribute("data-copy-phone") || FOUNDER_PHONE;
+      document.addEventListener("click", (e) => {
+        const copyPhoneBtn = e.target.closest("[data-copy-phone]");
+        if (copyPhoneBtn) {
+          const phone = copyPhoneBtn.getAttribute("data-copy-phone") || FOUNDER_PHONE;
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(phone).catch(() => {});
           }
-          setFeedback(addCoachMsgEl, `Teléfono copiado: ${phone}`, true);
-        });
+          alert(`Contacto Sigma Fitness: ${phone} · ${FOUNDER_EMAIL} (copiado)`);
+          return;
+        }
+
+        const chatCoachBtn = e.target.closest("[data-chat-coach]");
+        if (chatCoachBtn) {
+          const coachName = chatCoachBtn.getAttribute("data-chat-coach") || "";
+          const threads = getChatThreads();
+          const match = threads.find((t) => t.name.toLowerCase().includes(coachName.toLowerCase()));
+          if (match) activeThreadId = match.id;
+          mobileChatOpen = true;
+          showSection("messages");
+        }
       });
 
-      const banFormEl = document.getElementById("sigma-founder-ban-form");
+      const coachOpenChatBtn = document.getElementById("sigma-coach-open-chat-btn");
+      if (coachOpenChatBtn) {
+        coachOpenChatBtn.addEventListener("click", () => {
+          mobileChatOpen = true;
+          showSection("messages");
+        });
+      }
+
+      const founderBanForm = document.getElementById("sigma-founder-ban-form");
       const banTypeSelect = document.getElementById("sigma-ban-type");
       const banDurationWrap = document.getElementById("sigma-ban-duration-wrap");
-      const banDurationInput = document.getElementById("sigma-ban-duration");
-      const founderBanMsgEl = document.getElementById("sigma-founder-ban-msg");
+      const founderBanMsg = document.getElementById("sigma-founder-ban-msg");
       const bannedUsersListEl = document.getElementById("sigma-banned-users-list");
       const bannedUsersCountEl = document.getElementById("sigma-banned-users-count");
       const modPostsListEl = document.getElementById("sigma-mod-posts-list");
       const modPostsCountEl = document.getElementById("sigma-mod-posts-count");
 
-      banTypeSelect.addEventListener("change", () => {
-        banDurationWrap.classList.toggle("sigma-hidden", banTypeSelect.value !== "temporary");
-      });
+      if (banTypeSelect && banDurationWrap) {
+        banTypeSelect.addEventListener("change", () => {
+          banDurationWrap.classList.toggle("sigma-hidden", banTypeSelect.value === "permanent");
+        });
+      }
 
       function renderFounderModerationView() {
         if (!isCurrentUserFounder()) return;
-        const bans = getBans().filter((b) => !(b.type === "temporary" && b.expiresAt && Date.now() >= b.expiresAt));
+        const bans = getBans().filter((ban) => !(ban.type === "temporary" && ban.expiresAt && Date.now() >= ban.expiresAt));
         saveBans(bans);
 
-        bannedUsersCountEl.textContent = `${bans.length} ${bans.length === 1 ? "activo" : "activos"}`;
-        bannedUsersListEl.innerHTML = "";
-        if (!bans.length) {
-          bannedUsersListEl.innerHTML = '<p class="sigma-post-meta">No hay cuentas baneadas actualmente.</p>';
-        } else {
-          bans.forEach((ban) => {
-            const row = document.createElement("div");
-            row.className = "sigma-mod-item";
-            const typeText = ban.type === "permanent"
-              ? "Permanente"
-              : `Temporal (${ban.days || 1} días · hasta ${ban.expiresAt ? new Date(ban.expiresAt).toLocaleDateString() : ""})`;
-            row.innerHTML = `
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-                <strong>${escapeHtml(ban.email || ban.name)}</strong>
-                <span class="sigma-badge">${escapeHtml(typeText)}</span>
-              </div>
-              <div class="sigma-post-meta">Motivo: ${escapeHtml(ban.reason || "No especificado")}</div>
-              <div class="sigma-btn-row" style="margin-top:0.2rem;">
-                <button type="button" class="sigma-btn secondary" data-unban-id="${escapeAttr(ban.id)}">Quitar baneo</button>
-              </div>
-            `;
-            bannedUsersListEl.appendChild(row);
-          });
+        if (bannedUsersCountEl) {
+          bannedUsersCountEl.textContent = `${bans.length} ${bans.length === 1 ? "activo" : "activos"}`;
+        }
+        if (bannedUsersListEl) {
+          bannedUsersListEl.innerHTML = "";
+          if (!bans.length) {
+            bannedUsersListEl.innerHTML = '<div class="sigma-post-meta">No hay usuarios baneados actualmente.</div>';
+          } else {
+            bans.forEach((ban) => {
+              const row = document.createElement("div");
+              row.className = "sigma-mod-item";
+              const typeLabel = ban.type === "permanent"
+                ? "Baneo permanente"
+                : `Temporal (${ban.days || 7} días · hasta ${ban.expiresAt ? new Date(ban.expiresAt).toLocaleDateString() : ""})`;
+              row.innerHTML = `
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+                  <strong>${escapeHtml(ban.email || ban.name)}</strong>
+                  <span class="sigma-badge">${escapeHtml(typeLabel)}</span>
+                </div>
+                <div class="sigma-post-meta">Motivo: ${escapeHtml(ban.reason || "No especificado")}</div>
+                <div class="sigma-btn-row" style="margin-top:0.2rem;">
+                  <button type="button" class="sigma-btn secondary" data-unban-id="${escapeAttr(ban.id)}">Quitar baneo</button>
+                </div>
+              `;
+              bannedUsersListEl.appendChild(row);
+            });
+          }
         }
 
-        const posts = getPosts();
-        modPostsCountEl.textContent = `${posts.length} ${posts.length === 1 ? "publicación" : "publicaciones"}`;
-        modPostsListEl.innerHTML = "";
-        if (!posts.length) {
-          modPostsListEl.innerHTML = '<p class="sigma-post-meta">No hay publicaciones registradas.</p>';
-        } else {
-          posts.forEach((p) => {
-            const row = document.createElement("div");
-            row.className = "sigma-mod-item";
-            const statusLabel = p.hiddenByFounder ? "Quitada del muro" : "Visible en el muro";
-            row.innerHTML = `
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-                <strong>${escapeHtml(p.author || "Usuario")} · ${escapeHtml(p.createdAt || "")}</strong>
-                <span class="sigma-badge">${escapeHtml(statusLabel)}</span>
-              </div>
-              <div class="sigma-post-meta">${escapeHtml(p.text || "(Publicación multimedia)")}</div>
-              <div class="sigma-btn-row" style="margin-top:0.2rem;">
-                <button type="button" class="sigma-btn secondary" data-mod-keep-post="${escapeAttr(p.id)}">Dejar en el muro</button>
-                <button type="button" class="sigma-btn secondary" data-mod-hide-post="${escapeAttr(p.id)}">Quitar del muro</button>
-                <button type="button" class="sigma-btn secondary" data-mod-delete-post="${escapeAttr(p.id)}">Eliminar</button>
-              </div>
-            `;
-            modPostsListEl.appendChild(row);
-          });
+        const allPosts = getPosts();
+        if (modPostsCountEl) {
+          modPostsCountEl.textContent = `${allPosts.length} ${allPosts.length === 1 ? "publicación" : "publicaciones"}`;
+        }
+        if (modPostsListEl) {
+          modPostsListEl.innerHTML = "";
+          if (!allPosts.length) {
+            modPostsListEl.innerHTML = '<div class="sigma-post-meta">No hay publicaciones registradas.</div>';
+          } else {
+            allPosts.forEach((p) => {
+              const row = document.createElement("div");
+              row.className = "sigma-mod-item";
+              const statusText = p.hiddenByFounder ? "Quitada del muro" : "Visible en el muro";
+              row.innerHTML = `
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+                  <strong>${escapeHtml(p.author || "Miembro SF")}</strong>
+                  <span class="sigma-badge">${escapeHtml(statusText)}</span>
+                </div>
+                <div>${escapeHtml(p.text || (p.mediaType ? `[Archivo ${p.mediaType}]` : "Publicación SF"))}</div>
+                <div class="sigma-btn-row" style="margin-top:0.25rem;">
+                  <button type="button" class="sigma-btn secondary" data-mod-keep="${escapeAttr(p.id)}">Dejar en el muro</button>
+                  <button type="button" class="sigma-btn secondary" data-mod-hide="${escapeAttr(p.id)}">Quitar del muro</button>
+                  <button type="button" class="sigma-btn secondary" data-mod-remove="${escapeAttr(p.id)}">Eliminar</button>
+                </div>
+              `;
+              modPostsListEl.appendChild(row);
+            });
+          }
         }
       }
 
-      banFormEl.addEventListener("submit", (e) => {
-        e.preventDefault();
-        if (!isCurrentUserFounder()) return;
-        const targetRaw = document.getElementById("sigma-ban-target-email").value.trim();
-        const banType = banTypeSelect.value;
-        const days = Math.max(1, Number(banDurationInput.value) || 1);
-        const reason = document.getElementById("sigma-ban-reason").value.trim();
-
-        if (!targetRaw || !reason) {
-          setFeedback(founderBanMsgEl, "Ingresa el correo o nombre y el motivo del baneo.", false);
-          return;
-        }
-
-        const isEmail = targetRaw.includes("@");
-        const emailNorm = isEmail ? normalizeEmail(targetRaw) : "";
-        const nameNorm = !isEmail ? targetRaw : "";
-        const now = Date.now();
-        const expiresAt = banType === "temporary" ? now + days * 24 * 60 * 60 * 1000 : null;
-
-        const bans = getBans().filter((b) => {
-          const sameEmail = emailNorm && normalizeEmail(b.email) === emailNorm;
-          const sameName = nameNorm && String(b.name || "").toLowerCase() === nameNorm.toLowerCase();
-          return !sameEmail && !sameName;
-        });
-
-        bans.unshift({
-          id: "ban-" + now,
-          email: emailNorm,
-          name: nameNorm,
-          type: banType,
-          days: banType === "temporary" ? days : null,
-          reason,
-          createdAt: now,
-          expiresAt
-        });
-        saveBans(bans);
-
-        const currentSession = getSession();
-        if (currentSession && getActiveBanForUser(currentSession.email || currentSession.name)) {
-          clearSession();
-          showLoginScreen(formatBanMessage(bans[0]));
-          return;
-        }
-
-        banFormEl.reset();
-        banDurationInput.value = "7";
-        banTypeSelect.value = "temporary";
-        banDurationWrap.classList.remove("sigma-hidden");
-        renderFounderModerationView();
-        setFeedback(founderBanMsgEl, banType === "permanent" ? "Baneo permanente aplicado." : `Baneo temporal de ${days} día(s) aplicado.`, true);
-      });
-
-      bannedUsersListEl.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-unban-id]");
-        if (!btn || !isCurrentUserFounder()) return;
-        const banId = btn.getAttribute("data-unban-id");
-        saveBans(getBans().filter((b) => b.id !== banId));
-        renderFounderModerationView();
-        setFeedback(founderBanMsgEl, "Baneo retirado.", true);
-      });
-
-      modPostsListEl.addEventListener("click", (e) => {
-        if (!isCurrentUserFounder()) return;
-        const keepBtn = e.target.closest("[data-mod-keep-post]");
-        if (keepBtn) {
-          const postId = keepBtn.getAttribute("data-mod-keep-post");
-          const posts = getPosts();
-          const target = posts.find((p) => p.id === postId);
-          if (target) {
-            target.hiddenByFounder = false;
-            savePosts(posts);
+      if (founderBanForm) {
+        founderBanForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!isCurrentUserFounder()) {
+            setFeedback(founderBanMsg, "Acción reservada exclusivamente para el Fundador.", false);
+            return;
           }
-          renderFounderModerationView();
-          renderFeed();
-          return;
-        }
+          const rawTarget = document.getElementById("sigma-ban-target-email").value.trim();
+          const banType = document.getElementById("sigma-ban-type").value;
+          const days = Math.max(1, parseInt(document.getElementById("sigma-ban-duration").value, 10) || 7);
+          const reason = document.getElementById("sigma-ban-reason").value.trim();
 
-        const hideBtn = e.target.closest("[data-mod-hide-post]");
-        if (hideBtn) {
-          const postId = hideBtn.getAttribute("data-mod-hide-post");
-          const posts = getPosts();
-          const target = posts.find((p) => p.id === postId);
-          if (target) {
-            target.hiddenByFounder = true;
-            savePosts(posts);
+          if (!rawTarget || !reason) {
+            setFeedback(founderBanMsg, "Ingresa el correo o nombre y el motivo del baneo.", false);
+            return;
           }
-          renderFounderModerationView();
-          renderFeed();
-          return;
-        }
 
-        const delBtn = e.target.closest("[data-mod-delete-post]");
-        if (delBtn) {
-          const postId = delBtn.getAttribute("data-mod-delete-post");
-          savePosts(getPosts().filter((p) => p.id !== postId));
-          setSavedPostIds(getSavedPostIds().filter((id) => id !== postId));
-          renderFounderModerationView();
-          renderFeed();
-        }
-      });
+          if (normalizeEmail(rawTarget) === FOUNDER_EMAIL) {
+            setFeedback(founderBanMsg, "No se puede aplicar baneo a la cuenta del Fundador.", false);
+            return;
+          }
 
-      function boot() {
-        applyTheme(getSettings().theme);
+          const isEmail = rawTarget.includes("@");
+          const bans = getBans().filter((b) => {
+            const sameEmail = isEmail && b.email && normalizeEmail(b.email) === normalizeEmail(rawTarget);
+            const sameName = !isEmail && b.name && b.name.toLowerCase() === rawTarget.toLowerCase();
+            return !sameEmail && !sameName;
+          });
+
+          const newBan = {
+            id: "ban-" + Date.now(),
+            email: isEmail ? normalizeEmail(rawTarget) : "",
+            name: isEmail ? "" : rawTarget,
+            type: banType === "permanent" ? "permanent" : "temporary",
+            days: banType === "permanent" ? null : days,
+            expiresAt: banType === "permanent" ? null : Date.now() + days * 24 * 60 * 60 * 1000,
+            reason,
+            createdAt: Date.now()
+          };
+
+          bans.unshift(newBan);
+          saveBans(bans);
+          founderBanForm.reset();
+          banTypeSelect.value = "temporary";
+          banDurationWrap.classList.remove("sigma-hidden");
+          document.getElementById("sigma-ban-duration").value = "7";
+          renderFounderModerationView();
+          setFeedback(
+            founderBanMsg,
+            banType === "permanent"
+              ? `Baneo permanente aplicado a ${rawTarget}.`
+              : `Baneo temporal de ${days} día(s) aplicado a ${rawTarget}.`,
+            true
+          );
+        });
+      }
+
+      if (bannedUsersListEl) {
+        bannedUsersListEl.addEventListener("click", (e) => {
+          const unbanBtn = e.target.closest("[data-unban-id]");
+          if (!unbanBtn || !isCurrentUserFounder()) return;
+          const banId = unbanBtn.getAttribute("data-unban-id");
+          saveBans(getBans().filter((b) => b.id !== banId));
+          renderFounderModerationView();
+          setFeedback(founderBanMsg, "Baneo retirado.", true);
+        });
+      }
+
+      if (modPostsListEl) {
+        modPostsListEl.addEventListener("click", (e) => {
+          if (!isCurrentUserFounder()) return;
+          const keepBtn = e.target.closest("[data-mod-keep]");
+          if (keepBtn) {
+            const pId = keepBtn.getAttribute("data-mod-keep");
+            const posts = getPosts();
+            const target = posts.find((p) => p.id === pId);
+            if (target) {
+              target.hiddenByFounder = false;
+              savePosts(posts);
+            }
+            renderFounderModerationView();
+            renderFeed();
+            return;
+          }
+
+          const hideBtn = e.target.closest("[data-mod-hide]");
+          if (hideBtn) {
+            const pId = hideBtn.getAttribute("data-mod-hide");
+            const posts = getPosts();
+            const target = posts.find((p) => p.id === pId);
+            if (target) {
+              target.hiddenByFounder = true;
+              savePosts(posts);
+            }
+            renderFounderModerationView();
+            renderFeed();
+            return;
+          }
+
+          const remBtn = e.target.closest("[data-mod-remove]");
+          if (remBtn) {
+            const pId = remBtn.getAttribute("data-mod-remove");
+            savePosts(getPosts().filter((p) => p.id !== pId));
+            setSavedPostIds(getSavedPostIds().filter((id) => id !== pId));
+            renderFounderModerationView();
+            renderFeed();
+          }
+        });
+      }
+
+      function init() {
         initPasswordToggles();
+        applyTheme(getSettings().theme);
         updateBiometricUi();
+        updateProHeaderBadge();
 
         const rememberedEmail = localStorage.getItem(REMEMBER_EMAIL_KEY);
         if (rememberedEmail) {
@@ -6971,15 +7068,21 @@
         }
 
         const session = getSession();
-        if (session && (session.email || session.name)) {
-          showSocialScreen(session);
+        if (session) {
+          const ban = getActiveBanForUser(session.email || session.name);
+          if (ban) {
+            clearSession();
+            showLoginScreen(formatBanMessage(ban));
+          } else {
+            showSocialScreen(session);
+          }
         } else {
           showLoginScreen("");
         }
         refreshIcons();
       }
 
-      boot();
+      init();
     })();
   </script>
 </body>
