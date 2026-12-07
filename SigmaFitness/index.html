@@ -1,42 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sigma Fitness</title>
+  <meta name="theme-color" content="#0b0b0d" />
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#e11d48" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="apple-touch-icon" href="./1794964867514.jpg" />
+  <title>Sigma Fitness — Inicio de sesión y Comunidad</title>
   <style>
     :root {
-      --bg-app: #0f1115;
-      --bg-surface: #171a21;
-      --bg-surface-2: #1f242e;
-      --text-primary: #f3f4f6;
-      --text-secondary: #9ca3af;
+      --bg-app: #0b0b0d;
+      --bg-elevated: #141418;
+      --bg-card: #19191f;
+      --bg-input: #202028;
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1aa;
       --accent: #e11d48;
       --accent-hover: #be123c;
-      --border: #2b313e;
-      --ok: #22c55e;
-      --danger: #ef4444;
-      --pro-gold: #f59e0b;
+      --border: #2b2b34;
+      --danger: #f87171;
+      --success: #34d399;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
     body.sigma-theme-light {
-      --bg-app: #eef1f5;
-      --bg-surface: #ffffff;
-      --bg-surface-2: #e5e9f0;
-      --text-primary: #181c24;
-      --text-secondary: #525b6c;
-      --accent: #dc2626;
-      --accent-hover: #b91c1c;
-      --border: #cfd6e2;
-      --ok: #15803d;
+      --bg-app: #f4f5f8;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-input: #eef0f4;
+      --text-primary: #14161a;
+      --text-secondary: #5a606d;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --border: #d8dce6;
       --danger: #dc2626;
-      --pro-gold: #d97706;
+      --success: #059669;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
     }
 
     * {
@@ -46,12 +44,14 @@
     }
 
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background-color: var(--bg-app);
       color: var(--text-primary);
       min-height: 100vh;
-      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
       transition: background-color 0.2s ease, color 0.2s ease;
+      padding-bottom: 5.2rem;
     }
 
     .sigma-hidden {
@@ -59,56 +59,60 @@
     }
 
     .sigma-header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background-color: var(--bg-surface);
+      background: var(--bg-elevated);
       border-bottom: 1px solid var(--border);
-      padding: 0.7rem 1rem;
+      padding: 0.85rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.6rem;
-      flex-wrap: wrap;
+      gap: 0.75rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
     }
 
     .sigma-header-left {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
       min-width: 0;
       flex-wrap: wrap;
     }
 
     .sigma-brand {
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       letter-spacing: 0.02em;
-      white-space: nowrap;
-    }
-
-    .sigma-brand span {
-      color: var(--accent);
-    }
-
-    .sigma-sf-chip {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 0.22rem 0.6rem;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      cursor: pointer;
-      border: none;
-      white-space: nowrap;
+      gap: 0.45rem;
+      flex-shrink: 0;
     }
 
-    .sigma-sf-chip:hover {
-      background: var(--accent-hover);
+    .sigma-brand-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+    }
+
+    .sigma-sf-mark {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.22rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .sigma-sf-mark:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .sigma-nav-chips {
@@ -119,241 +123,589 @@
     }
 
     .sigma-nav-chip {
-      background: var(--bg-surface-2);
-      color: var(--text-primary);
+      background: var(--bg-input);
+      color: var(--text-secondary);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 0.28rem 0.65rem;
-      font-size: 0.78rem;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
     .sigma-nav-chip:hover {
+      color: var(--text-primary);
       border-color: var(--accent);
     }
 
     .sigma-nav-chip.active {
       background: var(--accent);
+      color: #fff;
       border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .sigma-nav-chip.pro-chip {
-      border-color: rgba(245, 158, 11, 0.55);
-      color: var(--pro-gold);
-    }
-
-    .sigma-nav-chip.pro-chip.active {
-      background: var(--pro-gold);
-      border-color: var(--pro-gold);
-      color: #111318;
-    }
-
-    .sigma-nav-chip.founder-chip {
-      border-color: rgba(225, 29, 72, 0.65);
-      color: #ff6b8b;
-    }
-
-    body.sigma-theme-light .sigma-nav-chip.founder-chip {
-      color: #be123c;
-    }
-
-    .sigma-nav-chip.founder-chip.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
     }
 
     .sigma-header-actions {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.55rem;
       flex-shrink: 0;
     }
 
+    .sigma-header-user {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      max-width: 190px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .sigma-icon-btn {
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 50%;
       width: 36px;
       height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background-color: var(--bg-surface-2);
-      color: var(--text-primary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       font-size: 0.95rem;
-      font-weight: 700;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-      padding: 0;
-      overflow: hidden;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    .sigma-icon-btn:hover,
-    .sigma-icon-btn.active {
+    .sigma-icon-btn:hover {
+      background: #2a2a35;
       border-color: var(--accent);
     }
 
-    .sigma-icon-btn.active {
-      background-color: var(--accent);
-      color: #ffffff;
+    body.sigma-theme-light .sigma-icon-btn:hover {
+      background: #e2e6ef;
     }
 
-    .sigma-icon-btn img {
+    .sigma-icon-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .sigma-avatar-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      padding: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .sigma-avatar-btn:hover,
+    .sigma-avatar-btn.active {
+      border-color: var(--accent);
+    }
+
+    .sigma-avatar-btn img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .sigma-user-pill {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      background-color: var(--bg-surface-2);
-      padding: 0.3rem 0.7rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      max-width: 190px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .sigma-pro-pill {
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: #111318;
-      background-color: var(--pro-gold);
-      padding: 0.25rem 0.6rem;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .sigma-founder-pill {
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: #ffffff;
-      background-color: var(--accent);
-      padding: 0.25rem 0.6rem;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .sigma-btn {
-      background-color: var(--accent);
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      padding: 0.5rem 0.9rem;
-      font-size: 0.875rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
+    .sigma-kebab-wrap {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      text-decoration: none;
     }
 
-    .sigma-btn:hover {
-      background-color: var(--accent-hover);
+    .sigma-kebab-btn {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.15rem;
+      line-height: 1;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
-    .sigma-btn.secondary {
-      background-color: var(--bg-surface-2);
+    .sigma-kebab-btn:hover,
+    .sigma-kebab-btn.active {
+      background: var(--bg-input);
       color: var(--text-primary);
+      border-color: var(--border);
+    }
+
+    .sigma-kebab-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 215px;
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 0.35rem;
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      gap: 0.15rem;
     }
 
-    .sigma-btn.secondary:hover {
+    .sigma-kebab-menu.open {
+      display: flex;
+    }
+
+    .sigma-kebab-item {
+      background: transparent;
+      color: var(--text-primary);
+      border: none;
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: 100%;
+      transition: background 0.15s ease;
+    }
+
+    .sigma-kebab-item:hover {
+      background: var(--bg-input);
+    }
+
+    .sigma-kebab-item.saved {
+      color: #f59e0b;
+    }
+
+    .sigma-kebab-item.pro-option {
+      color: #f59e0b;
+      font-weight: 600;
+    }
+
+    .sigma-kebab-item.danger {
+      color: var(--danger);
+    }
+
+    .sigma-kebab-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0.25rem 0.35rem;
+    }
+
+    .sigma-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5rem 1rem 2.5rem;
+    }
+
+    /* Estudio de Cámara tipo Instagram / TikTok */
+    .sigma-camera-studio {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: #050507;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: env(safe-area-inset-top, 0.75rem) 0.9rem env(safe-area-inset-bottom, 1rem);
+      gap: 0.65rem;
+      overflow-y: auto;
+    }
+
+    .sigma-cam-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      z-index: 5;
+    }
+
+    .sigma-cam-round-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(20, 20, 26, 0.72);
+      color: #ffffff;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .sigma-cam-music-pill {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(20, 20, 26, 0.78);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      max-width: 240px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      backdrop-filter: blur(8px);
+    }
+
+    .sigma-cam-music-pill.active-track {
       border-color: var(--accent);
+      background: rgba(225, 29, 72, 0.25);
     }
 
-    .sigma-btn.recording {
-      background-color: var(--danger);
+    .sigma-cam-music-drawer {
+      background: rgba(20, 20, 28, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      backdrop-filter: blur(12px);
+    }
+
+    .sigma-music-track-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid transparent;
+      color: #f5f5f7;
+      border-radius: 10px;
+      padding: 0.5rem 0.7rem;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .sigma-music-track-btn.active {
+      border-color: var(--accent);
+      background: rgba(225, 29, 72, 0.22);
+      font-weight: 700;
+    }
+
+    .sigma-cam-viewport {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      aspect-ratio: 3 / 4;
+      max-height: 54vh;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #111116;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .sigma-cam-viewport video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: filter 0.2s ease;
+    }
+
+    .sigma-cam-overlay-tag {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 0.75rem;
+      right: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+
+    .sigma-cam-chip-badge {
+      background: rgba(10, 10, 14, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+    }
+
+    .sigma-filters-strip {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 0.2rem 0.1rem;
+      scrollbar-width: none;
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .sigma-filters-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sigma-filter-card {
+      flex: 0 0 auto;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1.5px solid transparent;
+      border-radius: 12px;
+      padding: 0.45rem 0.75rem;
+      color: #e4e4e7;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      min-width: 78px;
+    }
+
+    .sigma-filter-card.active {
+      border-color: var(--accent);
+      background: rgba(225, 29, 72, 0.22);
       color: #ffffff;
     }
 
-    .sigma-login-screen {
-      min-height: calc(100vh - 58px);
+    .sigma-filter-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .sigma-cam-bottom-controls {
+      max-width: 460px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .sigma-cam-mode-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 0.2rem;
+      gap: 0.2rem;
+    }
+
+    .sigma-cam-mode-btn {
+      background: transparent;
+      border: none;
+      color: #a1a1aa;
+      border-radius: 999px;
+      padding: 0.32rem 0.9rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sigma-cam-mode-btn.active {
+      background: #ffffff;
+      color: #09090b;
+    }
+
+    .sigma-shutter-row {
+      width: 100%;
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 1.5rem 1rem;
+      justify-content: space-around;
     }
 
-    .sigma-login-box {
+    .sigma-shutter-btn {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 4px solid #ffffff;
+      background: var(--accent);
+      cursor: pointer;
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.35);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .sigma-shutter-btn:active {
+      transform: scale(0.93);
+    }
+
+    .sigma-shutter-btn.recording {
+      background: #ffffff;
+      border-color: var(--accent);
+      animation: pulseRec 1.1s infinite;
+    }
+
+    @keyframes pulseRec {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    /* Mensajes en dos pantallas limpias en móvil */
+    .sigma-messages-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 1rem;
+      margin-top: 0.85rem;
+      min-height: 430px;
+    }
+
+    .sigma-chat-mobile-back {
+      display: none;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.38rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .sigma-messages-layout {
+        grid-template-columns: 1fr;
+        min-height: 62vh;
+        gap: 0.65rem;
+      }
+
+      .sigma-messages-layout.chat-open .sigma-chat-sidebar {
+        display: none;
+      }
+
+      .sigma-messages-layout:not(.chat-open) .sigma-chat-room {
+        display: none;
+      }
+
+      .sigma-messages-layout.chat-open .sigma-chat-mobile-back {
+        display: inline-flex;
+      }
+    }
+    .sigma-auth-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem 1.5rem;
       width: 100%;
       max-width: 420px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.75rem;
+      box-shadow: var(--shadow);
     }
 
-    .sigma-login-logo {
-      font-size: 1.6rem;
-      font-weight: 800;
-      margin-bottom: 0.25rem;
+    .sigma-auth-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
     }
 
-    .sigma-login-logo span {
-      color: var(--accent);
+    .sigma-auth-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+      line-height: 1.45;
+    }
+
+    .sigma-ban-notice {
+      background: rgba(248, 113, 113, 0.14);
+      border: 1px solid var(--danger);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.83rem;
+      line-height: 1.4;
+      margin-bottom: 0.9rem;
     }
 
     .sigma-auth-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.35rem;
-      background-color: var(--bg-surface-2);
-      padding: 0.25rem;
+      background: var(--bg-input);
       border-radius: 10px;
-      border: 1px solid var(--border);
-      margin-top: 1rem;
-      margin-bottom: 1.1rem;
+      padding: 0.25rem;
+      margin-bottom: 1.25rem;
+      gap: 0.25rem;
     }
 
     .sigma-auth-tab {
       background: transparent;
       border: none;
       color: var(--text-secondary);
-      padding: 0.45rem 0.35rem;
+      padding: 0.5rem 0.35rem;
       border-radius: 8px;
-      font-size: 0.8rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .sigma-auth-tab.active {
-      background-color: var(--accent);
-      color: #ffffff;
+      background: var(--accent);
+      color: #fff;
     }
 
     .sigma-field {
-      margin-bottom: 0.95rem;
+      margin-bottom: 1rem;
     }
 
     .sigma-field label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 500;
       color: var(--text-secondary);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.4rem;
     }
 
     .sigma-field input,
-    .sigma-field textarea,
-    .sigma-field select {
+    .sigma-field select,
+    .sigma-field textarea {
       width: 100%;
-      background-color: var(--bg-surface-2);
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      padding: 0.7rem 0.85rem;
       color: var(--text-primary);
       font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s ease;
       font-family: inherit;
+    }
+
+    .sigma-field textarea {
+      resize: vertical;
+      min-height: 84px;
+    }
+
+    .sigma-field input:focus,
+    .sigma-field select:focus,
+    .sigma-field textarea:focus {
+      border-color: var(--accent);
     }
 
     .sigma-password-wrap {
@@ -363,124 +715,181 @@
     }
 
     .sigma-password-wrap input {
-      padding-right: 2.6rem;
+      padding-right: 2.75rem;
     }
 
-    .sigma-eye-btn {
+    .sigma-password-toggle {
       position: absolute;
-      right: 0.45rem;
-      top: 50%;
-      transform: translateY(-50%);
+      right: 0.5rem;
       background: transparent;
       border: none;
       color: var(--text-secondary);
       cursor: pointer;
-      width: 32px;
-      height: 32px;
+      width: 2rem;
+      height: 2rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       border-radius: 6px;
     }
 
-    .sigma-eye-btn:hover {
+    .sigma-password-toggle:hover {
       color: var(--text-primary);
-      background-color: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.06);
     }
 
-    .sigma-remember-row {
+    .sigma-auth-options {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 0.5rem;
-      font-size: 0.85rem;
-      color: var(--text-secondary);
       margin-bottom: 1rem;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .sigma-remember-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
       cursor: pointer;
       user-select: none;
     }
 
-    .sigma-remember-row input[type="checkbox"] {
+    .sigma-remember-label input[type="checkbox"] {
       width: 16px;
       height: 16px;
       accent-color: var(--accent);
       cursor: pointer;
     }
 
-    .sigma-field textarea {
-      min-height: 84px;
-      resize: vertical;
+    .sigma-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.78rem 1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
     }
 
-    .sigma-field input:focus,
-    .sigma-field textarea:focus,
-    .sigma-field select:focus {
-      outline: none;
-      border-color: var(--accent);
+    .sigma-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .sigma-btn.secondary {
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .sigma-btn.secondary:hover {
+      background: #282834;
+    }
+
+    body.sigma-theme-light .sigma-btn.secondary:hover {
+      background: #e2e6ef;
+    }
+
+    .sigma-btn-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.65rem;
+    }
+
+    .sigma-btn-row .sigma-btn {
+      flex: 1;
+      min-width: 130px;
+    }
+
+    .sigma-biometric-box {
+      margin-top: 1.1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .sigma-biometric-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .sigma-biometric-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .sigma-biometric-badge {
+      font-size: 0.72rem;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
     }
 
     .sigma-feedback {
-      margin-top: 0.75rem;
-      font-size: 0.85rem;
-      min-height: 1.2em;
+      margin-top: 0.85rem;
+      font-size: 0.86rem;
+      min-height: 1.2rem;
       color: var(--danger);
     }
 
     .sigma-feedback.ok {
-      color: var(--ok);
+      color: var(--success);
     }
 
-    .sigma-ban-banner {
-      background-color: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.55);
-      color: var(--text-primary);
-      border-radius: 10px;
-      padding: 0.7rem 0.9rem;
-      font-size: 0.86rem;
-      margin-bottom: 0.9rem;
-    }
-
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 1.25rem 1rem 3rem;
+    .sigma-social-shell {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
     }
 
     .sigma-card {
-      background-color: var(--bg-surface);
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 1.25rem;
-      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
     }
 
     .sigma-search-panel {
       display: none;
-      margin-bottom: 1.25rem;
+      flex-direction: column;
+      gap: 0.85rem;
     }
 
     .sigma-search-panel.open {
-      display: block;
+      display: flex;
     }
 
-    .sigma-search-bar {
+    .sigma-search-top {
       display: flex;
       gap: 0.5rem;
       align-items: center;
     }
 
-    .sigma-search-bar input {
+    .sigma-search-top input {
       flex: 1;
-      background-color: var(--bg-surface-2);
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.55rem 0.95rem;
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
       color: var(--text-primary);
       font-size: 0.92rem;
-      font-family: inherit;
+      outline: none;
     }
 
-    .sigma-search-bar input:focus {
-      outline: none;
+    .sigma-search-top input:focus {
       border-color: var(--accent);
     }
 
@@ -488,11 +897,10 @@
       display: flex;
       gap: 0.4rem;
       flex-wrap: wrap;
-      margin-top: 0.75rem;
     }
 
     .sigma-pill {
-      background-color: var(--bg-surface-2);
+      background: var(--bg-input);
       color: var(--text-secondary);
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -503,42 +911,31 @@
     }
 
     .sigma-pill.active {
-      background-color: var(--accent);
-      color: #ffffff;
+      background: var(--accent);
+      color: #fff;
       border-color: var(--accent);
     }
 
-    .sigma-results-list {
-      margin-top: 0.9rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
     .sigma-result-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.8rem 0.9rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      padding: 0.7rem 0.85rem;
-      border-radius: 10px;
-      background-color: var(--bg-surface-2);
-      border: 1px solid var(--border);
     }
 
     .sigma-badge {
-      display: inline-block;
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 0.15rem 0.5rem;
+      padding: 0.2rem 0.55rem;
       border-radius: 999px;
-      background-color: rgba(225, 29, 72, 0.16);
-      color: #ff6b8b;
-      border: 1px solid rgba(225, 29, 72, 0.35);
-    }
-
-    body.sigma-theme-light .sigma-badge {
-      color: #be123c;
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      white-space: nowrap;
     }
 
     .sigma-verified-badge {
@@ -546,115 +943,104 @@
       align-items: center;
       gap: 0.25rem;
       font-size: 0.72rem;
-      font-weight: 800;
-      padding: 0.15rem 0.55rem;
-      border-radius: 999px;
-      background-color: rgba(34, 197, 94, 0.16);
-      color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.4);
-    }
-
-    body.sigma-theme-light .sigma-verified-badge {
-      color: #15803d;
-    }
-
-    .sigma-crypto-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      font-size: 0.74rem;
       font-weight: 700;
-      padding: 0.2rem 0.6rem;
+      padding: 0.16rem 0.55rem;
       border-radius: 999px;
-      background-color: rgba(245, 158, 11, 0.15);
-      color: var(--pro-gold);
-      border: 1px solid rgba(245, 158, 11, 0.4);
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      white-space: nowrap;
     }
 
     .sigma-founder-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 0.2rem 0.6rem;
+      gap: 0.25rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
       border-radius: 999px;
-      background-color: rgba(225, 29, 72, 0.18);
-      color: #ff6b8b;
-      border: 1px solid rgba(225, 29, 72, 0.5);
+      background: rgba(225, 29, 72, 0.16);
+      color: #fb7185;
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      white-space: nowrap;
     }
 
-    body.sigma-theme-light .sigma-founder-badge {
-      color: #be123c;
+    .sigma-composer-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
     }
 
-    .sigma-media-picker {
+    .sigma-media-toolbar {
       display: flex;
-      align-items: center;
       gap: 0.5rem;
       flex-wrap: wrap;
-      margin-top: 0.5rem;
+      margin-top: 0.65rem;
     }
 
-    .sigma-camera-box {
-      margin-top: 0.85rem;
-      padding: 0.85rem;
-      border-radius: 10px;
-      background-color: var(--bg-surface-2);
+    .sigma-media-btn {
+      background: var(--bg-input);
+      color: var(--text-primary);
       border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
     }
 
-    .sigma-camera-box video {
-      width: 100%;
-      max-height: 300px;
-      border-radius: 8px;
-      background: #000000;
-      display: block;
+    .sigma-media-btn:hover {
+      border-color: var(--accent);
     }
 
     .sigma-draft-preview {
-      display: flex;
-      gap: 0.6rem;
-      flex-wrap: wrap;
       margin-top: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
     }
 
     .sigma-draft-preview img,
     .sigma-draft-preview video {
-      max-width: 180px;
-      max-height: 140px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+      width: 100%;
+      max-height: 300px;
       object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #000;
     }
 
-    .sigma-btn-row {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin-top: 0.85rem;
+    .sigma-feed-heading {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
     }
 
-    .sigma-feed-list {
+    .sigma-post-list {
       display: flex;
       flex-direction: column;
       gap: 1rem;
-      margin-top: 0.75rem;
     }
 
     .sigma-post-card {
-      background-color: var(--bg-surface-2);
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
     }
 
     .sigma-post-header {
       display: flex;
-      justify-content: space-between;
       align-items: flex-start;
+      justify-content: space-between;
       gap: 0.5rem;
-      margin-bottom: 0.5rem;
     }
 
     .sigma-post-author {
@@ -672,190 +1058,114 @@
     }
 
     .sigma-post-text {
+      font-size: 0.94rem;
+      line-height: 1.48;
       white-space: pre-wrap;
       word-break: break-word;
-      margin-bottom: 0.65rem;
-      font-size: 0.95rem;
     }
 
     .sigma-post-edit-box {
-      margin-bottom: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem;
     }
 
     .sigma-post-edit-box textarea {
       width: 100%;
       min-height: 76px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--accent);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0.55rem 0.7rem;
       color: var(--text-primary);
-      font-size: 0.92rem;
       font-family: inherit;
+      font-size: 0.92rem;
       resize: vertical;
+      outline: none;
     }
 
-    .sigma-post-media {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 0.6rem;
-      margin-bottom: 0.75rem;
+    .sigma-post-edit-box textarea:focus {
+      border-color: var(--accent);
     }
 
     .sigma-post-media img,
     .sigma-post-media video {
       width: 100%;
-      max-height: 320px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+      max-height: 360px;
       object-fit: cover;
-      background: #000000;
-    }
-
-    .sigma-kebab-wrap {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .sigma-kebab-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 1.15rem;
-      line-height: 1;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .sigma-kebab-btn:hover,
-    .sigma-kebab-btn.active {
-      background-color: var(--bg-surface);
-      color: var(--text-primary);
-      border-color: var(--border);
-    }
-
-    .sigma-kebab-menu {
-      display: none;
-      position: absolute;
-      top: 36px;
-      right: 0;
-      min-width: 215px;
-      background-color: var(--bg-surface);
+      border-radius: 12px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.35rem;
-      z-index: 40;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-    }
-
-    .sigma-kebab-menu.open {
-      display: block;
-    }
-
-    .sigma-kebab-item {
-      width: 100%;
-      background: transparent;
-      border: none;
-      border-radius: 7px;
-      padding: 0.5rem 0.65rem;
-      color: var(--text-primary);
-      font-size: 0.84rem;
-      font-weight: 500;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .sigma-kebab-item:hover {
-      background-color: var(--bg-surface-2);
-    }
-
-    .sigma-kebab-item.danger {
-      color: var(--danger);
-    }
-
-    .sigma-kebab-item.saved {
-      color: #facc15;
-    }
-
-    .sigma-kebab-item.pro-option {
-      color: var(--pro-gold);
-      font-weight: 700;
-    }
-
-    .sigma-kebab-divider {
-      height: 1px;
-      background-color: var(--border);
-      margin: 0.3rem 0;
+      background: #000;
     }
 
     .sigma-reactions-row {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
       flex-wrap: wrap;
-      padding-top: 0.55rem;
-      border-top: 1px solid var(--border);
-      margin-bottom: 0.45rem;
-      min-height: 1.5rem;
+      min-height: 1.4rem;
     }
 
     .sigma-reaction-stat {
       display: inline-flex;
       align-items: center;
       gap: 0.25rem;
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      background-color: var(--bg-surface);
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      padding: 0.12rem 0.45rem;
       border-radius: 999px;
+      padding: 0.14rem 0.5rem;
+      font-size: 0.76rem;
+      color: var(--text-primary);
     }
 
     .sigma-post-actions {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.6rem;
     }
 
     .sigma-action-btn {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
+      background: var(--bg-input);
       color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.45rem 0.55rem;
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      padding: 0.35rem 0.65rem;
-      border-radius: 8px;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.3rem;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
     }
 
-    .sigma-action-btn:hover,
-    .sigma-action-btn.active {
+    .sigma-action-btn:hover {
       color: var(--text-primary);
+      border-color: var(--accent);
+    }
+
+    .sigma-action-btn.active {
+      color: #fff;
+      background: var(--accent);
       border-color: var(--accent);
     }
 
     .sigma-reaction-picker {
       display: none;
-      gap: 0.3rem;
       flex-wrap: wrap;
-      margin-top: 0.55rem;
-      padding: 0.45rem;
-      border-radius: 10px;
-      background-color: var(--bg-surface);
+      gap: 0.35rem;
+      background: var(--bg-card);
       border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.45rem;
     }
 
     .sigma-reaction-picker.open {
@@ -863,98 +1173,155 @@
     }
 
     .sigma-reaction-option {
-      background: var(--bg-surface-2);
+      background: var(--bg-input);
+      color: var(--text-primary);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 0.28rem 0.58rem;
+      padding: 0.28rem 0.6rem;
       font-size: 0.8rem;
-      color: var(--text-primary);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.25rem;
+      gap: 0.28rem;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
     }
 
     .sigma-reaction-option:hover {
+      transform: translateY(-1px);
       border-color: var(--accent);
     }
 
     .sigma-reaction-option.reacted {
-      background-color: rgba(225, 29, 72, 0.2);
+      background: rgba(225, 29, 72, 0.18);
       border-color: var(--accent);
       font-weight: 700;
     }
 
     .sigma-comments-box {
-      margin-top: 0.75rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--border);
       display: none;
+      flex-direction: column;
+      gap: 0.6rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.65rem;
     }
 
     .sigma-comments-box.open {
-      display: block;
+      display: flex;
+    }
+
+    .sigma-comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
     }
 
     .sigma-comment-item {
-      background-color: var(--bg-surface);
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.5rem 0.65rem;
-      margin-bottom: 0.5rem;
-      font-size: 0.85rem;
+      border-radius: 10px;
+      padding: 0.5rem 0.7rem;
+      font-size: 0.84rem;
     }
 
     .sigma-comment-form {
       display: flex;
       gap: 0.45rem;
-      margin-top: 0.5rem;
     }
 
     .sigma-comment-form input {
       flex: 1;
-      background-color: var(--bg-surface);
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.45rem 0.65rem;
+      border-radius: 9px;
+      padding: 0.5rem 0.7rem;
       color: var(--text-primary);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
+      outline: none;
     }
 
-    .sigma-profile-top-bar {
+    .sigma-comment-form input:focus {
+      border-color: var(--accent);
+    }
+
+    .sigma-comment-form .sigma-btn {
+      width: auto;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.84rem;
+    }
+
+    .sigma-section-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 1.1rem;
+      gap: 0.75rem;
       flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .sigma-section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .sigma-back-btn {
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sigma-back-btn:hover {
+      border-color: var(--accent);
     }
 
     .sigma-profile-hero {
       display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .sigma-profile-topbar {
+      display: flex;
       align-items: center;
-      gap: 1.25rem;
-      margin-bottom: 1rem;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .sigma-profile-handle-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .sigma-profile-main-row {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
       flex-wrap: wrap;
     }
 
     .sigma-profile-avatar-wrap {
       position: relative;
-      width: 88px;
-      height: 88px;
+      width: 84px;
+      height: 84px;
       flex-shrink: 0;
     }
 
     .sigma-profile-avatar {
-      width: 88px;
-      height: 88px;
+      width: 84px;
+      height: 84px;
       border-radius: 50%;
-      background-color: var(--bg-surface-2);
+      background: var(--bg-input);
       border: 2px solid var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 2rem;
+      font-weight: 700;
       overflow: hidden;
     }
 
@@ -965,102 +1332,107 @@
       display: block;
     }
 
-    .sigma-profile-avatar-plus {
+    .sigma-avatar-camera-btn {
       position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 28px;
-      height: 28px;
+      right: -2px;
+      bottom: -2px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      background-color: var(--accent);
-      color: #ffffff;
-      border: 2px solid var(--bg-surface);
-      font-size: 1.05rem;
-      font-weight: 800;
-      line-height: 1;
-      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      border: 2px solid var(--bg-card);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .sigma-profile-avatar-plus:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .sigma-profile-stats-block {
-      flex: 1;
-      min-width: 210px;
+      font-size: 0.82rem;
+      cursor: pointer;
     }
 
     .sigma-profile-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.5rem;
-      margin-bottom: 0.7rem;
+      gap: 0.6rem;
+      flex: 1;
+      min-width: 210px;
     }
 
     .sigma-stat-box {
-      background-color: var(--bg-surface-2);
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.5rem 0.4rem;
+      border-radius: 12px;
+      padding: 0.65rem 0.5rem;
       text-align: center;
     }
 
     .sigma-stat-num {
       font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--text-primary);
+      font-weight: 700;
     }
 
     .sigma-stat-label {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       color: var(--text-secondary);
+      margin-top: 0.15rem;
     }
 
     .sigma-profile-bio-block {
-      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .sigma-profile-name {
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
     }
 
     .sigma-profile-handle {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-secondary);
-      margin-bottom: 0.35rem;
     }
 
     .sigma-profile-bio {
       font-size: 0.92rem;
       color: var(--text-primary);
+      line-height: 1.45;
       white-space: pre-wrap;
     }
 
-    .sigma-profile-grid-header {
+    .sigma-profile-edit-form {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--border);
-      margin-bottom: 0.85rem;
+      flex-direction: column;
+      gap: 0.75rem;
     }
 
-    .sigma-profile-grid-header h3 {
-      font-size: 0.95rem;
-      font-weight: 700;
+    .sigma-profile-media-section {
+      margin-top: 1.15rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
     }
 
     .sigma-profile-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 0.45rem;
+      margin-top: 0.75rem;
     }
 
     .sigma-profile-tile {
       aspect-ratio: 1 / 1;
-      background-color: var(--bg-surface-2);
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 8px;
       overflow: hidden;
+      position: relative;
     }
 
     .sigma-profile-tile img,
@@ -1069,61 +1441,54 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      background: #000000;
     }
 
     .sigma-profile-empty-box {
-      text-align: center;
-      padding: 1.75rem 1rem;
-      border-radius: 12px;
-      background-color: var(--bg-surface-2);
+      background: var(--bg-elevated);
       border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
       color: var(--text-secondary);
+      margin-top: 0.75rem;
     }
 
-    .sigma-chat-shell {
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 0.85rem;
-      min-height: 390px;
-    }
-
-    .sigma-chat-threads {
+    .sigma-chat-sidebar {
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.5rem;
     }
 
     .sigma-thread-btn {
-      width: 100%;
-      text-align: left;
-      background-color: var(--bg-surface-2);
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.65rem;
+      border-radius: 12px;
+      padding: 0.7rem 0.8rem;
       color: var(--text-primary);
+      text-align: left;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.65rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .sigma-thread-btn:hover,
     .sigma-thread-btn.active {
       border-color: var(--accent);
-      background-color: rgba(225, 29, 72, 0.12);
+      background: rgba(225, 29, 72, 0.08);
     }
 
     .sigma-thread-avatar {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      background-color: var(--bg-surface);
+      background: var(--bg-input);
       border: 1px solid var(--border);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.95rem;
+      font-size: 1rem;
       flex-shrink: 0;
     }
 
@@ -1133,78 +1498,85 @@
     }
 
     .sigma-thread-name {
-      font-size: 0.86rem;
       font-weight: 700;
+      font-size: 0.9rem;
       display: block;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
 
     .sigma-thread-sub {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       color: var(--text-secondary);
       display: block;
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      white-space: nowrap;
     }
 
     .sigma-chat-room {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.9rem;
       display: flex;
       flex-direction: column;
-      background-color: var(--bg-surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
+      gap: 0.75rem;
+      min-height: 380px;
     }
 
     .sigma-chat-room-header {
-      padding: 0.7rem 0.9rem;
-      background-color: var(--bg-surface);
-      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.65rem;
       flex-wrap: wrap;
+    }
+
+    .sigma-crypto-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
     .sigma-chat-messages {
       flex: 1;
-      padding: 0.85rem;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.5rem;
       max-height: 290px;
       overflow-y: auto;
+      padding-right: 0.2rem;
     }
 
     .sigma-msg-bubble {
       max-width: 82%;
-      padding: 0.55rem 0.75rem;
       border-radius: 12px;
+      padding: 0.55rem 0.75rem;
       font-size: 0.88rem;
+      line-height: 1.4;
       word-break: break-word;
     }
 
     .sigma-msg-bubble.mine {
       align-self: flex-end;
-      background-color: var(--accent);
-      color: #ffffff;
-      border-bottom-right-radius: 4px;
+      background: var(--accent);
+      color: #fff;
     }
 
     .sigma-msg-bubble.theirs {
       align-self: flex-start;
-      background-color: var(--bg-surface);
-      color: var(--text-primary);
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-bottom-left-radius: 4px;
+      color: var(--text-primary);
     }
 
     .sigma-msg-meta {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       opacity: 0.8;
       margin-top: 0.25rem;
       display: flex;
@@ -1212,46 +1584,42 @@
       gap: 0.3rem;
     }
 
-    .sigma-chat-input-bar {
+    .sigma-chat-form {
       display: flex;
-      gap: 0.45rem;
-      padding: 0.65rem 0.75rem;
-      background-color: var(--bg-surface);
-      border-top: 1px solid var(--border);
+      gap: 0.5rem;
     }
 
-    .sigma-chat-input-bar input {
+    .sigma-chat-form input {
       flex: 1;
-      background-color: var(--bg-surface-2);
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.5rem 0.7rem;
+      border-radius: 10px;
+      padding: 0.6rem 0.8rem;
       color: var(--text-primary);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
+      outline: none;
     }
 
-    .sigma-chat-input-bar input:focus {
-      outline: none;
+    .sigma-chat-form input:focus {
       border-color: var(--accent);
     }
 
-    .sigma-settings-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
+    .sigma-chat-form .sigma-btn {
+      width: auto;
+      padding: 0.6rem 1rem;
     }
 
-    .sigma-setting-box {
-      background-color: var(--bg-surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.95rem 1rem;
+    .sigma-settings-list {
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.85rem;
     }
 
     .sigma-setting-row {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1259,22 +1627,54 @@
       flex-wrap: wrap;
     }
 
-    .sigma-switch-btn {
-      min-width: 155px;
-      justify-content: center;
+    .sigma-setting-title {
+      font-weight: 700;
+      font-size: 0.94rem;
     }
 
-    .sigma-grid-cards {
+    .sigma-setting-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 0.15rem;
+    }
+
+    .sigma-setting-row .sigma-btn {
+      width: auto;
+      padding: 0.52rem 0.9rem;
+      font-size: 0.84rem;
+    }
+
+    .sigma-setting-row select {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.45rem 0.7rem;
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .sigma-verif-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .sigma-feature-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 0.85rem;
-      margin-top: 0.85rem;
+      margin-top: 0.5rem;
     }
 
     .sigma-feature-card {
-      background-color: var(--bg-surface-2);
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 1rem;
       display: flex;
       flex-direction: column;
@@ -1283,87 +1683,64 @@
     }
 
     .sigma-feature-card.selected-plan {
-      border-color: var(--pro-gold);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
     }
 
     .sigma-price-big {
-      font-size: 1.35rem;
+      font-size: 1.5rem;
       font-weight: 800;
       color: var(--text-primary);
-    }
-
-    .sigma-exercise-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-    }
-
-    .sigma-form-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.75rem;
-    }
-
-    .sigma-diet-plan-box {
-      margin-top: 1rem;
-      background-color: var(--bg-surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem;
-    }
-
-    .sigma-meal-row {
-      padding: 0.6rem 0.75rem;
-      border-radius: 8px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border);
-      margin-top: 0.55rem;
-      font-size: 0.88rem;
     }
 
     .sigma-pay-methods-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 0.6rem;
-      margin-top: 0.85rem;
+      gap: 0.55rem;
+      margin-top: 0.75rem;
     }
 
     .sigma-pay-method-btn {
-      background-color: var(--bg-surface);
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 0.65rem 0.75rem;
       color: var(--text-primary);
-      cursor: pointer;
       text-align: left;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 0.15rem;
+      gap: 0.2rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .sigma-pay-method-btn strong {
-      font-size: 0.9rem;
-    }
-
-    .sigma-pay-method-btn span {
-      font-size: 0.76rem;
-      color: var(--text-secondary);
+    .sigma-pay-method-btn:hover {
+      border-color: var(--accent);
     }
 
     .sigma-pay-method-btn.active {
-      border-color: var(--pro-gold);
-      background-color: rgba(245, 158, 11, 0.12);
+      border-color: var(--accent);
+      background: rgba(225, 29, 72, 0.14);
+    }
+
+    .sigma-pay-method-btn strong {
+      font-size: 0.88rem;
+    }
+
+    .sigma-pay-method-btn span {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
     }
 
     .sigma-pay-details-box {
-      margin-top: 0.75rem;
-      background-color: var(--bg-surface);
+      margin-top: 0.7rem;
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 0.75rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
     }
 
     .sigma-pay-row {
@@ -1371,22 +1748,17 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      padding: 0.35rem 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.85rem;
-    }
-
-    .sigma-pay-row:last-child {
-      border-bottom: none;
+      font-size: 0.84rem;
+      flex-wrap: wrap;
     }
 
     .sigma-pay-copy-btn {
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border);
+      background: var(--bg-input);
       color: var(--text-primary);
-      border-radius: 6px;
-      padding: 0.22rem 0.5rem;
-      font-size: 0.74rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.28rem 0.6rem;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -1395,127 +1767,108 @@
       border-color: var(--accent);
     }
 
-    .sigma-coach-join-box {
-      margin-top: 1.15rem;
-      padding-top: 1.15rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
+    .sigma-diet-plan-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      margin-top: 0.85rem;
     }
 
-    .sigma-coach-panel {
-      background-color: var(--bg-surface-2);
+    .sigma-meal-row {
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem;
+      border-radius: 10px;
+      padding: 0.7rem 0.8rem;
+      margin-top: 0.55rem;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .sigma-exercise-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .sigma-mod-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 0.65rem;
     }
 
     .sigma-mod-item {
-      background-color: var(--bg-surface);
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.75rem 0.85rem;
+      border-radius: 11px;
+      padding: 0.7rem 0.8rem;
       display: flex;
       flex-direction: column;
       gap: 0.45rem;
     }
 
     .sigma-bottom-nav {
-      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 0.35rem 0.4rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
+      z-index: 45;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
     }
 
-    @media (max-width: 768px) {
+    .sigma-bottom-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.16rem;
+      padding: 0.35rem 0.25rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.72rem;
+      font-weight: 600;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .sigma-bottom-tab .sigma-bottom-icon {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .sigma-bottom-tab.active {
+      color: var(--accent);
+      background: rgba(225, 29, 72, 0.1);
+    }
+
+    @media (max-width: 520px) {
       .sigma-header {
-        padding: 0.55rem 0.75rem;
-        flex-wrap: nowrap;
+        padding: 0.75rem 0.85rem;
       }
 
-      .sigma-header-left .sigma-sf-chip,
-      .sigma-header-left .sigma-founder-pill,
-      .sigma-header-left .sigma-pro-pill,
-      .sigma-header-left .sigma-nav-chips,
-      .sigma-header-actions .sigma-user-pill,
-      .sigma-header-actions #sigma-header-messages-btn,
-      .sigma-header-actions #sigma-header-profile-btn {
-        display: none !important;
+      .sigma-nav-chips {
+        display: none;
       }
 
-      .sigma-brand {
-        font-size: 1.05rem;
+      .sigma-header-user {
+        display: none;
       }
 
-      .sigma-icon-btn,
-      .sigma-kebab-btn {
-        width: 34px;
-        height: 34px;
+      .sigma-auth-card {
+        padding: 1.35rem 1.1rem;
       }
 
-      main#sigma-social-screen {
-        padding: 0.85rem 0.75rem 5.25rem;
-      }
-
-      .sigma-card {
-        padding: 1rem;
-        border-radius: 12px;
-        margin-bottom: 0.9rem;
-      }
-
-      .sigma-bottom-nav {
-        display: flex;
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        z-index: 35;
-        background-color: var(--bg-surface);
-        border-top: 1px solid var(--border);
-        padding: 0.35rem 0.35rem calc(0.35rem + env(safe-area-inset-bottom));
-        justify-content: space-around;
-        align-items: center;
-        gap: 0.2rem;
-      }
-
-      .sigma-bottom-tab {
-        flex: 1;
-        min-width: 0;
-        background: transparent;
-        border: none;
-        border-radius: 10px;
-        padding: 0.35rem 0.2rem;
-        color: var(--text-secondary);
-        font-size: 0.7rem;
-        font-weight: 600;
-        cursor: pointer;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 0.15rem;
-        line-height: 1.15;
-      }
-
-      .sigma-bottom-tab span:first-child {
-        font-size: 1.05rem;
-      }
-
-      .sigma-bottom-tab.active {
-        color: var(--accent);
-        background-color: rgba(225, 29, 72, 0.12);
-        font-weight: 700;
-      }
-
-      .sigma-bottom-tab.pro-tab.active {
-        color: var(--pro-gold);
-        background-color: rgba(245, 158, 11, 0.14);
-      }
-    }
-
-    @media (max-width: 600px) {
-      .sigma-chat-shell {
-        grid-template-columns: 1fr;
-      }
-      .sigma-form-grid-2,
       .sigma-pay-methods-grid {
         grid-template-columns: 1fr;
       }
@@ -1525,76 +1878,74 @@
 <body>
   <header class="sigma-header">
     <div class="sigma-header-left">
-      <div class="sigma-brand">Sigma<span>Fitness</span></div>
-      <button type="button" class="sigma-sf-chip sigma-hidden" id="sigma-header-sf-brand" title="Ir al muro SF">
+      <div class="sigma-brand">
+        <span>SigmaFitness</span>
+        <span class="sigma-brand-badge">APP</span>
+      </div>
+      <button type="button" class="sigma-sf-mark sigma-hidden" id="sigma-header-sf-brand" title="Ir al muro principal de Sigma Fitness">
         SF
       </button>
-      <span class="sigma-founder-pill sigma-hidden" id="sigma-founder-status-pill">🛡️ Fundador</span>
-      <span class="sigma-pro-pill sigma-hidden" id="sigma-pro-status-pill">👑 SF Pro</span>
-      <nav class="sigma-nav-chips" aria-label="Secciones de Sigma Fitness">
-        <button type="button" class="sigma-nav-chip sigma-hidden" data-nav-view="routines">Rutinas</button>
-        <button type="button" class="sigma-nav-chip sigma-hidden" data-nav-view="methods">Métodos</button>
-        <button type="button" class="sigma-nav-chip sigma-hidden" data-nav-view="coaches">Coach</button>
-        <button type="button" class="sigma-nav-chip pro-chip sigma-hidden" data-pro-only-nav data-nav-view="diets">🥗 Dietas</button>
-        <button type="button" class="sigma-nav-chip pro-chip sigma-hidden" data-pro-only-nav data-nav-view="ai-camera">📸 IA Comidas</button>
-        <button type="button" class="sigma-nav-chip founder-chip sigma-hidden" data-founder-only-nav data-nav-view="founder">🛡️ Moderación</button>
+      <nav class="sigma-nav-chips" aria-label="Navegación rápida SF">
+        <button type="button" class="sigma-nav-chip active" data-nav-view="feed">Muro</button>
+        <button type="button" class="sigma-nav-chip" data-nav-view="routines">Rutinas</button>
+        <button type="button" class="sigma-nav-chip" data-nav-view="methods">Métodos</button>
+        <button type="button" class="sigma-nav-chip" data-nav-view="coaches">Coach</button>
+        <button type="button" class="sigma-nav-chip sigma-hidden" data-nav-view="diets" data-pro-only-nav="true">Dietas</button>
+        <button type="button" class="sigma-nav-chip sigma-hidden" data-nav-view="ai-camera" data-pro-only-nav="true">IA Comidas</button>
+        <button type="button" class="sigma-nav-chip sigma-hidden" data-nav-view="founder" data-founder-only-nav="true">Moderación</button>
       </nav>
     </div>
 
     <div class="sigma-header-actions">
+      <span id="sigma-header-user" class="sigma-header-user">Iniciar sesión</span>
       <button
         type="button"
-        class="sigma-icon-btn sigma-hidden"
-        id="sigma-search-toggle"
-        title="Buscar en Sigma Fitness"
-        aria-label="Buscar en Sigma Fitness"
-      >
-        🔍
-      </button>
-
-      <button
-        type="button"
-        class="sigma-icon-btn sigma-hidden"
         id="sigma-header-messages-btn"
+        class="sigma-icon-btn sigma-hidden"
         title="Mensajes cifrados SF"
         aria-label="Mensajes cifrados SF"
       >
-        ✉️
+        💬
       </button>
-
       <button
         type="button"
-        class="sigma-icon-btn sigma-hidden"
         id="sigma-header-profile-btn"
-        title="Ver perfil"
-        aria-label="Ver perfil"
+        class="sigma-avatar-btn sigma-hidden"
+        title="Mi perfil"
+        aria-label="Mi perfil"
       >
         👤
       </button>
-
-      <span class="sigma-user-pill" id="sigma-header-user">Iniciar sesión</span>
-
+      <button
+        type="button"
+        id="sigma-search-toggle"
+        class="sigma-icon-btn sigma-hidden"
+        title="Buscar personas, entrenadores o grupos"
+        aria-label="Buscar"
+      >
+        🔍
+      </button>
       <div class="sigma-kebab-wrap sigma-hidden" id="sigma-main-kebab-wrap">
         <button
           type="button"
-          class="sigma-kebab-btn"
           id="sigma-main-kebab-btn"
+          class="sigma-kebab-btn"
           title="Más opciones"
           aria-label="Más opciones"
         >
           ⋮
         </button>
         <div class="sigma-kebab-menu" id="sigma-main-kebab-menu">
-          <button type="button" class="sigma-kebab-item sigma-hidden" data-founder-only-nav id="sigma-menu-founder-btn">
+          <button type="button" class="sigma-kebab-item pro-option sigma-hidden" id="sigma-menu-founder-btn" data-founder-only-nav="true">
             <span>🛡️</span>
-            <span>Panel de Fundador y Moderación</span>
+            <span>Panel del Fundador</span>
           </button>
           <button type="button" class="sigma-kebab-item" id="sigma-menu-methods-btn">
             <span>⚡</span>
-            <span>Métodos de entrenamiento</span>
+            <span>Métodos</span>
           </button>
           <button type="button" class="sigma-kebab-item" id="sigma-menu-coaches-btn">
-            <span>🥇</span>
+            <span>🏋️</span>
             <span>Coach</span>
           </button>
           <button type="button" class="sigma-kebab-item pro-option" id="sigma-menu-pro-btn">
@@ -1606,8 +1957,8 @@
             <span>Configuración</span>
           </button>
           <button type="button" class="sigma-kebab-item" id="sigma-menu-report-btn">
-            <span>🛠️</span>
-            <span>Informar de un problema</span>
+            <span>📩</span>
+            <span>Reportes y comentarios</span>
           </button>
           <div class="sigma-kebab-divider"></div>
           <button type="button" class="sigma-kebab-item danger" id="sigma-logout-btn">
@@ -1619,76 +1970,61 @@
     </div>
   </header>
 
-  <!-- PANTALLA 1: ACCESO -->
-  <section class="sigma-login-screen" id="sigma-login-screen">
-    <div class="sigma-login-box">
-      <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
-        <h1 class="sigma-login-logo">Sigma<span>Fitness</span></h1>
-        <span class="sigma-badge" id="sigma-biometric-badge">Biometría...</span>
-      </div>
+  <main class="sigma-main">
+    <!-- Pantalla de acceso -->
+    <section id="sigma-login-screen" class="sigma-auth-card">
+      <h1 class="sigma-auth-title">Bienvenido a Sigma Fitness</h1>
+      <p class="sigma-auth-subtitle">
+        Inicia sesión, crea tu cuenta o recupera el acceso para entrar a la comunidad SF.
+      </p>
 
-      <div id="sigma-login-ban-notice" class="sigma-ban-banner sigma-hidden"></div>
+      <div id="sigma-login-ban-notice" class="sigma-ban-notice sigma-hidden"></div>
 
       <div class="sigma-auth-tabs" role="tablist">
-        <button type="button" class="sigma-auth-tab active" data-tab="login">Iniciar sesión</button>
-        <button type="button" class="sigma-auth-tab" data-tab="register">Registrarse</button>
-        <button type="button" class="sigma-auth-tab" data-tab="recover">Recuperar clave</button>
+        <button type="button" class="sigma-auth-tab active" data-tab="login">Entrar</button>
+        <button type="button" class="sigma-auth-tab" data-tab="register">Registro</button>
+        <button type="button" class="sigma-auth-tab" data-tab="recover">Recuperar</button>
       </div>
 
       <form id="sigma-form-login" data-panel="login">
         <div class="sigma-field">
           <label for="sigma-in-email">Correo electrónico</label>
-          <input
-            id="sigma-in-email"
-            type="email"
-            placeholder="Escribe tu correo electrónico"
-            autocomplete="email"
-            required
-          />
+          <input id="sigma-in-email" type="email" autocomplete="email" placeholder="tu@correo.com" required />
         </div>
         <div class="sigma-field">
           <label for="sigma-in-password">Contraseña</label>
           <div class="sigma-password-wrap">
-            <input
-              id="sigma-in-password"
-              type="password"
-              placeholder="Escribe tu contraseña"
-              autocomplete="current-password"
-              required
-            />
-            <button
-              type="button"
-              class="sigma-eye-btn"
-              data-toggle-password="sigma-in-password"
-              aria-label="Mostrar u ocultar contraseña"
-              title="Mostrar u ocultar contraseña"
-            ></button>
+            <input id="sigma-in-password" type="password" autocomplete="current-password" placeholder="••••••••" required />
+            <button type="button" class="sigma-password-toggle" data-toggle-password="sigma-in-password" aria-label="Mostrar u ocultar contraseña"></button>
           </div>
         </div>
-        <label class="sigma-remember-row" for="sigma-remember-login">
-          <input type="checkbox" id="sigma-remember-login" />
-          <span>Recordar inicio de sesión</span>
-        </label>
-        <div class="sigma-btn-row">
-          <button type="submit" class="sigma-btn" style="flex: 1; justify-content: center;">Iniciar sesión</button>
+        <div class="sigma-auth-options">
+          <label class="sigma-remember-label">
+            <input id="sigma-remember-login" type="checkbox" checked />
+            <span>Recordar mi correo</span>
+          </label>
         </div>
-        <div class="sigma-btn-row">
-          <button type="button" class="sigma-btn secondary" id="sigma-btn-bio-login" style="flex: 1; justify-content: center;">
-            Entrar con huella
-          </button>
-          <button type="button" class="sigma-btn secondary" id="sigma-btn-bio-register" style="flex: 1; justify-content: center;">
-            Vincular huella
-          </button>
+        <button type="submit" class="sigma-btn">Iniciar sesión</button>
+
+        <div class="sigma-biometric-box">
+          <div class="sigma-biometric-header">
+            <span class="sigma-biometric-title">Acceso biométrico con huella</span>
+            <span id="sigma-biometric-badge" class="sigma-biometric-badge">Comprobando...</span>
+          </div>
+          <div class="sigma-btn-row">
+            <button type="button" id="sigma-btn-bio-login" class="sigma-btn secondary">👆 Entrar con huella</button>
+            <button type="button" id="sigma-btn-bio-register" class="sigma-btn secondary">Vincular huella</button>
+          </div>
         </div>
       </form>
 
-      <form id="sigma-form-register" class="sigma-hidden" data-panel="register">
+      <form id="sigma-form-register" data-panel="register" class="sigma-hidden">
         <div class="sigma-field">
-          <label for="sigma-reg-name">Nombre</label>
-          <input id="sigma-reg-name" type="text" placeholder="Tu nombre" required />
+          <label for="sigma-reg-name">Nombre completo</label>
+          <input id="sigma-reg-name" type="text" autocomplete="name" placeholder="Tu nombre" required />
         </div>
         <div class="sigma-field">
-          <label for="sigma-reg-role">Tipo de perfil</label>
+          <label for="sigma-reg-role">Perfil en la comunidad</label>
           <select id="sigma-reg-role">
             <option value="Atleta">Atleta</option>
             <option value="Entrenador">Entrenador</option>
@@ -1696,857 +2032,678 @@
         </div>
         <div class="sigma-field">
           <label for="sigma-reg-email">Correo electrónico</label>
-          <input id="sigma-reg-email" type="email" placeholder="correo@ejemplo.com" required />
+          <input id="sigma-reg-email" type="email" autocomplete="email" placeholder="nuevo@correo.com" required />
         </div>
         <div class="sigma-field">
-          <label for="sigma-reg-password">Contraseña</label>
+          <label for="sigma-reg-password">Contraseña (mín. 6 caracteres)</label>
           <div class="sigma-password-wrap">
-            <input id="sigma-reg-password" type="password" placeholder="Mínimo 6 caracteres" minlength="6" required />
-            <button
-              type="button"
-              class="sigma-eye-btn"
-              data-toggle-password="sigma-reg-password"
-              aria-label="Mostrar u ocultar contraseña"
-              title="Mostrar u ocultar contraseña"
-            ></button>
+            <input id="sigma-reg-password" type="password" autocomplete="new-password" minlength="6" placeholder="Crea una contraseña" required />
+            <button type="button" class="sigma-password-toggle" data-toggle-password="sigma-reg-password" aria-label="Mostrar u ocultar contraseña"></button>
           </div>
         </div>
-        <div class="sigma-btn-row">
-          <button type="submit" class="sigma-btn" style="flex: 1; justify-content: center;">Crear cuenta</button>
-        </div>
+        <button type="submit" class="sigma-btn">Crear cuenta</button>
       </form>
 
-      <form id="sigma-form-recover" class="sigma-hidden" data-panel="recover">
+      <form id="sigma-form-recover" data-panel="recover" class="sigma-hidden">
         <div class="sigma-field">
-          <label for="sigma-rec-email">Correo registrado</label>
-          <input
-            id="sigma-rec-email"
-            type="email"
-            placeholder="Escribe tu correo registrado"
-            required
-          />
+          <label for="sigma-rec-email">Correo de tu cuenta</label>
+          <input id="sigma-rec-email" type="email" autocomplete="email" placeholder="registrado@correo.com" required />
         </div>
         <div class="sigma-field">
-          <label for="sigma-rec-password">Nueva contraseña</label>
+          <label for="sigma-rec-password">Nueva contraseña (mín. 6 caracteres)</label>
           <div class="sigma-password-wrap">
-            <input
-              id="sigma-rec-password"
-              type="password"
-              placeholder="Escribe tu nueva contraseña"
-              minlength="6"
-              required
-            />
-            <button
-              type="button"
-              class="sigma-eye-btn"
-              data-toggle-password="sigma-rec-password"
-              aria-label="Mostrar u ocultar contraseña"
-              title="Mostrar u ocultar contraseña"
-            ></button>
+            <input id="sigma-rec-password" type="password" autocomplete="new-password" minlength="6" placeholder="Nueva contraseña" required />
+            <button type="button" class="sigma-password-toggle" data-toggle-password="sigma-rec-password" aria-label="Mostrar u ocultar contraseña"></button>
           </div>
         </div>
-        <div class="sigma-btn-row">
-          <button type="submit" class="sigma-btn" style="flex: 1; justify-content: center;">Cambiar contraseña</button>
-        </div>
+        <button type="submit" class="sigma-btn">Restablecer contraseña</button>
       </form>
 
-      <p class="sigma-feedback" id="sigma-auth-msg"></p>
-    </div>
-  </section>
-
-  <!-- PANTALLA 2: RED SOCIAL PRINCIPAL -->
-  <main id="sigma-social-screen" class="sigma-hidden">
-    <div id="sigma-active-sanction-banner" class="sigma-ban-banner sigma-hidden"></div>
-
-    <section class="sigma-card sigma-search-panel" id="sigma-search-panel">
-      <div class="sigma-search-bar">
-        <input
-          type="search"
-          id="sigma-search-input"
-          placeholder="Buscar personas, coaches, grupos, rutinas o métodos..."
-          autocomplete="off"
-        />
-        <button type="button" class="sigma-btn secondary" id="sigma-search-close">Cerrar</button>
-      </div>
-
-      <div class="sigma-filter-pills" id="sigma-search-filters">
-        <button type="button" class="sigma-pill active" data-filter="all">Todos</button>
-        <button type="button" class="sigma-pill" data-filter="persona">Personas</button>
-        <button type="button" class="sigma-pill" data-filter="entrenador">Coach</button>
-        <button type="button" class="sigma-pill" data-filter="grupo">Grupos</button>
-        <button type="button" class="sigma-pill" data-filter="rutina">Rutinas</button>
-        <button type="button" class="sigma-pill" data-filter="metodo">Métodos</button>
-      </div>
-
-      <div class="sigma-results-list" id="sigma-search-results"></div>
+      <div id="sigma-auth-msg" class="sigma-feedback" role="status" aria-live="polite"></div>
     </section>
 
-    <!-- SECCIÓN EXCLUSIVA: PANEL DE FUNDADOR Y MODERACIÓN -->
-    <section class="sigma-card sigma-hidden" id="sigma-founder-section" data-founder-only-panel>
-      <div class="sigma-profile-top-bar">
-        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-          <h2>🛡️ Panel de Fundador y Moderación</h2>
-          <span class="sigma-founder-badge">Acceso exclusivo · Fundador</span>
-        </div>
-        <button type="button" class="sigma-btn secondary" data-back-feed>← Volver al muro</button>
-      </div>
-
-      <p class="sigma-post-meta" style="margin-bottom: 1rem;">
-        Herramientas reservadas únicamente para tu cuenta de fundador y moderador: aplica baneos temporales o permanentes, levanta sanciones y modera publicaciones o reportes de la comunidad.
-      </p>
-
-      <div class="sigma-coach-join-box" style="margin-top: 0; padding-top: 0; border-top: none;">
-        <div class="sigma-coach-panel">
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
-            <h3 style="font-size: 1.05rem;">Aplicar sanción a usuario</h3>
-            <span class="sigma-founder-badge">Baneo / Suspensión</span>
-          </div>
-
-          <form id="sigma-founder-ban-form">
-            <div class="sigma-field">
-              <label for="sigma-ban-target-email">Correo o nombre del usuario</label>
-              <input
-                id="sigma-ban-target-email"
-                type="text"
-                placeholder="Ej: usuario@correo.com o nombre en la app"
-                required
-              />
-            </div>
-
-            <div class="sigma-form-grid-2">
-              <div class="sigma-field">
-                <label for="sigma-ban-type">Tipo de baneo</label>
-                <select id="sigma-ban-type">
-                  <option value="temporary">Baneo temporal</option>
-                  <option value="permanent">Baneo permanente</option>
-                </select>
-              </div>
-
-              <div class="sigma-field" id="sigma-ban-duration-wrap">
-                <label for="sigma-ban-duration">Duración temporal</label>
-                <select id="sigma-ban-duration">
-                  <option value="1">24 horas (1 día)</option>
-                  <option value="3">3 días</option>
-                  <option value="7" selected>7 días</option>
-                  <option value="15">15 días</option>
-                  <option value="30">30 días</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="sigma-field" style="margin-bottom: 0.65rem;">
-              <label for="sigma-ban-reason">Motivo de la sanción</label>
-              <textarea
-                id="sigma-ban-reason"
-                style="min-height: 70px;"
-                placeholder="Describe el motivo del baneo temporal o permanente..."
-                required
-              ></textarea>
-            </div>
-
-            <div class="sigma-btn-row" style="margin-top: 0;">
-              <button type="submit" class="sigma-btn">🛡️ Aplicar sanción</button>
-            </div>
-          </form>
-
-          <p class="sigma-feedback" id="sigma-founder-ban-msg"></p>
-        </div>
-
-        <div class="sigma-coach-panel">
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
-            <h3 style="font-size: 1.05rem;">Usuarios sancionados o baneados</h3>
-            <span class="sigma-badge" id="sigma-banned-users-count">0 activos</span>
-          </div>
-          <p class="sigma-post-meta" style="margin-bottom: 0.75rem;">
-            Consulta los baneos temporales y permanentes vigentes y revócalos cuando corresponda.
-          </p>
-          <div id="sigma-banned-users-list" style="display: flex; flex-direction: column; gap: 0.6rem;"></div>
-        </div>
-      </div>
-
-      <div style="margin-top: 1.35rem; padding-top: 1.25rem; border-top: 1px solid var(--border);">
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.65rem;">
-          <h3 style="font-size: 1.05rem;">Moderación de publicaciones y reportes</h3>
-          <span class="sigma-badge" id="sigma-mod-posts-count">0 publicaciones</span>
-        </div>
-        <div id="sigma-mod-posts-list" style="display: flex; flex-direction: column; gap: 0.7rem;"></div>
-      </div>
-    </section>
-
-    <!-- SECCIÓN DE PLANES SF PRO -->
-    <section class="sigma-card sigma-hidden" id="sigma-pro-plans-section">
-      <div class="sigma-profile-top-bar">
-        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-          <h2>👑 Pasarte a SF Pro</h2>
-          <span class="sigma-crypto-pill" id="sigma-pro-plan-badge">Plan gratuito</span>
-        </div>
-        <button type="button" class="sigma-btn secondary" data-back-feed>← Volver al muro</button>
-      </div>
-
-      <p class="sigma-post-meta" style="margin-bottom: 0.6rem;">
-        Elige el ciclo de tu suscripción y selecciona tu método de pago (<strong>Pago Móvil</strong> o <strong>USDT</strong>). Al confirmar el pago se activan de inmediato las pestañas exclusivas de <strong>Dietas</strong> y <strong>IA Comidas</strong>.
-      </p>
-
-      <div class="sigma-filter-pills" id="sigma-plan-tabs" style="margin-top: 0; margin-bottom: 0.75rem;">
-        <button type="button" class="sigma-pill active" data-plan-tab="weekly">Semanal</button>
-        <button type="button" class="sigma-pill" data-plan-tab="monthly">Mensual</button>
-        <button type="button" class="sigma-pill" data-plan-tab="quarterly">3 Meses</button>
-        <button type="button" class="sigma-pill" data-plan-tab="five_months">5 Meses</button>
-        <button type="button" class="sigma-pill" data-plan-tab="yearly">1 Año</button>
-      </div>
-
-      <div id="sigma-plan-detail-card"></div>
-
-      <div class="sigma-btn-row" style="margin-top: 1rem;">
-        <button type="button" class="sigma-btn secondary" id="sigma-cancel-pro-btn" style="display: none;">
-          Desactivar SF Pro (prueba)
+    <!-- Estudio de Cámara tipo Instagram / TikTok -->
+    <div id="sigma-camera-studio" class="sigma-camera-studio sigma-hidden" role="dialog" aria-label="Estudio de cámara">
+      <div class="sigma-cam-topbar">
+        <button type="button" id="sigma-close-camera-btn" class="sigma-cam-round-btn" title="Cerrar cámara" aria-label="Cerrar cámara">
+          ✕
+        </button>
+        <button type="button" id="sigma-cam-music-toggle" class="sigma-cam-music-pill">
+          <span>🎵</span>
+          <span id="sigma-cam-music-label">Agregar música</span>
+        </button>
+        <button type="button" id="sigma-switch-camera-btn" class="sigma-cam-round-btn" title="Cambiar cámara" aria-label="Cambiar cámara">
+          🔄
         </button>
       </div>
 
-      <p class="sigma-feedback" id="sigma-pro-msg"></p>
-    </section>
+      <div id="sigma-cam-music-drawer" class="sigma-cam-music-drawer sigma-hidden"></div>
 
-    <!-- SECCIÓN PREMIUM 1: DIETAS -->
-    <section class="sigma-card sigma-hidden" id="sigma-diets-section">
-      <div class="sigma-profile-top-bar">
-        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-          <h2>🥗 Planes de dietas SF Pro</h2>
-          <span class="sigma-crypto-pill">👑 Exclusivo Pro</span>
-        </div>
-        <button type="button" class="sigma-btn secondary" data-back-feed>← Volver al muro</button>
-      </div>
-
-      <form id="sigma-diet-form">
-        <div class="sigma-form-grid-2">
-          <div class="sigma-field">
-            <label for="sigma-diet-weight">Peso corporal (kg)</label>
-            <input id="sigma-diet-weight" type="number" step="0.1" min="35" max="250" value="88" required />
-          </div>
-          <div class="sigma-field">
-            <label for="sigma-diet-height">Talla / Altura (cm)</label>
-            <input id="sigma-diet-height" type="number" step="0.5" min="120" max="230" value="170" required />
-          </div>
-        </div>
-
-        <div class="sigma-field">
-          <label for="sigma-diet-anthro">Medidas antropométricas (cintura, pecho, brazo, pierna, etc.)</label>
-          <input
-            id="sigma-diet-anthro"
-            type="text"
-            placeholder="Ej: Cintura 84 cm, Pecho 106 cm, Brazo 40 cm, Muslo 62 cm"
-            value="Cintura 84 cm, Pecho 106 cm, Brazo 40 cm"
-          />
-        </div>
-
-        <div class="sigma-form-grid-2">
-          <div class="sigma-field">
-            <label for="sigma-diet-somatotype">Tipología corporal</label>
-            <select id="sigma-diet-somatotype">
-              <option value="Endomorfo">Endomorfo</option>
-              <option value="Mesomorfo">Mesomorfo</option>
-              <option value="Ectomorfo">Ectomorfo</option>
-            </select>
-          </div>
-
-          <div class="sigma-field">
-            <label for="sigma-diet-goal">¿Cuál es tu objetivo?</label>
-            <select id="sigma-diet-goal">
-              <option value="Ganar músculo">Ganar músculo</option>
-              <option value="Perder peso">Perder peso</option>
-              <option value="Estar en forma y saludable">Estar en forma y saludable</option>
-              <option value="Mejorar tu estilo de vida cotidiano">Mejorar tu estilo de vida cotidiano</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="sigma-btn-row">
-          <button type="submit" class="sigma-btn">Generar dieta personalizada</button>
-        </div>
-      </form>
-
-      <div id="sigma-diet-result"></div>
-    </section>
-
-    <!-- SECCIÓN PREMIUM 2: CÁMARA IA DE COMIDAS -->
-    <section class="sigma-card sigma-hidden" id="sigma-ai-camera-section">
-      <div class="sigma-profile-top-bar">
-        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-          <h2>📸 Cámara IA de comidas</h2>
-          <span class="sigma-crypto-pill">👑 Exclusivo Pro</span>
-        </div>
-        <button type="button" class="sigma-btn secondary" data-back-feed>← Volver al muro</button>
-      </div>
-
-      <p class="sigma-post-meta" style="margin-bottom: 0.75rem;">
-        Fotografía tu plato en vivo o sube una foto desde tu galería para estimar calorías totales y macros aproximados con IA.
-      </p>
-
-      <div class="sigma-form-grid-2">
-        <div class="sigma-field">
-          <label for="sigma-meal-label-input">¿Qué comida estás fotografiando? (opcional para afinar la IA)</label>
-          <input
-            id="sigma-meal-label-input"
-            type="text"
-            placeholder="Ej: Arroz, pollo o carne, arepa, huevos, ensalada..."
-          />
-        </div>
-        <div class="sigma-field">
-          <label for="sigma-meal-portion-select">Tamaño aproximado de porción</label>
-          <select id="sigma-meal-portion-select">
-            <option value="compacta">Porción compacta / ligera</option>
-            <option value="estandar" selected>Porción estándar de plato</option>
-            <option value="abundante">Porción abundante / carga</option>
-          </select>
+      <div class="sigma-cam-viewport">
+        <video id="sigma-camera-video" autoplay playsinline muted></video>
+        <div class="sigma-cam-overlay-tag">
+          <span id="sigma-cam-active-filter-badge" class="sigma-cam-chip-badge">Filtro: Normal</span>
+          <span id="sigma-cam-active-music-badge" class="sigma-cam-chip-badge">🔇 Sin pista</span>
         </div>
       </div>
 
-      <div class="sigma-media-picker">
-        <button type="button" class="sigma-btn" id="sigma-ai-open-cam-btn">📷 Abrir cámara IA</button>
-        <button type="button" class="sigma-btn secondary" id="sigma-ai-gallery-btn">🖼️ Subir foto de comida</button>
-        <input id="sigma-ai-gallery-input" type="file" accept="image/*" class="sigma-hidden" />
-      </div>
+      <div id="sigma-filters-strip" class="sigma-filters-strip" aria-label="Filtros de cámara"></div>
 
-      <div class="sigma-camera-box sigma-hidden" id="sigma-ai-cam-box">
-        <video id="sigma-ai-cam-video" autoplay playsinline muted></video>
-        <div class="sigma-btn-row">
-          <button type="button" class="sigma-btn" id="sigma-ai-snap-btn">📸 Fotografiar comida y calcular</button>
-          <button type="button" class="sigma-btn secondary" id="sigma-ai-close-cam-btn">Cerrar cámara</button>
+      <div class="sigma-cam-bottom-controls">
+        <div class="sigma-cam-mode-switch" role="tablist" aria-label="Modo de cámara">
+          <button type="button" id="sigma-mode-photo-btn" class="sigma-cam-mode-btn active">Foto</button>
+          <button type="button" id="sigma-mode-video-btn" class="sigma-cam-mode-btn">Video</button>
         </div>
-        <canvas id="sigma-ai-cam-canvas" class="sigma-hidden"></canvas>
-      </div>
-
-      <div id="sigma-ai-meal-analysis"></div>
-      <p class="sigma-feedback" id="sigma-ai-cam-msg"></p>
-
-      <div style="margin-top: 1.25rem;">
-        <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">Historial de comidas analizadas</h3>
-        <div id="sigma-ai-meal-history"></div>
-      </div>
-    </section>
-
-    <!-- SECCIÓN DE RUTINAS -->
-    <section class="sigma-card sigma-hidden" id="sigma-routines-section">
-      <div class="sigma-profile-top-bar">
-        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-          <h2>🏋️ Rutinas</h2>
-          <span class="sigma-badge">Planificación SF</span>
+        <div class="sigma-shutter-row">
+          <span id="sigma-cam-mode-hint" class="sigma-post-meta" style="color: #d4d4d8;">Toca para capturar</span>
+          <button type="button" id="sigma-shutter-btn" class="sigma-shutter-btn" title="Capturar" aria-label="Capturar"></button>
+          <span style="width: 72px;"></span>
         </div>
-        <button type="button" class="sigma-btn secondary" data-back-feed>← Volver al muro</button>
       </div>
 
-      <div class="sigma-filter-pills" id="sigma-routine-filters" style="margin-top: 0; margin-bottom: 0.5rem;">
-        <button type="button" class="sigma-pill active" data-routine-cat="all">Todas</button>
-        <button type="button" class="sigma-pill" data-routine-cat="Hipertrofia">Hipertrofia</button>
-        <button type="button" class="sigma-pill" data-routine-cat="Fuerza">Fuerza / Técnica</button>
-        <button type="button" class="sigma-pill" data-routine-cat="Base">Base y Acondicionamiento</button>
-      </div>
+      <canvas id="sigma-camera-canvas" class="sigma-hidden"></canvas>
+    </div>
 
-      <div class="sigma-grid-cards" id="sigma-routines-grid"></div>
-      <p class="sigma-feedback" id="sigma-routine-msg"></p>
-    </section>
+    <!-- Pantalla principal de la comunidad -->
+    <section id="sigma-social-screen" class="sigma-social-shell sigma-hidden">
+      <div id="sigma-active-sanction-banner" class="sigma-ban-notice sigma-hidden"></div>
 
-    <!-- SECCIÓN DE MÉTODOS DE ENTRENAMIENTO -->
-    <section class="sigma-card sigma-hidden" id="sigma-methods-section">
-      <div class="sigma-profile-top-bar">
-        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-          <h2>⚡ Métodos de entrenamiento</h2>
-          <span class="sigma-badge">Sistemas y principios</span>
+      <!-- Buscador desplegable -->
+      <div id="sigma-search-panel" class="sigma-card sigma-search-panel" aria-label="Buscador de Sigma Fitness">
+        <div class="sigma-search-top">
+          <input id="sigma-search-input" type="search" placeholder="Buscar personas, entrenadores, grupos o rutinas..." />
+          <button type="button" id="sigma-search-close" class="sigma-media-btn">Cerrar</button>
         </div>
-        <button type="button" class="sigma-btn secondary" data-back-feed>← Volver al muro</button>
-      </div>
-
-      <p class="sigma-post-meta" style="margin-bottom: 0.5rem;">
-        Sistemas estructurados según intensidad, volumen, frecuencia o técnica para adaptar cada etapa del entrenamiento.
-      </p>
-
-      <div class="sigma-grid-cards" id="sigma-methods-grid"></div>
-      <p class="sigma-feedback" id="sigma-method-msg"></p>
-    </section>
-
-    <!-- SECCIÓN DE COACHES -->
-    <section class="sigma-card sigma-hidden" id="sigma-coaches-section">
-      <div class="sigma-profile-top-bar">
-        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-          <h2>🥇 Coach</h2>
-          <span class="sigma-badge" id="sigma-coaches-count">0 disponibles</span>
+        <div id="sigma-search-filters" class="sigma-filter-pills">
+          <button type="button" class="sigma-pill active" data-filter="all">Todo</button>
+          <button type="button" class="sigma-pill" data-filter="persona">Personas</button>
+          <button type="button" class="sigma-pill" data-filter="entrenador">Entrenadores</button>
+          <button type="button" class="sigma-pill" data-filter="grupo">Grupos</button>
+          <button type="button" class="sigma-pill" data-filter="rutina">Rutinas</button>
+          <button type="button" class="sigma-pill" data-filter="metodo">Métodos</button>
         </div>
-        <button type="button" class="sigma-btn secondary" data-back-feed>← Volver al muro</button>
+        <div id="sigma-search-results" class="sigma-post-list"></div>
       </div>
 
-      <p class="sigma-post-meta" style="margin-bottom: 0.5rem;">
-        Entrenadores disponibles en SF. Puedes abrir un chat cifrado directo con cualquiera de ellos o buscarlos desde la lupa.
-      </p>
-
-      <div class="sigma-grid-cards" id="sigma-coaches-grid"></div>
-
-      <div class="sigma-coach-join-box">
-        <div class="sigma-coach-panel">
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.45rem;">
-            <h3 style="font-size: 1.05rem;">¿Eres entrenador y quieres unirte al equipo?</h3>
-            <span class="sigma-crypto-pill">Equipo SF</span>
-          </div>
-          <p class="sigma-post-meta" style="color: var(--text-secondary); margin-bottom: 0.65rem;">
-            Mientras automatizamos el alta de entrenadores en la plataforma, el proceso es directo contigo:
-          </p>
-          <ul class="sigma-exercise-list" style="margin-bottom: 0.85rem;">
-            <li>Escríbeme por WhatsApp o correo con tu experiencia, especialidad y modalidad de trabajo.</li>
-            <li>Conversamos sobre cómo funcionan las dinámicas, el enfoque técnico y la atención a los atletas en SF.</li>
-            <li>Una vez acordado, te agrego manualmente a la app como coach (y puedes quitar coaches agregados si lo necesitas).</li>
-          </ul>
-          <div class="sigma-pay-details-box" style="margin-top: 0; margin-bottom: 0.85rem;">
-            <div class="sigma-pay-row">
-              <div>
-                <div class="sigma-post-meta">WhatsApp / Teléfono directo</div>
-                <strong>+584145574866</strong>
-              </div>
-              <button type="button" class="sigma-pay-copy-btn" data-copy-phone="+584145574866">Copiar número</button>
+      <!-- Vista principal: Muro -->
+      <div id="sigma-feed-view" style="display: flex; flex-direction: column; gap: 1.1rem;">
+        <div class="sigma-card">
+          <h2 class="sigma-composer-title">¿Qué estás pensando o entrenando hoy?</h2>
+          <form id="sigma-post-form">
+            <div class="sigma-field" style="margin-bottom: 0.4rem;">
+              <textarea id="sigma-post-text" placeholder="Escribe una publicación para la comunidad..."></textarea>
             </div>
-            <div class="sigma-pay-row">
-              <div>
-                <div class="sigma-post-meta">Correo del equipo SF</div>
-                <strong>sigmaf.group@gmail.com</strong>
+
+            <div class="sigma-media-toolbar">
+              <button type="button" id="sigma-open-camera-btn" class="sigma-media-btn">📷 Cámara</button>
+              <button type="button" id="sigma-open-gallery-btn" class="sigma-media-btn">🖼️ Galería</button>
+              <input id="sigma-gallery-input" type="file" accept="image/*,video/*" class="sigma-hidden" />
+            </div>
+
+            <div id="sigma-draft-meta" class="sigma-post-meta" style="margin-top: 0.45rem;"></div>
+            <div id="sigma-draft-preview" class="sigma-draft-preview"></div>
+
+            <div class="sigma-btn-row">
+              <button type="submit" class="sigma-btn">Publicar</button>
+              <button type="button" id="sigma-clear-media" class="sigma-btn secondary">Quitar multimedia</button>
+            </div>
+            <div id="sigma-post-msg" class="sigma-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <div class="sigma-card">
+          <h2 class="sigma-feed-heading">Muro</h2>
+          <div id="sigma-feed-list" class="sigma-post-list"></div>
+        </div>
+      </div>
+
+      <!-- Vista de Perfil -->
+      <div id="sigma-profile-section" class="sigma-card sigma-hidden">
+        <div class="sigma-profile-hero">
+          <div class="sigma-profile-topbar">
+            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+              <span id="sigma-prof-handle-title" class="sigma-profile-handle-title">@usuario_sf</span>
+              <span id="sigma-prof-role-badge" class="sigma-badge">Fundador</span>
+              <span id="sigma-prof-verified-badge" class="sigma-verified-badge sigma-hidden">✓ Verificado</span>
+            </div>
+            <button type="button" class="sigma-back-btn" data-back-feed="true">← Volver al muro</button>
+          </div>
+
+          <div class="sigma-profile-main-row">
+            <div class="sigma-profile-avatar-wrap">
+              <div id="sigma-prof-avatar-box" class="sigma-profile-avatar">👤</div>
+              <button
+                type="button"
+                id="sigma-prof-photo-btn"
+                class="sigma-avatar-camera-btn"
+                title="Cambiar foto de perfil"
+                aria-label="Cambiar foto de perfil"
+              >
+                📷
+              </button>
+              <input id="sigma-prof-photo-input" type="file" accept="image/*" class="sigma-hidden" />
+            </div>
+
+            <div class="sigma-profile-stats">
+              <div class="sigma-stat-box">
+                <div id="sigma-stat-posts" class="sigma-stat-num">0</div>
+                <div class="sigma-stat-label">Publicaciones</div>
               </div>
-              <button type="button" class="sigma-pay-copy-btn" data-copy-phone="sigmaf.group@gmail.com">Copiar correo</button>
+              <div class="sigma-stat-box">
+                <div id="sigma-stat-followers" class="sigma-stat-num">5.5K</div>
+                <div class="sigma-stat-label">Seguidores</div>
+              </div>
+              <div class="sigma-stat-box">
+                <div id="sigma-stat-following" class="sigma-stat-num">0</div>
+                <div class="sigma-stat-label">Seguidos</div>
+              </div>
             </div>
           </div>
-          <div class="sigma-btn-row" style="margin-top: 0;">
-            <a
-              class="sigma-btn"
-              href="https://wa.me/584145574866?text=Hola%20Juan%2C%20soy%20entrenador%20y%20quiero%20informaci%C3%B3n%20para%20formar%20parte%20del%20equipo%20de%20Sigma%20Fitness%20y%20saber%20c%C3%B3mo%20funciona."
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              💬 Contactar por WhatsApp (+584145574866)
-            </a>
-            <button type="button" class="sigma-btn secondary" id="sigma-coach-open-chat-btn">
-              🔒 Chat interno SF
-            </button>
-          </div>
-        </div>
 
-        <div class="sigma-coach-panel sigma-hidden" id="sigma-founder-add-coach-panel" data-founder-only-panel>
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.45rem;">
-            <h3 style="font-size: 1.05rem;">Agregar coach manualmente a la app</h3>
-            <span class="sigma-founder-badge">Solo Fundador</span>
+          <div class="sigma-profile-bio-block">
+            <div class="sigma-profile-name">
+              <span id="sigma-prof-name">Usuario</span>
+              <span id="sigma-prof-inline-verified" class="sigma-verified-badge sigma-hidden">✓ Verificado</span>
+            </div>
+            <div id="sigma-prof-username" class="sigma-profile-handle">@usuario_sf</div>
+            <div id="sigma-prof-bio" class="sigma-profile-bio">Disciplina, fuerza y constancia en SF.</div>
+            <div id="sigma-prof-verif-note" class="sigma-post-meta sigma-hidden"></div>
           </div>
-          <p class="sigma-post-meta" style="margin-bottom: 0.75rem;">
-            Formulario exclusivo para ti como fundador: suma un entrenador aprobado directamente a la lista de <strong>Coach</strong> y a la búsqueda.
-          </p>
-          <form id="sigma-add-coach-form">
-            <div class="sigma-form-grid-2">
-              <div class="sigma-field">
-                <label for="sigma-new-coach-name">Nombre del coach</label>
-                <input
-                  id="sigma-new-coach-name"
-                  type="text"
-                  placeholder="Ej: Carlos Mendoza"
-                  required
-                />
-              </div>
-              <div class="sigma-field">
-                <label for="sigma-new-coach-handle">Usuario (@handle, opcional)</label>
-                <input
-                  id="sigma-new-coach-handle"
-                  type="text"
-                  placeholder="@carlos_sf"
-                />
-              </div>
+
+          <div class="sigma-btn-row" style="margin-top: 0.15rem;">
+            <button type="button" id="sigma-edit-profile-btn" class="sigma-btn secondary">Editar perfil</button>
+          </div>
+
+          <form id="sigma-profile-edit-form" class="sigma-profile-edit-form sigma-hidden">
+            <div class="sigma-field" style="margin-bottom: 0;">
+              <label for="sigma-edit-name">Nombre visible</label>
+              <input id="sigma-edit-name" type="text" required />
             </div>
-            <div class="sigma-form-grid-2">
-              <div class="sigma-field">
-                <label for="sigma-new-coach-spec">Especialidad</label>
-                <input
-                  id="sigma-new-coach-spec"
-                  type="text"
-                  placeholder="Ej: Halterofilia, hipertrofia o recomposición"
-                  required
-                />
-              </div>
-              <div class="sigma-field">
-                <label for="sigma-new-coach-avail">Disponibilidad / Modalidad</label>
-                <input
-                  id="sigma-new-coach-avail"
-                  type="text"
-                  placeholder="Ej: Disponible · Presencial y online"
-                  value="Disponible · SF"
-                />
-              </div>
+            <div class="sigma-field" style="margin-bottom: 0;">
+              <label for="sigma-edit-username">Nombre de usuario (@usuario)</label>
+              <input id="sigma-edit-username" type="text" placeholder="@tu_usuario" />
             </div>
-            <div class="sigma-field" style="margin-bottom: 0.65rem;">
-              <label for="sigma-new-coach-bio">Descripción breve</label>
-              <textarea
-                id="sigma-new-coach-bio"
-                style="min-height: 68px;"
-                placeholder="Enfoque de trabajo, experiencia o metodología..."
-                required
-              ></textarea>
+            <div class="sigma-field" style="margin-bottom: 0;">
+              <label for="sigma-edit-bio">Biografía</label>
+              <textarea id="sigma-edit-bio" placeholder="Cuéntale a la comunidad sobre tu entrenamiento..."></textarea>
             </div>
-            <div class="sigma-btn-row" style="margin-top: 0;">
-              <button type="submit" class="sigma-btn">+ Agregar a la app como coach</button>
+            <div class="sigma-btn-row">
+              <button type="submit" class="sigma-btn">Guardar cambios</button>
+              <button type="button" id="sigma-cancel-edit-btn" class="sigma-btn secondary">Cancelar</button>
             </div>
           </form>
-          <p class="sigma-feedback" id="sigma-add-coach-msg"></p>
-        </div>
-      </div>
-    </section>
 
-    <!-- SECCIÓN DE CONFIGURACIÓN -->
-    <section class="sigma-card sigma-hidden" id="sigma-settings-section">
-      <div class="sigma-profile-top-bar">
-        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-          <h2>⚙️ Configuración</h2>
-          <span class="sigma-badge">SF</span>
+          <div id="sigma-profile-msg" class="sigma-feedback" role="status" aria-live="polite"></div>
         </div>
-        <button type="button" class="sigma-btn secondary" data-back-feed>← Volver al muro</button>
-      </div>
 
-      <div class="sigma-settings-grid">
-        <div class="sigma-setting-box">
-          <div>
-            <h3 style="font-size: 1.05rem; margin-bottom: 0.25rem;">Apariencia</h3>
-            <p class="sigma-post-meta">
-              Alterna entre el fondo oscuro o el tema claro gris suave con detalles en rojo carmesí.
-            </p>
+        <div class="sigma-profile-media-section">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+            <h3 class="sigma-feed-heading" style="margin-bottom: 0;">Fotos y videos</h3>
+            <span id="sigma-prof-media-count" class="sigma-badge">0 archivos</span>
           </div>
+          <div id="sigma-profile-media-container"></div>
+        </div>
+      </div>
+
+      <!-- Vista de Mensajes Cifrados (dos pantallas limpias en móvil) -->
+      <div id="sigma-messages-section" class="sigma-card sigma-hidden">
+        <div class="sigma-section-top">
+          <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+            <button type="button" id="sigma-chat-mobile-back" class="sigma-chat-mobile-back">← Chats</button>
+            <h2 class="sigma-section-title">Mensajes SF</h2>
+            <span class="sigma-crypto-pill">🔒 Cifrado E2E</span>
+          </div>
+          <button type="button" class="sigma-back-btn" data-back-feed="true">← Muro</button>
+        </div>
+
+        <div id="sigma-messages-layout" class="sigma-messages-layout">
+          <div id="sigma-chat-threads" class="sigma-chat-sidebar"></div>
+
+          <div class="sigma-chat-room">
+            <div id="sigma-chat-room-header" class="sigma-chat-room-header"></div>
+            <div id="sigma-chat-messages" class="sigma-chat-messages"></div>
+            <form id="sigma-chat-form" class="sigma-chat-form">
+              <input id="sigma-chat-input" type="text" placeholder="Escribe un mensaje cifrado..." required />
+              <button type="submit" class="sigma-btn">Enviar</button>
+            </form>
+            <div id="sigma-chat-feedback" class="sigma-feedback ok" style="margin-top: 0.25rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vista de Configuración -->
+      <div id="sigma-settings-section" class="sigma-card sigma-hidden">
+        <div class="sigma-section-top">
+          <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+            <h2 class="sigma-section-title">Configuración</h2>
+            <span id="sigma-pro-status-pill" class="sigma-crypto-pill sigma-hidden">👑 SF Pro</span>
+            <span id="sigma-founder-status-pill" class="sigma-founder-badge sigma-hidden">🛡️ Fundador</span>
+          </div>
+          <button type="button" class="sigma-back-btn" data-back-feed="true">← Volver al muro</button>
+        </div>
+
+        <div class="sigma-settings-list">
           <div class="sigma-setting-row">
-            <span class="sigma-badge" id="sigma-theme-label">Tema oscuro</span>
-            <button type="button" class="sigma-btn sigma-switch-btn" id="sigma-toggle-theme-btn">
-              ☀️ Tema claro
-            </button>
-          </div>
-        </div>
-
-        <div class="sigma-setting-box">
-          <div>
-            <h3 style="font-size: 1.05rem; margin-bottom: 0.25rem;">Privacidad de cuenta</h3>
-            <p class="sigma-post-meta">
-              Controla la visibilidad de tu perfil y quién puede escribirte mensajes directos.
-            </p>
-          </div>
-          <div class="sigma-field" style="margin-bottom: 0;">
-            <label for="sigma-privacy-account-select">Visibilidad del perfil</label>
-            <select id="sigma-privacy-account-select">
-              <option value="public">Cuenta pública (visible en SF)</option>
-              <option value="private">Cuenta privada (solo seguidores aprobados)</option>
-            </select>
-          </div>
-          <div class="sigma-field" style="margin-bottom: 0;">
-            <label for="sigma-privacy-dm-select">Mensajes directos cifrados</label>
-            <select id="sigma-privacy-dm-select">
-              <option value="everyone">Cualquier atleta o coach</option>
-              <option value="followers">Solo personas que sigo</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="sigma-setting-box" id="sigma-verification-box">
-          <div>
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.25rem;">
-              <h3 style="font-size: 1.05rem;">Verificación de cuenta</h3>
-              <span class="sigma-badge" id="sigma-verif-status-badge">Sin verificar</span>
+            <div>
+              <div class="sigma-setting-title">Apariencia de la aplicación</div>
+              <div class="sigma-setting-desc" id="sigma-theme-label">Tema oscuro</div>
             </div>
-            <p class="sigma-post-meta" style="margin-bottom: 0.7rem;">
-              Solicita o administra la insignia verificada como <strong>Entrenador</strong> o <strong>Atleta</strong> indicando tu motivo.
-            </p>
+            <button type="button" id="sigma-toggle-theme-btn" class="sigma-btn secondary">☀️ Tema claro</button>
+          </div>
 
-            <form id="sigma-verification-form">
-              <div class="sigma-field">
+          <div class="sigma-setting-row">
+            <div>
+              <div class="sigma-setting-title">Privacidad de la cuenta</div>
+              <div class="sigma-setting-desc">Elige quién puede ver tu perfil y publicaciones</div>
+            </div>
+            <select id="sigma-privacy-account-select">
+              <option value="public">Pública</option>
+              <option value="followers">Solo seguidores</option>
+              <option value="private">Privada</option>
+            </select>
+          </div>
+
+          <div class="sigma-setting-row">
+            <div>
+              <div class="sigma-setting-title">Mensajes directos cifrados</div>
+              <div class="sigma-setting-desc">Controla quién puede iniciar conversaciones contigo</div>
+            </div>
+            <select id="sigma-privacy-dm-select">
+              <option value="everyone">Todos en SF</option>
+              <option value="coaches">Solo entrenadores y seguidos</option>
+              <option value="nobody">Nadie por ahora</option>
+            </select>
+          </div>
+
+          <div class="sigma-verif-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+              <div>
+                <div class="sigma-setting-title">Verificación de cuenta</div>
+                <div class="sigma-setting-desc">Solicita o gestiona la insignia de verificación en tu perfil y muro</div>
+              </div>
+              <span id="sigma-verif-status-badge" class="sigma-badge">Sin verificar</span>
+            </div>
+
+            <form id="sigma-verification-form" style="display: flex; flex-direction: column; gap: 0.65rem;">
+              <div class="sigma-field" style="margin-bottom: 0;">
                 <label for="sigma-verif-category">Categoría de verificación</label>
                 <select id="sigma-verif-category">
-                  <option value="Entrenador">Verificación de Entrenador</option>
-                  <option value="Atleta">Verificación de Atleta</option>
+                  <option value="Entrenador">Entrenador</option>
+                  <option value="Atleta">Atleta</option>
+                  <option value="Nutrición / Salud">Nutrición / Salud</option>
+                  <option value="Comunidad SF">Comunidad SF</option>
                 </select>
               </div>
-
-              <div class="sigma-field" style="margin-bottom: 0.65rem;">
-                <label for="sigma-verif-reason">Motivo o respaldo</label>
-                <textarea
-                  id="sigma-verif-reason"
-                  placeholder="Ej: Entrenador certificado en SF, halterofilia, hipertrofia o preparación física..."
-                  style="min-height: 74px;"
-                  required
-                ></textarea>
+              <div class="sigma-field" style="margin-bottom: 0;">
+                <label for="sigma-verif-reason">Motivo o enlace de respaldo</label>
+                <textarea id="sigma-verif-reason" placeholder="Ej.: Entrenador personal y creador de rutinas en Sigma Fitness..."></textarea>
               </div>
-
-              <div class="sigma-btn-row" style="margin-top: 0;">
-                <button type="submit" class="sigma-btn" id="sigma-verif-submit-btn">
-                  Enviar solicitud
-                </button>
-                <button type="button" class="sigma-btn secondary" id="sigma-verif-approve-btn">
-                  ✓ Aprobar verificación
-                </button>
-                <button type="button" class="sigma-btn secondary sigma-hidden" id="sigma-verif-reset-btn">
-                  Quitar verificación
-                </button>
+              <div class="sigma-btn-row" style="margin-top: 0.15rem;">
+                <button type="submit" id="sigma-verif-submit-btn" class="sigma-btn">Enviar solicitud</button>
+                <button type="button" id="sigma-verif-approve-btn" class="sigma-btn secondary">✓ Verificar cuenta ahora</button>
+                <button type="button" id="sigma-verif-reset-btn" class="sigma-btn secondary sigma-hidden">Quitar verificación</button>
               </div>
             </form>
+            <div id="sigma-verif-msg" class="sigma-feedback" role="status" aria-live="polite" style="margin-top: 0;"></div>
           </div>
-
-          <p class="sigma-feedback" id="sigma-verif-msg" style="margin-top: 0.25rem;"></p>
         </div>
+
+        <div id="sigma-settings-msg" class="sigma-feedback ok" role="status" aria-live="polite"></div>
       </div>
 
-      <p class="sigma-feedback" id="sigma-settings-msg"></p>
-    </section>
-
-    <!-- SECCIÓN DE INFORMAR PROBLEMA / OPINIÓN -->
-    <section class="sigma-card sigma-hidden" id="sigma-report-section">
-      <div class="sigma-profile-top-bar">
-        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-          <h2>🛠️ Informar de un problema</h2>
-          <span class="sigma-crypto-pill">📩 sigmaf.group@gmail.com</span>
+      <!-- Vista de Reportes y Comentarios -->
+      <div id="sigma-report-section" class="sigma-card sigma-hidden">
+        <div class="sigma-section-top">
+          <div>
+            <h2 class="sigma-section-title">Reportes y comentarios</h2>
+            <p class="sigma-post-meta">Envía sugerencias, fallas o reportes directamente a sigmaf.group@gmail.com</p>
+          </div>
+          <button type="button" class="sigma-back-btn" data-back-feed="true">← Volver al muro</button>
         </div>
-        <button type="button" class="sigma-btn secondary" data-back-feed>← Volver al muro</button>
+
+        <form id="sigma-feedback-report-form" style="display: flex; flex-direction: column; gap: 0.75rem;">
+          <div class="sigma-field" style="margin-bottom: 0;">
+            <label for="sigma-report-type">Tipo de envío</label>
+            <select id="sigma-report-type">
+              <option value="Falla o error en la app">Falla o error en la app</option>
+              <option value="Comentario o sugerencia">Comentario o sugerencia</option>
+              <option value="Reporte de usuario o publicación">Reporte de usuario o publicación</option>
+              <option value="Soporte de cuenta o SF Pro">Soporte de cuenta o SF Pro</option>
+            </select>
+          </div>
+          <div class="sigma-field" style="margin-bottom: 0;">
+            <label for="sigma-report-subject">Asunto</label>
+            <input id="sigma-report-subject" type="text" placeholder="Resume brevemente el reporte o comentario" required />
+          </div>
+          <div class="sigma-field" style="margin-bottom: 0;">
+            <label for="sigma-report-details">Detalles</label>
+            <textarea id="sigma-report-details" placeholder="Describe qué ocurrió, qué mejora sugieres o los datos del reporte..." required></textarea>
+          </div>
+          <div class="sigma-btn-row">
+            <button type="submit" class="sigma-btn">Enviar a sigmaf.group@gmail.com</button>
+          </div>
+        </form>
+        <div id="sigma-report-msg" class="sigma-feedback" role="status" aria-live="polite"></div>
       </div>
 
-      <p class="sigma-post-meta" style="margin-bottom: 1rem;">
-        Reporta cualquier falla técnica, error visual o comparte tu opinión y sugerencias. Tu reporte se enviará directamente al correo principal del equipo SF (<strong>sigmaf.group@gmail.com</strong>).
-      </p>
-
-      <form id="sigma-feedback-report-form">
-        <div class="sigma-field">
-          <label for="sigma-report-type">Tipo de reporte</label>
-          <select id="sigma-report-type">
-            <option value="Falla o error en la app">Falla o error en la app</option>
-            <option value="Sugerencia de mejora">Sugerencia de mejora</option>
-            <option value="Opinión general sobre SF">Opinión general sobre SF</option>
-            <option value="Problema con cuenta o mensajes">Problema con cuenta o mensajes</option>
-          </select>
+      <!-- Vista de Planes SF Pro -->
+      <div id="sigma-pro-plans-section" class="sigma-card sigma-hidden">
+        <div class="sigma-section-top">
+          <div>
+            <h2 class="sigma-section-title">👑 Pasarte a SF Pro</h2>
+            <p class="sigma-post-meta">Desbloquea Dietas personalizadas y Cámara IA para calcular calorías y macros de tus comidas</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+            <span id="sigma-pro-plan-badge" class="sigma-badge">Plan gratuito</span>
+            <button type="button" id="sigma-cancel-pro-btn" class="sigma-back-btn" style="display: none;">Desactivar Pro</button>
+            <button type="button" class="sigma-back-btn" data-back-feed="true">← Muro</button>
+          </div>
         </div>
 
-        <div class="sigma-field">
-          <label for="sigma-report-subject">Asunto breve</label>
-          <input
-            id="sigma-report-subject"
-            type="text"
-            placeholder="Ej: Error al cargar imagen o sugerencia para el chat"
-            required
-          />
+        <div id="sigma-plan-tabs" class="sigma-filter-pills" style="margin-bottom: 0.85rem;">
+          <button type="button" class="sigma-pill active" data-plan-tab="weekly">Semanal ($2.99)</button>
+          <button type="button" class="sigma-pill" data-plan-tab="monthly">Mensual ($8.99)</button>
+          <button type="button" class="sigma-pill" data-plan-tab="quarterly">3 Meses ($22.99)</button>
+          <button type="button" class="sigma-pill" data-plan-tab="five_months">5 Meses ($34.99)</button>
+          <button type="button" class="sigma-pill" data-plan-tab="yearly">1 Año ($69.99)</button>
         </div>
 
-        <div class="sigma-field">
-          <label for="sigma-report-details">Describe la falla o tu opinión</label>
-          <textarea
-            id="sigma-report-details"
-            placeholder="Cuéntanos qué ocurrió, en qué teléfono o navegador estabas, o qué mejora te gustaría ver en SF..."
-            required
-          ></textarea>
-        </div>
+        <div id="sigma-plan-detail-card"></div>
 
-        <div class="sigma-btn-row">
-          <button type="submit" class="sigma-btn">📩 Enviar a sigmaf.group@gmail.com</button>
-        </div>
-      </form>
-
-      <p class="sigma-feedback" id="sigma-report-msg"></p>
-    </section>
-
-    <!-- SECCIÓN DE MENSAJES CIFRADOS SF -->
-    <section class="sigma-card sigma-hidden" id="sigma-messages-section">
-      <div class="sigma-profile-top-bar">
-        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-          <h2>Mensajes SF</h2>
-          <span class="sigma-crypto-pill" id="sigma-crypto-status">🔒 AES-GCM 256-bit</span>
-        </div>
-        <button type="button" class="sigma-btn secondary" data-back-feed>← Volver al muro</button>
+        <div id="sigma-pro-msg" class="sigma-feedback ok" role="status" aria-live="polite"></div>
       </div>
 
-      <div class="sigma-chat-shell">
-        <aside class="sigma-chat-threads" id="sigma-chat-threads"></aside>
-
-        <div class="sigma-chat-room">
-          <div class="sigma-chat-room-header" id="sigma-chat-room-header"></div>
-          <div class="sigma-chat-messages" id="sigma-chat-messages"></div>
-          <form class="sigma-chat-input-bar" id="sigma-chat-form">
-            <input
-              type="text"
-              id="sigma-chat-input"
-              placeholder="Escribe un mensaje cifrado..."
-              autocomplete="off"
-              required
-            />
-            <button type="submit" class="sigma-btn">Enviar</button>
-          </form>
-        </div>
-      </div>
-      <p class="sigma-feedback" id="sigma-chat-feedback"></p>
-    </section>
-
-    <!-- SECCIÓN DE PERFIL (ESTILO SF) -->
-    <section class="sigma-card sigma-hidden" id="sigma-profile-section">
-      <div class="sigma-profile-top-bar">
-        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-          <h2 id="sigma-prof-handle-title">@usuario</h2>
-          <span class="sigma-badge" id="sigma-prof-role-badge">Fundador</span>
-          <span class="sigma-verified-badge sigma-hidden" id="sigma-prof-verified-badge">✓ Verificado · Entrenador</span>
-        </div>
-        <button type="button" class="sigma-btn secondary" data-back-feed>← Volver al muro</button>
-      </div>
-
-      <div class="sigma-profile-hero">
-        <div class="sigma-profile-avatar-wrap">
-          <div class="sigma-profile-avatar" id="sigma-prof-avatar-box">👤</div>
-          <button
-            type="button"
-            class="sigma-profile-avatar-plus"
-            id="sigma-prof-photo-btn"
-            title="Cambiar foto de perfil"
-            aria-label="Cambiar foto de perfil"
-          >
-            +
-          </button>
-          <input
-            type="file"
-            id="sigma-prof-photo-input"
-            accept="image/*"
-            class="sigma-hidden"
-          />
+      <!-- Vista SF Pro: Dietas Personalizadas -->
+      <div id="sigma-diets-section" class="sigma-card sigma-hidden">
+        <div class="sigma-section-top">
+          <div>
+            <h2 class="sigma-section-title">🥗 Dietas personalizadas · SF Pro</h2>
+            <p class="sigma-post-meta">Calcula calorías, macronutrientes y comidas según peso, talla, medidas, somatotipo y objetivo</p>
+          </div>
+          <button type="button" class="sigma-back-btn" data-back-feed="true">← Muro</button>
         </div>
 
-        <div class="sigma-profile-stats-block">
-          <div class="sigma-profile-stats">
-            <div class="sigma-stat-box">
-              <div class="sigma-stat-num" id="sigma-stat-posts">0</div>
-              <div class="sigma-stat-label">Publicaciones</div>
+        <form id="sigma-diet-form" style="display: flex; flex-direction: column; gap: 0.75rem;">
+          <div class="sigma-feature-grid" style="margin-top: 0;">
+            <div class="sigma-field" style="margin-bottom: 0;">
+              <label for="sigma-diet-weight">Peso (kg)</label>
+              <input id="sigma-diet-weight" type="number" step="0.1" min="35" max="250" value="88" required />
             </div>
-            <div class="sigma-stat-box">
-              <div class="sigma-stat-num" id="sigma-stat-followers">5.5K</div>
-              <div class="sigma-stat-label">Seguidores</div>
-            </div>
-            <div class="sigma-stat-box">
-              <div class="sigma-stat-num" id="sigma-stat-following">0</div>
-              <div class="sigma-stat-label">Siguiendo</div>
+            <div class="sigma-field" style="margin-bottom: 0;">
+              <label for="sigma-diet-height">Talla / Altura (cm)</label>
+              <input id="sigma-diet-height" type="number" step="0.5" min="120" max="230" value="170" required />
             </div>
           </div>
 
-          <div class="sigma-btn-row" style="margin-top: 0;">
-            <button type="button" class="sigma-btn" id="sigma-edit-profile-btn" style="flex: 1; justify-content: center;">
-              Editar perfil
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="sigma-profile-bio-block">
-        <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-          <h3 id="sigma-prof-name" style="font-size: 1.05rem;">Juan Luis Rodríguez</h3>
-          <span class="sigma-verified-badge sigma-hidden" id="sigma-prof-inline-verified">✓ Entrenador</span>
-        </div>
-        <div class="sigma-profile-handle" id="sigma-prof-username">@juanluis_sf</div>
-        <p class="sigma-profile-bio" id="sigma-prof-bio">Disciplina, fuerza y constancia en SF.</p>
-        <p class="sigma-post-meta sigma-hidden" id="sigma-prof-verif-note" style="margin-top: 0.45rem;"></p>
-      </div>
-
-      <form id="sigma-profile-edit-form" class="sigma-hidden" style="margin-bottom: 1.25rem;">
-        <div class="sigma-field">
-          <label for="sigma-edit-name">Nombre visible</label>
-          <input id="sigma-edit-name" type="text" required />
-        </div>
-        <div class="sigma-field">
-          <label for="sigma-edit-username">Nombre de usuario</label>
-          <input id="sigma-edit-username" type="text" placeholder="@tu_usuario" required />
-        </div>
-        <div class="sigma-field">
-          <label for="sigma-edit-bio">Descripción / Biografía</label>
-          <textarea id="sigma-edit-bio" placeholder="Cuéntale a la comunidad sobre tu enfoque o entrenamiento..."></textarea>
-        </div>
-        <div class="sigma-btn-row">
-          <button type="submit" class="sigma-btn">Guardar perfil</button>
-          <button type="button" class="sigma-btn secondary" id="sigma-cancel-edit-btn">Cancelar</button>
-        </div>
-        <p class="sigma-feedback" id="sigma-profile-msg"></p>
-      </form>
-
-      <div class="sigma-profile-grid-header">
-        <h3>Galería del perfil</h3>
-        <span class="sigma-badge" id="sigma-prof-media-count">0 archivos</span>
-      </div>
-      <div id="sigma-profile-media-container"></div>
-    </section>
-
-    <!-- VISTA DEL MURO -->
-    <div id="sigma-feed-view">
-      <section class="sigma-card" id="sigma-composer-card">
-        <h2>Crear publicación</h2>
-        <form id="sigma-post-form" style="margin-top: 0.75rem;">
-          <div class="sigma-field">
-            <label for="sigma-post-text">¿Qué estás pensando o entrenando hoy?</label>
-            <textarea
-              id="sigma-post-text"
-              placeholder="Escribe una publicación para la comunidad..."
-            ></textarea>
+          <div class="sigma-field" style="margin-bottom: 0;">
+            <label for="sigma-diet-anthro">Medidas antropométricas (cintura, cadera, brazo, pecho...)</label>
+            <input id="sigma-diet-anthro" type="text" placeholder="Ej.: Cintura 84 cm, cadera 102 cm, brazo 38 cm" />
           </div>
 
-          <div class="sigma-media-picker">
-            <button type="button" class="sigma-btn secondary" id="sigma-open-camera-btn" title="Abrir cámara">
-              <span>📷</span>
-              <span>Cámara</span>
-            </button>
-
-            <button type="button" class="sigma-btn secondary" id="sigma-open-gallery-btn" title="Elegir de la galería">
-              <span>🖼️</span>
-              <span>Galería</span>
-            </button>
-
-            <input
-              id="sigma-gallery-input"
-              type="file"
-              accept="image/*,video/*"
-              class="sigma-hidden"
-            />
-          </div>
-
-          <div class="sigma-camera-box sigma-hidden" id="sigma-camera-box">
-            <video id="sigma-camera-video" autoplay playsinline muted></video>
-            <div class="sigma-btn-row">
-              <button type="button" class="sigma-btn" id="sigma-take-photo-btn">📸 Tomar foto</button>
-              <button type="button" class="sigma-btn secondary" id="sigma-record-video-btn">🎥 Grabar video</button>
-              <button type="button" class="sigma-btn secondary" id="sigma-close-camera-btn">Cerrar cámara</button>
+          <div class="sigma-feature-grid" style="margin-top: 0;">
+            <div class="sigma-field" style="margin-bottom: 0;">
+              <label for="sigma-diet-somatotype">Somatotipo</label>
+              <select id="sigma-diet-somatotype">
+                <option value="Endomorfo" selected>Endomorfo</option>
+                <option value="Mesomorfo">Mesomorfo</option>
+                <option value="Ectomorfo">Ectomorfo</option>
+              </select>
             </div>
-            <canvas id="sigma-camera-canvas" class="sigma-hidden"></canvas>
+            <div class="sigma-field" style="margin-bottom: 0;">
+              <label for="sigma-diet-goal">Objetivo</label>
+              <select id="sigma-diet-goal">
+                <option value="Ganar músculo" selected>Ganar músculo</option>
+                <option value="Perder peso">Perder peso</option>
+                <option value="Mejorar tu estilo de vida cotidiano">Mejorar tu estilo de vida cotidiano</option>
+              </select>
+            </div>
           </div>
-
-          <div class="sigma-draft-preview" id="sigma-draft-preview"></div>
 
           <div class="sigma-btn-row">
-            <button type="submit" class="sigma-btn">Publicar</button>
-            <button type="button" class="sigma-btn secondary" id="sigma-clear-media">Quitar multimedia</button>
+            <button type="submit" class="sigma-btn">Generar dieta personalizada</button>
+          </div>
+        </form>
+
+        <div id="sigma-diet-result"></div>
+      </div>
+
+      <!-- Vista SF Pro: Cámara IA de Comidas -->
+      <div id="sigma-ai-camera-section" class="sigma-card sigma-hidden">
+        <div class="sigma-section-top">
+          <div>
+            <h2 class="sigma-section-title">📸 Cámara IA · Calorías y Macros</h2>
+            <p class="sigma-post-meta">Fotografía o sube una foto de tu comida para estimar calorías, proteínas, carbohidratos y grasas</p>
+          </div>
+          <button type="button" class="sigma-back-btn" data-back-feed="true">← Muro</button>
+        </div>
+
+        <div class="sigma-feature-grid" style="margin-top: 0;">
+          <div class="sigma-field" style="margin-bottom: 0;">
+            <label for="sigma-meal-label-input">¿Qué incluye el plato? (opcional, mejora la precisión)</label>
+            <input id="sigma-meal-label-input" type="text" placeholder="Ej.: Pollo a la plancha, arroz, ensalada y aguacate" />
+          </div>
+          <div class="sigma-field" style="margin-bottom: 0;">
+            <label for="sigma-meal-portion-select">Tamaño de porción</label>
+            <select id="sigma-meal-portion-select">
+              <option value="compacta">Porción compacta</option>
+              <option value="estandar" selected>Porción estándar</option>
+              <option value="abundante">Porción abundante</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sigma-media-toolbar">
+          <button type="button" id="sigma-ai-open-cam-btn" class="sigma-media-btn">📷 Abrir cámara IA</button>
+          <button type="button" id="sigma-ai-gallery-btn" class="sigma-media-btn">🖼️ Subir foto de comida</button>
+          <input id="sigma-ai-gallery-input" type="file" accept="image/*" class="sigma-hidden" />
+        </div>
+
+        <div id="sigma-ai-cam-box" class="sigma-hidden" style="margin-top: 0.75rem;">
+          <video id="sigma-ai-cam-video" autoplay playsinline style="width: 100%; max-height: 280px; border-radius: 12px; background: #000; border: 1px solid var(--border);"></video>
+          <canvas id="sigma-ai-cam-canvas" class="sigma-hidden"></canvas>
+          <div class="sigma-btn-row">
+            <button type="button" id="sigma-ai-snap-btn" class="sigma-btn">📸 Fotografiar comida y calcular</button>
+            <button type="button" id="sigma-ai-close-cam-btn" class="sigma-btn secondary">Cerrar cámara</button>
+          </div>
+        </div>
+
+        <div id="sigma-ai-cam-msg" class="sigma-feedback" role="status" aria-live="polite"></div>
+        <div id="sigma-ai-meal-analysis"></div>
+
+        <div style="margin-top: 1.1rem;">
+          <h3 class="sigma-feed-heading" style="margin-bottom: 0.5rem;">Historial reciente de comidas</h3>
+          <div id="sigma-ai-meal-history"></div>
+        </div>
+      </div>
+
+      <!-- Vista de Rutinas -->
+      <div id="sigma-routines-section" class="sigma-card sigma-hidden">
+        <div class="sigma-section-top">
+          <div>
+            <h2 class="sigma-section-title">🏋️ Rutinas de entrenamiento</h2>
+            <p class="sigma-post-meta">Estructuras listas para aplicar en el gimnasio o casa y llevarlas a tu muro</p>
+          </div>
+          <button type="button" class="sigma-back-btn" data-back-feed="true">← Muro</button>
+        </div>
+
+        <div id="sigma-routine-filters" class="sigma-filter-pills" style="margin-bottom: 0.85rem;">
+          <button type="button" class="sigma-pill active" data-routine-cat="all">Todas</button>
+          <button type="button" class="sigma-pill" data-routine-cat="Hipertrofia">Hipertrofia</button>
+          <button type="button" class="sigma-pill" data-routine-cat="Fuerza">Fuerza</button>
+          <button type="button" class="sigma-pill" data-routine-cat="Base">Base</button>
+        </div>
+
+        <div id="sigma-routines-grid" class="sigma-feature-grid"></div>
+      </div>
+
+      <!-- Vista de Métodos -->
+      <div id="sigma-methods-section" class="sigma-card sigma-hidden">
+        <div class="sigma-section-top">
+          <div>
+            <h2 class="sigma-section-title">⚡ Métodos de entrenamiento</h2>
+            <p class="sigma-post-meta">Principios de progresión, control de esfuerzo y densidad aplicables a tus sesiones</p>
+          </div>
+          <button type="button" class="sigma-back-btn" data-back-feed="true">← Muro</button>
+        </div>
+
+        <div id="sigma-methods-grid" class="sigma-feature-grid"></div>
+      </div>
+
+      <!-- Vista de Coaches -->
+      <div id="sigma-coaches-section" class="sigma-card sigma-hidden">
+        <div class="sigma-section-top">
+          <div>
+            <h2 class="sigma-section-title">💪 Coach · Entrenadores SF</h2>
+            <p class="sigma-post-meta">Conecta con entrenadores o escríbenos directo para asesoría y planes</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+            <span id="sigma-coaches-count" class="sigma-badge">3 disponibles</span>
+            <button type="button" class="sigma-back-btn" data-back-feed="true">← Muro</button>
+          </div>
+        </div>
+
+        <div class="sigma-verif-card" style="margin-bottom: 0.95rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+            <div>
+              <div class="sigma-setting-title">Contacto directo Sigma Fitness</div>
+              <div class="sigma-setting-desc">Teléfono / WhatsApp: <strong>0414-5574866</strong> · Correo: <strong>sigmaf.group@gmail.com</strong></div>
+            </div>
+            <span class="sigma-crypto-pill">Atención SF</span>
+          </div>
+          <div class="sigma-btn-row" style="margin-top: 0.1rem;">
+            <button type="button" class="sigma-pay-copy-btn" data-copy-phone="0414-5574866">📋 Copiar 0414-5574866</button>
+            <button type="button" id="sigma-coach-open-chat-btn" class="sigma-btn secondary">💬 Abrir chat interno SF</button>
+          </div>
+        </div>
+
+        <div id="sigma-founder-add-coach-panel" class="sigma-verif-card sigma-hidden" style="margin-bottom: 0.95rem;" data-founder-only-panel="true">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+            <div>
+              <div class="sigma-setting-title">🛡️ Agregar coach manualmente (Fundador)</div>
+              <div class="sigma-setting-desc">Incorpora nuevos entrenadores al directorio de Sigma Fitness</div>
+            </div>
+            <span class="sigma-founder-badge">Solo Fundador</span>
+          </div>
+          <form id="sigma-add-coach-form" style="display: flex; flex-direction: column; gap: 0.65rem;">
+            <div class="sigma-feature-grid" style="margin-top: 0;">
+              <div class="sigma-field" style="margin-bottom: 0;">
+                <label for="sigma-new-coach-name">Nombre del coach</label>
+                <input id="sigma-new-coach-name" type="text" placeholder="Ej.: Carlos Mendoza" required />
+              </div>
+              <div class="sigma-field" style="margin-bottom: 0;">
+                <label for="sigma-new-coach-handle">Usuario (@handle)</label>
+                <input id="sigma-new-coach-handle" type="text" placeholder="@carlos_sf" />
+              </div>
+            </div>
+            <div class="sigma-feature-grid" style="margin-top: 0;">
+              <div class="sigma-field" style="margin-bottom: 0;">
+                <label for="sigma-new-coach-spec">Especialidad</label>
+                <input id="sigma-new-coach-spec" type="text" placeholder="Ej.: Halterofilia y fuerza explosiva" required />
+              </div>
+              <div class="sigma-field" style="margin-bottom: 0;">
+                <label for="sigma-new-coach-avail">Disponibilidad</label>
+                <input id="sigma-new-coach-avail" type="text" value="Disponible · SF" />
+              </div>
+            </div>
+            <div class="sigma-field" style="margin-bottom: 0;">
+              <label for="sigma-new-coach-bio">Descripción</label>
+              <textarea id="sigma-new-coach-bio" placeholder="Breve descripción de su enfoque de entrenamiento..." required></textarea>
+            </div>
+            <div class="sigma-btn-row" style="margin-top: 0.1rem;">
+              <button type="submit" class="sigma-btn">Agregar coach a SF</button>
+            </div>
+          </form>
+          <div id="sigma-add-coach-msg" class="sigma-feedback" role="status" aria-live="polite" style="margin-top: 0;"></div>
+        </div>
+
+        <div id="sigma-coaches-grid" class="sigma-feature-grid"></div>
+      </div>
+
+      <!-- Vista exclusiva del Fundador: Moderación y Sanciones -->
+      <div id="sigma-founder-section" class="sigma-card sigma-hidden" data-founder-only-panel="true">
+        <div class="sigma-section-top">
+          <div>
+            <h2 class="sigma-section-title">🛡️ Panel del Fundador · Moderación</h2>
+            <p class="sigma-post-meta">Aplica baneos temporales o permanentes y modera publicaciones de la comunidad</p>
+          </div>
+          <button type="button" class="sigma-back-btn" data-back-feed="true">← Muro</button>
+        </div>
+
+        <div class="sigma-verif-card" style="margin-bottom: 1rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+            <div>
+              <div class="sigma-setting-title">Banear o suspender usuario</div>
+              <div class="sigma-setting-desc">Bloquea el acceso por correo o nombre de usuario de forma temporal o permanente</div>
+            </div>
+            <span class="sigma-founder-badge">Control Fundador</span>
           </div>
 
-          <p class="sigma-feedback" id="sigma-post-msg"></p>
-        </form>
-      </section>
+          <form id="sigma-founder-ban-form" style="display: flex; flex-direction: column; gap: 0.65rem;">
+            <div class="sigma-field" style="margin-bottom: 0;">
+              <label for="sigma-ban-target-email">Correo o nombre del usuario</label>
+              <input id="sigma-ban-target-email" type="text" placeholder="usuario@correo.com o nombre" required />
+            </div>
+            <div class="sigma-feature-grid" style="margin-top: 0;">
+              <div class="sigma-field" style="margin-bottom: 0;">
+                <label for="sigma-ban-type">Tipo de sanción</label>
+                <select id="sigma-ban-type">
+                  <option value="temporary" selected>Temporal (días)</option>
+                  <option value="permanent">Permanente</option>
+                </select>
+              </div>
+              <div id="sigma-ban-duration-wrap" class="sigma-field" style="margin-bottom: 0;">
+                <label for="sigma-ban-duration">Duración (días)</label>
+                <input id="sigma-ban-duration" type="number" min="1" max="3650" value="7" />
+              </div>
+            </div>
+            <div class="sigma-field" style="margin-bottom: 0;">
+              <label for="sigma-ban-reason">Motivo de la sanción</label>
+              <input id="sigma-ban-reason" type="text" placeholder="Ej.: Incumplimiento de normas de la comunidad" required />
+            </div>
+            <div class="sigma-btn-row" style="margin-top: 0.1rem;">
+              <button type="submit" class="sigma-btn">Aplicar sanción</button>
+            </div>
+          </form>
+          <div id="sigma-founder-ban-msg" class="sigma-feedback" role="status" aria-live="polite" style="margin-top: 0;"></div>
 
-      <section class="sigma-card" id="sigma-feed-section">
-        <h2>Muro</h2>
-        <div class="sigma-feed-list" id="sigma-feed-list"></div>
-      </section>
-    </div>
+          <div style="margin-top: 0.4rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+              <span class="sigma-setting-title" style="font-size: 0.88rem;">Sanciones activas</span>
+              <span id="sigma-banned-users-count" class="sigma-badge">0 activos</span>
+            </div>
+            <div id="sigma-banned-users-list" class="sigma-mod-list"></div>
+          </div>
+        </div>
+
+        <div class="sigma-verif-card">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+            <div>
+              <div class="sigma-setting-title">Moderación de publicaciones</div>
+              <div class="sigma-setting-desc">Oculta o elimina publicaciones del muro</div>
+            </div>
+            <span id="sigma-mod-posts-count" class="sigma-badge">0 publicaciones</span>
+          </div>
+          <div id="sigma-mod-posts-list" class="sigma-mod-list"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <nav class="sigma-bottom-nav sigma-hidden" id="sigma-bottom-nav" aria-label="Navegación móvil">
+  <nav id="sigma-bottom-nav" class="sigma-bottom-nav sigma-hidden" aria-label="Navegación principal móvil">
     <button type="button" class="sigma-bottom-tab active" data-bottom-view="feed">
-      <span>🏠</span>
+      <span class="sigma-bottom-icon">🏠</span>
       <span>Muro</span>
     </button>
     <button type="button" class="sigma-bottom-tab" data-bottom-view="routines">
-      <span>🏋️</span>
+      <span class="sigma-bottom-icon">🏋️</span>
       <span>Rutinas</span>
     </button>
-    <button type="button" class="sigma-bottom-tab pro-tab sigma-hidden" data-pro-only-nav data-bottom-view="diets">
-      <span>🥗</span>
-      <span>Dietas</span>
-    </button>
-    <button type="button" class="sigma-bottom-tab pro-tab sigma-hidden" data-pro-only-nav data-bottom-view="ai-camera">
-      <span>📸</span>
-      <span>IA</span>
-    </button>
     <button type="button" class="sigma-bottom-tab" data-bottom-view="messages">
-      <span>✉️</span>
+      <span class="sigma-bottom-icon">✉️</span>
       <span>Mensajes</span>
     </button>
     <button type="button" class="sigma-bottom-tab" data-bottom-view="profile">
-      <span>👤</span>
+      <span class="sigma-bottom-icon">👤</span>
       <span>Perfil</span>
     </button>
   </nav>
@@ -2571,6 +2728,21 @@
         { key: "wow", emoji: "😮", label: "Me asombra" },
         { key: "sad", emoji: "😢", label: "Me entristece" },
         { key: "angry", emoji: "😡", label: "Me enoja" }
+      ];
+      const CAMERA_FILTERS = [
+        { id: "normal", name: "Normal", css: "none", swatch: "linear-gradient(135deg, #3f3f46, #71717a)" },
+        { id: "bw_iron", name: "Fierro B&N", css: "grayscale(100%) contrast(125%)", swatch: "linear-gradient(135deg, #18181b, #d4d4d8)" },
+        { id: "pro_contrast", name: "Contraste Pro", css: "contrast(135%) saturate(120%)", swatch: "linear-gradient(135deg, #e11d48, #18181b)" },
+        { id: "warm_gym", name: "Cálido Gym", css: "sepia(32%) saturate(135%) brightness(103%)", swatch: "linear-gradient(135deg, #f59e0b, #b45309)" },
+        { id: "cold_steel", name: "Frío Acero", css: "hue-rotate(185deg) saturate(115%) contrast(112%)", swatch: "linear-gradient(135deg, #0ea5e9, #1e3a8a)" },
+        { id: "cinema", name: "Cine SF", css: "contrast(118%) brightness(95%) saturate(85%)", swatch: "linear-gradient(135deg, #881337, #312e81)" }
+      ];
+      const MUSIC_TRACKS = [
+        { id: "none", title: "Sin música", bpm: 0, notes: [], color: "#71717a" },
+        { id: "phonk_heavy", title: "Phonk Heavy · 138 BPM", bpm: 138, notes: [110, 130.81, 146.83, 164.81, 130.81, 196, 146.83, 110], color: "#e11d48" },
+        { id: "trap_pump", title: "Trap Pump · 145 BPM", bpm: 145, notes: [146.83, 0, 174.61, 220, 196, 174.61, 146.83, 130.81], color: "#f59e0b" },
+        { id: "synth_energy", title: "Synth Energía · 128 BPM", bpm: 128, notes: [220, 261.63, 329.63, 392, 329.63, 293.66, 261.63, 220], color: "#06b6d4" },
+        { id: "beat_entreno", title: "Beat Entreno · 120 BPM", bpm: 120, notes: [98, 98, 130.81, 146.83, 98, 196, 146.83, 130.81], color: "#10b981" }
       ];
       const DEFAULT_POST_ID = "post-seed-sf-1";
       const DEFAULT_COACHES = [
@@ -2807,11 +2979,22 @@
       let selectedPlanId = "weekly";
       let selectedPaymentMethod = "pagomovil";
       let draftMedia = [];
+      let draftMusic = null;
+      let draftFilterName = "";
       let cameraStream = null;
+      let cameraFacingMode = "user";
+      let cameraMode = "photo";
+      let selectedFilterId = "normal";
+      let selectedMusicId = "none";
+      let musicDrawerOpen = false;
+      let audioCtx = null;
+      let musicTimer = null;
+      let musicNoteStep = 0;
       let mediaRecorder = null;
       let recordedChunks = [];
       let aiCameraStream = null;
       let activeChatPeerId = "coach-1";
+      let mobileChatOpen = false;
       let openPostMenuId = null;
       let editingPostId = null;
       let mainMenuOpen = false;
@@ -4296,10 +4479,15 @@
         }
         await seedInitialChatIfEmpty(activeUser.email, activeChatPeerId);
 
+        const layoutEl = document.getElementById("sigma-messages-layout");
         const threadsEl = document.getElementById("sigma-chat-threads");
         const headerEl = document.getElementById("sigma-chat-room-header");
         const msgsEl = document.getElementById("sigma-chat-messages");
         const feedbackEl = document.getElementById("sigma-chat-feedback");
+
+        if (layoutEl) {
+          layoutEl.classList.toggle("chat-open", mobileChatOpen);
+        }
 
         const activePeer = peers.find((p) => p.id === activeChatPeerId) || peers[0];
 
@@ -4333,7 +4521,7 @@
                 <div class="sigma-post-meta">${escapeHtml(activePeer.role)} · ${escapeHtml(activePeer.subtitle)}</div>
               </div>
             </div>
-            <span class="sigma-crypto-pill">🔒 Cifrado extremo a extremo</span>
+            <span class="sigma-crypto-pill">🔒 Cifrado E2E</span>
           `;
         }
 
@@ -4563,10 +4751,139 @@
           .join("");
       }
 
+      /* --- ESTUDIO DE CÁMARA, FILTROS Y MÚSICA --- */
+      function getActiveFilterObj() {
+        return CAMERA_FILTERS.find((f) => f.id === selectedFilterId) || CAMERA_FILTERS[0];
+      }
+
+      function getActiveMusicObj() {
+        return MUSIC_TRACKS.find((m) => m.id === selectedMusicId) || MUSIC_TRACKS[0];
+      }
+
+      function stopMusicPreview() {
+        if (musicTimer) {
+          clearInterval(musicTimer);
+          musicTimer = null;
+        }
+        musicNoteStep = 0;
+      }
+
+      function playMusicPreview(trackId) {
+        stopMusicPreview();
+        const track = MUSIC_TRACKS.find((t) => t.id === trackId);
+        if (!track || !track.bpm || !track.notes || !track.notes.length) return;
+
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume().catch(() => {});
+          }
+
+          const stepMs = Math.max(130, Math.round((60 / track.bpm / 2) * 1000));
+          musicTimer = setInterval(() => {
+            if (!audioCtx) return;
+            const freq = track.notes[musicNoteStep % track.notes.length];
+            musicNoteStep++;
+            if (!freq) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = track.id === "phonk_heavy" ? "sawtooth" : track.id === "synth_energy" ? "square" : "triangle";
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + stepMs / 1000);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + stepMs / 1000);
+          }, stepMs);
+        } catch (_err) {}
+      }
+
+      function syncCameraStudioUi() {
+        const video = document.getElementById("sigma-camera-video");
+        const filterObj = getActiveFilterObj();
+        const musicObj = getActiveMusicObj();
+        const filterBadge = document.getElementById("sigma-cam-active-filter-badge");
+        const musicBadge = document.getElementById("sigma-cam-active-music-badge");
+        const musicPill = document.getElementById("sigma-cam-music-toggle");
+        const musicLabel = document.getElementById("sigma-cam-music-label");
+        const musicDrawer = document.getElementById("sigma-cam-music-drawer");
+        const photoBtn = document.getElementById("sigma-mode-photo-btn");
+        const videoBtn = document.getElementById("sigma-mode-video-btn");
+        const shutterBtn = document.getElementById("sigma-shutter-btn");
+        const modeHint = document.getElementById("sigma-cam-mode-hint");
+
+        if (video) {
+          video.style.filter = filterObj.css;
+        }
+        if (filterBadge) {
+          filterBadge.textContent = `Filtro: ${filterObj.name}`;
+        }
+        if (musicBadge) {
+          musicBadge.textContent = musicObj.id === "none" ? "🔇 Sin pista" : `🎵 ${musicObj.title}`;
+        }
+        if (musicLabel) {
+          musicLabel.textContent = musicObj.id === "none" ? "Agregar música" : musicObj.title;
+        }
+        if (musicPill) {
+          musicPill.classList.toggle("active-track", musicObj.id !== "none");
+        }
+        if (musicDrawer) {
+          musicDrawer.classList.toggle("sigma-hidden", !musicDrawerOpen);
+          if (musicDrawerOpen) {
+            musicDrawer.innerHTML = MUSIC_TRACKS.map(
+              (t) => `
+              <button type="button" class="sigma-music-track-btn ${t.id === selectedMusicId ? "active" : ""}" data-select-music="${escapeAttr(t.id)}">
+                <span>🎵 ${escapeHtml(t.title)}</span>
+                <span>${t.id === selectedMusicId && t.id !== "none" ? "▶ Reproduciendo" : "Elegir"}</span>
+              </button>
+            `
+            ).join("");
+          }
+        }
+
+        const strip = document.getElementById("sigma-filters-strip");
+        if (strip) {
+          strip.innerHTML = CAMERA_FILTERS.map(
+            (f) => `
+            <button type="button" class="sigma-filter-card ${f.id === selectedFilterId ? "active" : ""}" data-select-filter="${escapeAttr(f.id)}">
+              <span class="sigma-filter-swatch" style="background: ${f.swatch};"></span>
+              <span>${escapeHtml(f.name)}</span>
+            </button>
+          `
+          ).join("");
+        }
+
+        if (photoBtn) photoBtn.classList.toggle("active", cameraMode === "photo");
+        if (videoBtn) videoBtn.classList.toggle("active", cameraMode === "video");
+
+        const isRecording = Boolean(mediaRecorder && mediaRecorder.state === "recording");
+        if (shutterBtn) {
+          shutterBtn.classList.toggle("recording", isRecording);
+        }
+        if (modeHint) {
+          if (cameraMode === "photo") {
+            modeHint.textContent = "Toca para tomar foto";
+          } else {
+            modeHint.textContent = isRecording ? "Grabando... toca para parar" : "Toca para grabar video";
+          }
+        }
+      }
+
       function renderDraftPreview() {
         const preview = document.getElementById("sigma-draft-preview");
-        if (!preview) return;
+        const metaEl = document.getElementById("sigma-draft-meta");
 
+        if (metaEl) {
+          const parts = [];
+          if (draftFilterName && draftFilterName !== "Normal") parts.push(`✨ Filtro: ${draftFilterName}`);
+          if (draftMusic && draftMusic !== "Sin música") parts.push(`🎵 Música: ${draftMusic}`);
+          metaEl.textContent = parts.join(" · ");
+        }
+
+        if (!preview) return;
         if (!draftMedia.length) {
           preview.innerHTML = "";
           return;
@@ -4575,7 +4892,7 @@
         preview.innerHTML = draftMedia
           .map((item) => {
             if (item.kind === "video") {
-              return `<video src="${escapeAttr(item.dataUrl)}" controls playsinline></video>`;
+              return `<video src="${escapeAttr(item.dataUrl)}" controls playsinline style="filter:${escapeAttr(item.filterCss || "none")}"></video>`;
             }
             return `<img src="${escapeAttr(item.dataUrl)}" alt="Vista previa" />`;
           })
@@ -4583,6 +4900,8 @@
       }
 
       function stopCameraStream() {
+        stopMusicPreview();
+        musicDrawerOpen = false;
         if (mediaRecorder && mediaRecorder.state !== "inactive") {
           try {
             mediaRecorder.stop();
@@ -4596,45 +4915,43 @@
           cameraStream = null;
         }
 
-        const box = document.getElementById("sigma-camera-box");
+        const studio = document.getElementById("sigma-camera-studio");
         const video = document.getElementById("sigma-camera-video");
-        const recBtn = document.getElementById("sigma-record-video-btn");
         if (video) video.srcObject = null;
-        if (box) box.classList.add("sigma-hidden");
-        if (recBtn) {
-          recBtn.textContent = "🎥 Grabar video";
-          recBtn.classList.remove("recording");
-        }
+        if (studio) studio.classList.add("sigma-hidden");
       }
 
       async function openCameraStream() {
         const msg = document.getElementById("sigma-post-msg");
-        const box = document.getElementById("sigma-camera-box");
+        const studio = document.getElementById("sigma-camera-studio");
         const video = document.getElementById("sigma-camera-video");
 
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
           if (msg) {
-            msg.textContent = "La cámara no está disponible en este navegador. Usa 'Galería' para elegir archivos.";
+            msg.textContent = "La cámara no está disponible en este navegador. Usa 'Galería'.";
             msg.className = "sigma-feedback";
           }
           return;
         }
 
         try {
-          stopCameraStream();
+          if (cameraStream) {
+            cameraStream.getTracks().forEach((track) => track.stop());
+            cameraStream = null;
+          }
           cameraStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: "user" },
+            video: { facingMode: { ideal: cameraFacingMode } },
             audio: true
           });
           if (video) {
             video.srcObject = cameraStream;
           }
-          if (box) {
-            box.classList.remove("sigma-hidden");
+          if (studio) {
+            studio.classList.remove("sigma-hidden");
           }
-          if (msg) {
-            msg.textContent = "Cámara lista. Puedes tomar una foto o grabar video.";
-            msg.className = "sigma-feedback ok";
+          syncCameraStudioUi();
+          if (selectedMusicId !== "none") {
+            playMusicPreview(selectedMusicId);
           }
         } catch (_err) {
           if (msg) {
@@ -4650,24 +4967,30 @@
         const msg = document.getElementById("sigma-post-msg");
         if (!video || !canvas || !cameraStream) return;
 
+        const filterObj = getActiveFilterObj();
+        const musicObj = getActiveMusicObj();
         const w = video.videoWidth || 640;
-        const h = video.videoHeight || 480;
+        const h = video.videoHeight || 853;
         canvas.width = w;
         canvas.height = h;
         const ctx = canvas.getContext("2d");
+        ctx.filter = filterObj.css === "none" ? "none" : filterObj.css;
         ctx.drawImage(video, 0, 0, w, h);
+        ctx.filter = "none";
 
         const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
-        draftMedia = [{ kind: "image", dataUrl }];
+        draftMedia = [{ kind: "image", dataUrl, filterName: filterObj.name, musicTitle: musicObj.id !== "none" ? musicObj.title : "" }];
+        draftFilterName = filterObj.name;
+        draftMusic = musicObj.id !== "none" ? musicObj.title : "";
+        stopCameraStream();
         renderDraftPreview();
         if (msg) {
-          msg.textContent = "Foto capturada y lista para publicar.";
+          msg.textContent = `Foto lista (${filterObj.name}${draftMusic ? ` · 🎵 ${draftMusic}` : ""}).`;
           msg.className = "sigma-feedback ok";
         }
       }
 
       function toggleVideoRecording() {
-        const recBtn = document.getElementById("sigma-record-video-btn");
         const msg = document.getElementById("sigma-post-msg");
         if (!cameraStream) return;
 
@@ -4678,18 +5001,20 @@
 
         if (typeof MediaRecorder === "undefined") {
           if (msg) {
-            msg.textContent = "Grabación de video no soportada aquí. Puedes subir un video desde 'Galería'.";
+            msg.textContent = "Grabación de video no soportada aquí. Sube un video desde 'Galería'.";
             msg.className = "sigma-feedback";
           }
           return;
         }
 
+        const filterObj = getActiveFilterObj();
+        const musicObj = getActiveMusicObj();
         recordedChunks = [];
         try {
           mediaRecorder = new MediaRecorder(cameraStream);
         } catch (_err) {
           if (msg) {
-            msg.textContent = "No se pudo iniciar la grabación de video en este dispositivo.";
+            msg.textContent = "No se pudo iniciar la grabación de video.";
             msg.className = "sigma-feedback";
           }
           return;
@@ -4706,31 +5031,30 @@
           const reader = new FileReader();
           reader.onload = () => {
             if (typeof reader.result === "string") {
-              draftMedia = [{ kind: "video", dataUrl: reader.result }];
+              draftMedia = [{
+                kind: "video",
+                dataUrl: reader.result,
+                filterCss: filterObj.css,
+                filterName: filterObj.name,
+                musicTitle: musicObj.id !== "none" ? musicObj.title : ""
+              }];
+              draftFilterName = filterObj.name;
+              draftMusic = musicObj.id !== "none" ? musicObj.title : "";
+              stopCameraStream();
               renderDraftPreview();
               if (msg) {
-                msg.textContent = "Video grabado y listo para publicar.";
+                msg.textContent = `Video listo (${filterObj.name}${draftMusic ? ` · 🎵 ${draftMusic}` : ""}).`;
                 msg.className = "sigma-feedback ok";
               }
+            } else {
+              syncCameraStudioUi();
             }
           };
           reader.readAsDataURL(blob);
-
-          if (recBtn) {
-            recBtn.textContent = "🎥 Grabar video";
-            recBtn.classList.remove("recording");
-          }
         };
 
         mediaRecorder.start();
-        if (recBtn) {
-          recBtn.textContent = "⏹ Detener grabación";
-          recBtn.classList.add("recording");
-        }
-        if (msg) {
-          msg.textContent = "Grabando video... pulsa 'Detener grabación' al terminar.";
-          msg.className = "sigma-feedback ok";
-        }
+        syncCameraStudioUi();
       }
 
       function renderFeed() {
@@ -4775,11 +5099,15 @@
             const mediaHtml = (post.media || [])
               .map((item) => {
                 if (item.kind === "video") {
-                  return `<video src="${escapeAttr(item.dataUrl)}" controls playsinline></video>`;
+                  return `<video src="${escapeAttr(item.dataUrl)}" controls playsinline style="filter:${escapeAttr(item.filterCss || "none")}"></video>`;
                 }
                 return `<img src="${escapeAttr(item.dataUrl)}" alt="Multimedia de ${escapeAttr(post.author)}" />`;
               })
               .join("");
+
+            const extraTags = [];
+            if (post.musicTitle) extraTags.push(`🎵 ${post.musicTitle}`);
+            if (post.filterName && post.filterName !== "Normal") extraTags.push(`✨ ${post.filterName}`);
 
             const commentsHtml = comments
               .map(
@@ -4902,6 +5230,7 @@
                 </div>
 
                 ${editBoxHtml}
+                ${extraTags.length ? `<div class="sigma-post-meta">${escapeHtml(extraTags.join(" · "))}</div>` : ""}
                 ${mediaHtml ? `<div class="sigma-post-media">${mediaHtml}</div>` : ""}
 
                 <div class="sigma-reactions-row" id="sigma-reactions-row-${escapeAttr(post.id)}">
@@ -4918,6 +5247,9 @@
                   </button>
                   <button type="button" class="sigma-action-btn" data-toggle-comments="${escapeAttr(post.id)}">
                     Comentar (${comments.length})
+                  </button>
+                  <button type="button" class="sigma-action-btn" data-share-post="${escapeAttr(post.id)}">
+                    ↗ Compartir
                   </button>
                 </div>
 
@@ -5186,6 +5518,9 @@
       document.querySelectorAll(".sigma-bottom-tab[data-bottom-view]").forEach((tab) => {
         tab.addEventListener("click", () => {
           const targetView = tab.getAttribute("data-bottom-view");
+          if (targetView === "messages") {
+            mobileChatOpen = false;
+          }
           if (targetView) setView(targetView);
         });
       });
@@ -5195,6 +5530,7 @@
       });
 
       document.getElementById("sigma-header-messages-btn")?.addEventListener("click", () => {
+        mobileChatOpen = false;
         setView("messages");
       });
 
@@ -5414,6 +5750,7 @@
       document.getElementById("sigma-coach-open-chat-btn")?.addEventListener("click", () => {
         const coaches = getAllCoaches();
         activeChatPeerId = coaches[0] ? coaches[0].id : "coach-1";
+        mobileChatOpen = true;
         setView("messages");
       });
 
@@ -5612,6 +5949,7 @@
         const peerId = btn.getAttribute("data-open-coach-chat");
         if (peerId) {
           activeChatPeerId = peerId;
+          mobileChatOpen = true;
           setView("messages");
         }
       });
@@ -5775,8 +6113,14 @@
         const peerId = btn.getAttribute("data-chat-peer");
         if (peerId) {
           activeChatPeerId = peerId;
+          mobileChatOpen = true;
           renderMessagesSection();
         }
+      });
+
+      document.getElementById("sigma-chat-mobile-back")?.addEventListener("click", () => {
+        mobileChatOpen = false;
+        renderMessagesSection();
       });
 
       document.getElementById("sigma-chat-form")?.addEventListener("submit", async (e) => {
@@ -5935,6 +6279,7 @@
           setView("profile");
         } else if (actionType === "chat") {
           if (peerId) activeChatPeerId = peerId;
+          mobileChatOpen = true;
           setView("messages");
         } else if (actionType === "routines") {
           setView("routines");
@@ -5943,6 +6288,7 @@
         }
       });
 
+      /* --- EVENTOS DE CÁMARA, FILTROS Y MÚSICA --- */
       document.getElementById("sigma-open-camera-btn")?.addEventListener("click", () => {
         openCameraStream();
       });
@@ -5951,12 +6297,52 @@
         stopCameraStream();
       });
 
-      document.getElementById("sigma-take-photo-btn")?.addEventListener("click", () => {
-        takePhotoFromCamera();
+      document.getElementById("sigma-switch-camera-btn")?.addEventListener("click", () => {
+        cameraFacingMode = cameraFacingMode === "user" ? "environment" : "user";
+        openCameraStream();
       });
 
-      document.getElementById("sigma-record-video-btn")?.addEventListener("click", () => {
-        toggleVideoRecording();
+      document.getElementById("sigma-cam-music-toggle")?.addEventListener("click", () => {
+        musicDrawerOpen = !musicDrawerOpen;
+        syncCameraStudioUi();
+      });
+
+      document.getElementById("sigma-cam-music-drawer")?.addEventListener("click", (e) => {
+        const trackBtn = e.target.closest("[data-select-music]");
+        if (!trackBtn) return;
+        selectedMusicId = trackBtn.getAttribute("data-select-music") || "none";
+        musicDrawerOpen = false;
+        syncCameraStudioUi();
+        if (selectedMusicId === "none") {
+          stopMusicPreview();
+        } else {
+          playMusicPreview(selectedMusicId);
+        }
+      });
+
+      document.getElementById("sigma-filters-strip")?.addEventListener("click", (e) => {
+        const filterBtn = e.target.closest("[data-select-filter]");
+        if (!filterBtn) return;
+        selectedFilterId = filterBtn.getAttribute("data-select-filter") || "normal";
+        syncCameraStudioUi();
+      });
+
+      document.getElementById("sigma-mode-photo-btn")?.addEventListener("click", () => {
+        cameraMode = "photo";
+        syncCameraStudioUi();
+      });
+
+      document.getElementById("sigma-mode-video-btn")?.addEventListener("click", () => {
+        cameraMode = "video";
+        syncCameraStudioUi();
+      });
+
+      document.getElementById("sigma-shutter-btn")?.addEventListener("click", () => {
+        if (cameraMode === "photo") {
+          takePhotoFromCamera();
+        } else {
+          toggleVideoRecording();
+        }
       });
 
       document.getElementById("sigma-open-gallery-btn")?.addEventListener("click", () => {
@@ -5995,6 +6381,8 @@
 
       document.getElementById("sigma-clear-media")?.addEventListener("click", () => {
         draftMedia = [];
+        draftMusic = null;
+        draftFilterName = "";
         renderDraftPreview();
         const msg = document.getElementById("sigma-post-msg");
         if (msg) {
@@ -6035,6 +6423,8 @@
           verified: isVerif,
           verificationCategory: isVerif ? cleanVerifCat : "",
           text,
+          musicTitle: draftMusic || "",
+          filterName: draftFilterName || "",
           media: [...draftMedia],
           createdAt: "Ahora",
           reactions: { like: 0, love: 0, care: 0, haha: 0, wow: 0, sad: 0, angry: 0 },
@@ -6048,6 +6438,8 @@
 
         if (textEl) textEl.value = "";
         draftMedia = [];
+        draftMusic = null;
+        draftFilterName = "";
         renderDraftPreview();
         if (msgEl) {
           msgEl.textContent = "Publicado en el muro.";
@@ -6060,7 +6452,38 @@
         }
       });
 
-      document.getElementById("sigma-feed-list")?.addEventListener("click", (e) => {
+      document.getElementById("sigma-feed-list")?.addEventListener("click", async (e) => {
+        const shareBtn = e.target.closest("[data-share-post]");
+        if (shareBtn) {
+          const postId = shareBtn.getAttribute("data-share-post");
+          const post = getPosts().find((p) => p.id === postId);
+          const shareUrl = `${window.location.href.split("#")[0]}#post-${postId}`;
+          const shareText = post
+            ? `${post.author || "Sigma Fitness"}: ${(post.text || "Publicación en Sigma Fitness").slice(0, 140)}`
+            : "Publicación en Sigma Fitness";
+          const msgEl = document.getElementById("sigma-post-msg");
+
+          if (navigator.share) {
+            try {
+              await navigator.share({ title: "Sigma Fitness", text: shareText, url: shareUrl });
+              if (msgEl) {
+                msgEl.textContent = "Publicación compartida.";
+                msgEl.className = "sigma-feedback ok";
+              }
+              return;
+            } catch (_err) {}
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).catch(() => {});
+          }
+          if (msgEl) {
+            msgEl.textContent = "Enlace copiado listo para compartir.";
+            msgEl.className = "sigma-feedback ok";
+          }
+          return;
+        }
+
         const menuToggleBtn = e.target.closest("[data-toggle-menu]");
         if (menuToggleBtn) {
           e.stopPropagation();
