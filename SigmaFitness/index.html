@@ -1,78 +1,96 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0b0d" />
-  <title>Sigma Fitness</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090c" />
+  <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
+  <title>Sigma Fitness — Comunidad, Fuerza y Entrenamiento</title>
   <style>
     :root {
-      --bg-app: #09090b;
-      --bg-card: rgba(20, 20, 24, 0.88);
-      --bg-card-solid: #141418;
-      --bg-elevated: #1b1b20;
-      --bg-input: #111115;
-      --surface-2: #222229;
-      --surface-3: #2b2b34;
-      --text-primary: #f4f4f6;
-      --text-secondary: #a1a1aa;
+      --font-display: "Barlow Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+
+      --bg-app: #08080b;
+      --bg-gradient:
+        radial-gradient(circle at 12% 0%, rgba(225, 29, 72, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(245, 158, 11, 0.08), transparent 38%),
+        linear-gradient(180deg, #09090d 0%, #07070a 100%);
+      --bg-elevated: #111116;
+      --bg-card: rgba(18, 18, 24, 0.92);
+      --bg-card-solid: #121218;
+      --bg-input: #17171f;
+      --surface-2: rgba(255, 255, 255, 0.04);
+      --surface-3: rgba(255, 255, 255, 0.08);
+      --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #a1a1b0;
+      --text-muted: #717182;
+
       --accent: #e11d48;
       --accent-hover: #be123c;
-      --accent-soft: rgba(225, 29, 72, 0.16);
-      --accent-border: rgba(225, 29, 72, 0.34);
-      --accent-glow: rgba(225, 29, 72, 0.28);
-      --gold: #fbbf24;
-      --gold-soft: rgba(251, 191, 36, 0.14);
-      --gold-border: rgba(251, 191, 36, 0.32);
+      --accent-glow: rgba(225, 29, 72, 0.32);
+      --accent-soft: rgba(225, 29, 72, 0.14);
+      --accent-border: rgba(225, 29, 72, 0.35);
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --gold-border: rgba(245, 158, 11, 0.34);
+
       --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-strong: rgba(255, 255, 255, 0.14);
       --danger: #f87171;
       --success: #34d399;
+
+      --shadow: 0 20px 46px rgba(0, 0, 0, 0.55);
+      --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.38);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.25);
+
       --radius-xl: 24px;
       --radius-lg: 20px;
       --radius-md: 15px;
       --radius-sm: 11px;
-      --shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
-      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.42);
-      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.28);
-      --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      --font-display: "Barlow Condensed", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body.sigma-theme-light {
-      --bg-app: #f4f4f7;
-      --bg-card: rgba(255, 255, 255, 0.92);
+      --bg-app: #f1f3f8;
+      --bg-gradient:
+        radial-gradient(circle at 12% 0%, rgba(225, 29, 72, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(245, 158, 11, 0.07), transparent 38%),
+        linear-gradient(180deg, #f5f6fa 0%, #eceff5 100%);
+      --bg-elevated: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.94);
       --bg-card-solid: #ffffff;
-      --bg-elevated: #f8f8fb;
-      --bg-input: #f1f1f5;
-      --surface-2: #ececf2;
-      --surface-3: #e2e2ea;
-      --text-primary: #111115;
-      --text-secondary: #52525b;
+      --bg-input: #eef1f6;
+      --surface-2: rgba(15, 23, 42, 0.04);
+      --surface-3: rgba(15, 23, 42, 0.08);
+      --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
       --accent: #e11d48;
       --accent-hover: #be123c;
-      --accent-soft: rgba(225, 29, 72, 0.11);
-      --accent-border: rgba(225, 29, 72, 0.28);
       --accent-glow: rgba(225, 29, 72, 0.22);
-      --gold: #b45309;
-      --gold-soft: rgba(245, 158, 11, 0.14);
-      --gold-border: rgba(217, 119, 6, 0.32);
-      --border: rgba(15, 23, 42, 0.1);
-      --border-strong: rgba(15, 23, 42, 0.18);
+      --accent-soft: rgba(225, 29, 72, 0.1);
+      --accent-border: rgba(225, 29, 72, 0.3);
+
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.15);
       --danger: #dc2626;
       --success: #059669;
-      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
-      --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.07);
-      --shadow-sm: 0 3px 10px rgba(15, 23, 42, 0.05);
-      --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+      --shadow: 0 18px 38px rgba(15, 23, 42, 0.09);
+      --shadow-md: 0 8px 22px rgba(15, 23, 42, 0.06);
+      --shadow-sm: 0 3px 10px rgba(15, 23, 42, 0.04);
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -80,32 +98,30 @@
 
     html {
       overflow-x: clip;
+      scroll-behavior: smooth;
     }
 
     body {
       font-family: var(--font-sans);
       background-color: var(--bg-app);
-      background-image:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(225, 29, 72, 0.14), transparent 70%),
-        radial-gradient(ellipse 55% 35% at 88% 12%, rgba(251, 191, 36, 0.06), transparent 65%);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
       color: var(--text-primary);
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      padding-bottom: 5.6rem;
       overflow-x: clip;
-      padding-bottom: 84px;
+      max-width: 100vw;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      transition: background-color 0.22s ease, color 0.22s ease;
-    }
-
-    body.sigma-theme-light {
-      background-image:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(225, 29, 72, 0.08), transparent 70%);
     }
 
     .lucide-ico {
       width: 18px;
       height: 18px;
-      stroke-width: 1.85;
+      stroke-width: 1.9;
       flex-shrink: 0;
     }
 
@@ -123,27 +139,53 @@
       flex-shrink: 0;
     }
 
+    ::selection {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--surface-3);
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
     .sigma-hidden {
       display: none !important;
     }
 
+    /* Barra superior */
     .sigma-header {
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 30;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.65rem;
       padding: 0.72rem 1.25rem;
-      background: rgba(11, 11, 14, 0.78);
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      background: rgba(14, 14, 18, 0.85);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
       border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      max-width: 100%;
     }
 
     body.sigma-theme-light .sigma-header {
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.86);
     }
 
     .sigma-header-left {
@@ -151,39 +193,45 @@
       align-items: center;
       gap: 0.9rem;
       min-width: 0;
+      flex: 1 1 auto;
     }
 
     .sigma-brand {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 0.42rem;
+      gap: 0.45rem;
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: 1.42rem;
+      font-size: 1.48rem;
       letter-spacing: 0.03em;
       text-transform: uppercase;
       line-height: 1;
-      white-space: nowrap;
       flex-shrink: 0;
     }
 
     .sigma-brand-badge {
       font-family: var(--font-sans);
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       font-weight: 800;
+      text-transform: uppercase;
       letter-spacing: 0.08em;
-      padding: 0.18rem 0.45rem;
-      border-radius: 6px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      padding: 0.22rem 0.5rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), #f43f5e);
       color: #ffffff;
-      box-shadow: 0 4px 12px var(--accent-glow);
     }
 
     .sigma-nav-chips {
       display: flex;
       align-items: center;
-      gap: 0.35rem;
-      flex-wrap: wrap;
+      gap: 0.36rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 1px;
+    }
+
+    .sigma-nav-chips::-webkit-scrollbar {
+      display: none;
     }
 
     .sigma-nav-chip {
@@ -191,63 +239,68 @@
       background: var(--surface-2);
       color: var(--text-secondary);
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
-      padding: 0.34rem 0.72rem;
+      letter-spacing: 0.01em;
+      padding: 0.38rem 0.78rem;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
     }
 
     .sigma-nav-chip:hover {
       background: var(--surface-3);
       color: var(--text-primary);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
     }
 
     .sigma-nav-chip.active {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 16px var(--accent-glow);
     }
 
     .sigma-header-actions {
       display: flex;
       align-items: center;
-      gap: 0.48rem;
+      gap: 0.42rem;
       flex-shrink: 0;
     }
 
     .sigma-header-user {
       font-size: 0.82rem;
-      color: var(--text-secondary);
       font-weight: 600;
-      max-width: 175px;
+      color: var(--text-secondary);
+      max-width: 155px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
     }
 
     .sigma-icon-btn,
     .sigma-avatar-btn,
     .sigma-kebab-btn {
-      width: 37px;
-      height: 37px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       border: 1px solid var(--border);
-      background: var(--bg-elevated);
+      background: var(--surface-2);
       color: var(--text-primary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 800;
-      box-shadow: var(--inner-highlight);
       transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
       padding: 0;
-      flex-shrink: 0;
       overflow: hidden;
+      flex-shrink: 0;
     }
 
     .sigma-icon-btn:hover,
@@ -276,38 +329,39 @@
     .sigma-kebab-wrap {
       position: relative;
       display: inline-flex;
+      align-items: center;
     }
 
     .sigma-kebab-menu {
       position: absolute;
-      top: calc(100% + 6px);
+      top: calc(100% + 0.45rem);
       right: 0;
-      min-width: 215px;
+      min-width: 224px;
       background: var(--bg-card-solid);
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      box-shadow: var(--shadow);
-      padding: 0.35rem;
+      box-shadow: var(--shadow), var(--inner-highlight);
+      padding: 0.38rem;
+      z-index: 60;
       display: none;
       flex-direction: column;
-      gap: 0.15rem;
-      z-index: 60;
+      gap: 0.16rem;
       animation: sigmaPopIn 0.15s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .sigma-kebab-menu.open {
-      display: flex;
     }
 
     @keyframes sigmaPopIn {
       from {
         opacity: 0;
-        transform: translateY(-4px) scale(0.98);
+        transform: translateY(-6px) scale(0.98);
       }
       to {
         opacity: 1;
         transform: translateY(0) scale(1);
       }
+    }
+
+    .sigma-kebab-menu.open {
+      display: flex;
     }
 
     .sigma-kebab-item {
@@ -316,25 +370,25 @@
       background: transparent;
       color: var(--text-primary);
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      padding: 0.56rem 0.72rem;
+      padding: 0.6rem 0.72rem;
       border-radius: 10px;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 0.52rem;
+      gap: 0.55rem;
       text-align: left;
-      transition: background 0.14s ease, color 0.14s ease;
+      transition: background 0.14s ease, color 0.14s ease, transform 0.12s ease;
     }
 
     .sigma-kebab-item:hover {
       background: var(--surface-2);
+      transform: translateX(2px);
     }
 
     .sigma-kebab-item.pro-option {
       color: var(--gold);
-      font-weight: 700;
     }
 
     .sigma-kebab-item.pro-option:hover {
@@ -342,7 +396,7 @@
     }
 
     .sigma-kebab-item.saved {
-      color: var(--success);
+      color: var(--gold);
     }
 
     .sigma-kebab-item.danger {
@@ -356,74 +410,16 @@
     .sigma-kebab-divider {
       height: 1px;
       background: var(--border);
-      margin: 0.25rem 0.35rem;
+      margin: 0.24rem 0.35rem;
     }
 
-    .sigma-bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 45;
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      background: rgba(12, 12, 16, 0.84);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      border-top: 1px solid var(--border);
-      padding: 0.34rem 0.25rem calc(0.42rem + env(safe-area-inset-bottom));
-    }
-
-    body.sigma-theme-light .sigma-bottom-nav {
-      background: rgba(255, 255, 255, 0.88);
-    }
-
-    .sigma-bottom-tab {
-      position: relative;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.69rem;
-      font-weight: 700;
-      padding: 0.36rem 0.15rem;
-      border-radius: 12px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.22rem;
-      min-width: 0;
-      transition: color 0.15s ease, transform 0.14s ease;
-    }
-
-    .sigma-bottom-tab span {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      max-width: 100%;
-    }
-
-    .sigma-bottom-tab.active {
-      color: var(--accent);
-    }
-
-    .sigma-bottom-tab.active::before {
-      content: "";
-      position: absolute;
-      top: -0.34rem;
-      width: 24px;
-      height: 3px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent), #fb7185);
-      box-shadow: 0 2px 10px var(--accent-glow);
-    }
-
+    /* Contenedor y tarjetas con bordes sutiles */
     .sigma-main {
+      flex: 1;
+      width: 100%;
       max-width: 780px;
       margin: 0 auto;
-      padding: 1.15rem 1rem 1.75rem;
+      padding: 1.25rem 1rem 2rem;
       min-width: 0;
     }
 
@@ -431,56 +427,57 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 1.15rem 1.2rem;
+      padding: 1.15rem;
       box-shadow: var(--shadow-md), var(--inner-highlight);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       min-width: 0;
       max-width: 100%;
+      backdrop-filter: blur(10px);
     }
 
+    /* Compositor colapsable y jerarquía de botones */
     .sigma-composer-trigger {
       width: 100%;
       border: 1px solid var(--border);
-      background: var(--bg-elevated);
+      background: var(--surface-2);
       color: var(--text-primary);
       border-radius: 999px;
-      padding: 0.45rem 0.9rem 0.45rem 0.48rem;
+      padding: 0.52rem 0.85rem 0.52rem 0.52rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.65rem;
+      gap: 0.7rem;
       cursor: pointer;
       font-family: inherit;
-      box-shadow: var(--inner-highlight);
-      transition: background 0.16s ease, border-color 0.16s ease;
+      text-align: left;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .sigma-composer-trigger:hover {
-      background: var(--surface-2);
+      background: var(--surface-3);
       border-color: var(--border-strong);
     }
 
     .sigma-composer-trigger-left {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.68rem;
       min-width: 0;
+      flex: 1;
     }
 
     .sigma-composer-avatar {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), #f59e0b);
+      background: linear-gradient(135deg, var(--accent), var(--gold));
       color: #ffffff;
-      font-size: 0.86rem;
       font-weight: 800;
+      font-size: 0.88rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
       overflow: hidden;
+      flex-shrink: 0;
     }
 
     .sigma-composer-avatar img {
@@ -502,8 +499,8 @@
     .sigma-composer-trigger-icons {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      color: var(--text-secondary);
+      gap: 0.35rem;
+      color: var(--text-muted);
       flex-shrink: 0;
     }
 
@@ -513,24 +510,23 @@
       border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
-      animation: sigmaPopIn 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+      gap: 0.65rem;
+      animation: sigmaPopIn 0.15s ease;
     }
 
     .sigma-composer-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.6rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
-      padding-top: 0.15rem;
+      margin-top: 0.25rem;
     }
 
     .sigma-subtle-media-group {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      flex-wrap: wrap;
+      gap: 0.3rem;
     }
 
     .sigma-subtle-media-btn {
@@ -540,13 +536,13 @@
       font-family: inherit;
       font-size: 0.8rem;
       font-weight: 600;
-      padding: 0.4rem 0.62rem;
-      border-radius: 999px;
+      padding: 0.45rem 0.62rem;
+      border-radius: var(--radius-sm);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
     }
 
     .sigma-subtle-media-btn:hover {
@@ -556,41 +552,42 @@
     }
 
     .sigma-remove-media-btn {
-      border: 1px solid rgba(248, 113, 113, 0.28);
-      background: rgba(248, 113, 113, 0.1);
-      color: var(--danger);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-secondary);
       font-family: inherit;
       font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.38rem 0.64rem;
-      border-radius: 999px;
+      font-weight: 600;
+      padding: 0.44rem 0.68rem;
+      border-radius: var(--radius-sm);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
-      transition: background 0.15s ease;
+      transition: background 0.14s ease, color 0.14s ease;
     }
 
     .sigma-remove-media-btn:hover {
-      background: rgba(248, 113, 113, 0.18);
+      background: rgba(248, 113, 113, 0.12);
+      color: var(--danger);
     }
 
     .sigma-btn-publish {
       border: none;
-      border-radius: 999px;
-      padding: 0.54rem 1.25rem;
+      border-radius: var(--radius-sm);
+      padding: 0.62rem 1.2rem;
       background: linear-gradient(135deg, var(--accent), var(--accent-hover));
       color: #ffffff;
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.38rem;
-      box-shadow: 0 6px 18px var(--accent-glow), var(--inner-highlight);
-      transition: filter 0.16s ease, transform 0.13s ease;
+      gap: 0.4rem;
+      box-shadow: 0 6px 18px var(--accent-glow);
+      transition: filter 0.15s ease, transform 0.12s ease;
     }
 
     .sigma-btn-publish:hover {
@@ -598,6 +595,73 @@
       transform: translateY(-1px);
     }
 
+    /* Barra de navegación inferior con Glassmorphism e indicador superior */
+    .sigma-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      background: rgba(18, 18, 22, 0.85);
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      border-top: 1px solid var(--border);
+      padding: 0 0.25rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    body.sigma-theme-light .sigma-bottom-nav {
+      background: rgba(255, 255, 255, 0.86);
+    }
+
+    .sigma-bottom-tab {
+      position: relative;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 0.5rem 0.2rem 0.34rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.22rem;
+      transition: color 0.16s ease, transform 0.12s ease;
+    }
+
+    .sigma-bottom-tab::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24%;
+      right: 24%;
+      height: 2.5px;
+      border-radius: 0 0 999px 999px;
+      background: transparent;
+      transition: background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .sigma-bottom-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .sigma-bottom-tab.active {
+      color: var(--accent);
+      background: transparent;
+    }
+
+    .sigma-bottom-tab.active::before {
+      background: var(--accent);
+      box-shadow: 0 2px 10px var(--accent-glow);
+    }
+  </style>
+</head>
+<style>
     .sigma-auth-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -884,6 +948,7 @@
       object-fit: cover;
     }
 
+    /* Estudio de cámara y grabación de video */
     .sigma-camera-studio {
       position: fixed;
       inset: 0;
@@ -1166,6 +1231,7 @@
       50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0.14); }
     }
 
+    /* Buscador */
     .sigma-search-panel {
       display: none;
       flex-direction: column;
@@ -1279,6 +1345,7 @@
       white-space: nowrap;
     }
 
+    /* Muro */
     .sigma-feed-heading {
       font-family: var(--font-display);
       font-size: 1.42rem;
@@ -1390,13 +1457,12 @@
       gap: 0.25rem;
     }
 
-    /* Botones del muro limpios y sin cortes */
     .sigma-post-actions {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.35rem;
+      gap: 0.42rem;
       border-top: 1px solid var(--border);
-      padding-top: 0.7rem;
+      padding-top: 0.68rem;
       width: 100%;
     }
 
@@ -1407,19 +1473,24 @@
       background: var(--surface-2);
       color: var(--text-secondary);
       font-family: inherit;
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      padding: 0.5rem 0.25rem;
+      padding: 0.54rem 0.36rem;
       border-radius: var(--radius-sm);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.24rem;
+      gap: 0.32rem;
       white-space: nowrap;
+      line-height: 1.1;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sigma-action-btn .sigma-action-label {
       overflow: hidden;
       text-overflow: ellipsis;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
     }
 
     .sigma-action-btn:hover {
@@ -1519,6 +1590,7 @@
       font-size: 0.84rem;
     }
 
+    /* Perfil, Chat, Configuración y Planes */
     .sigma-profile-hero {
       display: flex;
       flex-direction: column;
@@ -2160,16 +2232,6 @@
         margin: 0.75rem auto;
       }
 
-      .sigma-post-actions {
-        gap: 0.28rem;
-      }
-
-      .sigma-action-btn {
-        font-size: 0.7rem;
-        padding: 0.5rem 0.2rem;
-        gap: 0.2rem;
-      }
-
       .sigma-messages-layout {
         grid-template-columns: minmax(0, 1fr);
         min-height: 340px;
@@ -2197,8 +2259,7 @@
       }
     }
   </style>
-</head>
-<body>
+  <body>
   <header class="sigma-header">
     <div class="sigma-header-left">
       <div class="sigma-brand">
@@ -2255,7 +2316,7 @@
         <div class="sigma-kebab-menu" id="sigma-main-kebab-menu">
           <button type="button" class="sigma-kebab-item pro-option sigma-hidden" id="sigma-menu-founder-btn" data-founder-only-nav="true">
             <i data-lucide="shield" class="lucide-ico-sm"></i>
-            <span>Fundador y Moderación</span>
+            <span>Panel del Fundador</span>
           </button>
           <button type="button" class="sigma-kebab-item pro-option" id="sigma-menu-pro-btn">
             <i data-lucide="crown" class="lucide-ico-sm"></i>
@@ -2280,6 +2341,7 @@
   </header>
 
   <main class="sigma-main">
+    <!-- Pantalla de acceso -->
     <section id="sigma-login-screen" class="sigma-auth-card">
       <h1 class="sigma-auth-title">Bienvenido a Sigma Fitness</h1>
       <p class="sigma-auth-subtitle">
@@ -2376,6 +2438,7 @@
       <div id="sigma-auth-msg" class="sigma-feedback" role="status" aria-live="polite"></div>
     </section>
 
+    <!-- Estudio de Cámara y Grabación de Video -->
     <div id="sigma-camera-studio" class="sigma-camera-studio sigma-hidden" role="dialog" aria-label="Estudio de cámara">
       <div class="sigma-cam-topbar">
         <button type="button" id="sigma-close-camera-btn" class="sigma-cam-round-btn" title="Cerrar cámara" aria-label="Cerrar cámara">
@@ -2451,9 +2514,11 @@
       <canvas id="sigma-camera-canvas" class="sigma-hidden"></canvas>
     </div>
 
+    <!-- Pantalla principal de la comunidad -->
     <section id="sigma-social-screen" class="sigma-social-shell sigma-hidden">
       <div id="sigma-active-sanction-banner" class="sigma-ban-notice sigma-hidden"></div>
 
+      <!-- Buscador desplegable -->
       <div id="sigma-search-panel" class="sigma-card sigma-search-panel" aria-label="Buscador de Sigma Fitness">
         <div class="sigma-search-top">
           <input id="sigma-search-input" type="search" placeholder="Buscar personas, entrenadores, grupos o rutinas..." />
@@ -2473,7 +2538,9 @@
         <div id="sigma-search-results" class="sigma-post-list"></div>
       </div>
 
+      <!-- Vista principal: Muro -->
       <div id="sigma-feed-view" style="display: flex; flex-direction: column; gap: 1rem; min-width: 0; max-width: 100%;">
+        <!-- Compositor colapsable -->
         <div class="sigma-card">
           <button type="button" id="sigma-composer-toggle" class="sigma-composer-trigger" aria-expanded="false">
             <span class="sigma-composer-trigger-left">
@@ -2527,6 +2594,7 @@
         </div>
       </div>
 
+      <!-- Vista de Perfil -->
       <div id="sigma-profile-section" class="sigma-card sigma-hidden">
         <div class="sigma-profile-hero">
           <div class="sigma-profile-topbar">
@@ -2623,6 +2691,7 @@
         </div>
       </div>
 
+      <!-- Vista de Mensajes Cifrados -->
       <div id="sigma-messages-section" class="sigma-card sigma-hidden">
         <div class="sigma-section-top">
           <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; min-width: 0;">
@@ -2654,6 +2723,7 @@
         </div>
       </div>
 
+      <!-- Vista de Configuración -->
       <div id="sigma-settings-section" class="sigma-card sigma-hidden">
         <div class="sigma-section-top">
           <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
@@ -2725,7 +2795,7 @@
             </div>
             <div class="sigma-field" style="margin-bottom: 0;">
               <label for="sigma-verif-reason">Motivo o enlace de respaldo</label>
-              <textarea id="sigma-verif-reason" placeholder="Ej.: Entrenador en Sigma Fitness..."></textarea>
+              <textarea id="sigma-verif-reason" placeholder="Ej.: Entrenador personal y creador de rutinas en Sigma Fitness..."></textarea>
             </div>
             <div class="sigma-btn-row" style="margin-top: 0.1rem;">
               <button type="submit" id="sigma-verif-submit-btn" class="sigma-btn">Enviar solicitud</button>
@@ -2739,6 +2809,7 @@
         <div id="sigma-settings-msg" class="sigma-feedback ok" role="status" aria-live="polite"></div>
       </div>
 
+      <!-- Vista de Reportes y Comentarios -->
       <div id="sigma-report-section" class="sigma-card sigma-hidden">
         <div class="sigma-section-top">
           <div>
@@ -2776,6 +2847,7 @@
         <div id="sigma-report-msg" class="sigma-feedback" role="status" aria-live="polite"></div>
       </div>
 
+      <!-- Vista de Planes SF Pro -->
       <div id="sigma-pro-plans-section" class="sigma-card sigma-hidden">
         <div class="sigma-section-top">
           <div>
@@ -2801,9 +2873,11 @@
         </div>
 
         <div id="sigma-plan-detail-card"></div>
+
         <div id="sigma-pro-msg" class="sigma-feedback ok" role="status" aria-live="polite"></div>
       </div>
 
+      <!-- Vista SF Pro: Dietas Personalizadas -->
       <div id="sigma-diets-section" class="sigma-card sigma-hidden">
         <div class="sigma-section-top">
           <div>
@@ -2860,6 +2934,7 @@
         <div id="sigma-diet-result"></div>
       </div>
 
+      <!-- Vista SF Pro: Cámara IA de Comidas -->
       <div id="sigma-ai-camera-section" class="sigma-card sigma-hidden">
         <div class="sigma-section-top">
           <div>
@@ -2917,6 +2992,7 @@
         </div>
       </div>
 
+      <!-- Vista de Rutinas -->
       <div id="sigma-routines-section" class="sigma-card sigma-hidden">
         <div class="sigma-section-top">
           <div>
@@ -2939,6 +3015,7 @@
         <div id="sigma-routines-grid" class="sigma-feature-grid"></div>
       </div>
 
+      <!-- Vista de Métodos -->
       <div id="sigma-methods-section" class="sigma-card sigma-hidden">
         <div class="sigma-section-top">
           <div>
@@ -2954,6 +3031,7 @@
         <div id="sigma-methods-grid" class="sigma-feature-grid"></div>
       </div>
 
+      <!-- Vista de Coaches -->
       <div id="sigma-coaches-section" class="sigma-card sigma-hidden">
         <div class="sigma-section-top">
           <div>
@@ -2992,7 +3070,7 @@
         <div id="sigma-founder-add-coach-panel" class="sigma-verif-card sigma-hidden" style="margin-top: 0; margin-bottom: 0.95rem;" data-founder-only-panel="true">
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
             <div>
-              <div style="font-weight: 700; font-size: 0.94rem;">Agregar coach manualmente (Exclusivo Fundador)</div>
+              <div style="font-weight: 700; font-size: 0.94rem;">Agregar coach manualmente (Fundador)</div>
               <div class="sigma-post-meta">Incorpora nuevos entrenadores al directorio de Sigma Fitness</div>
             </div>
             <span class="sigma-founder-badge">Solo Fundador</span>
@@ -3032,11 +3110,12 @@
         <div id="sigma-coaches-grid" class="sigma-feature-grid"></div>
       </div>
 
+      <!-- Vista exclusiva del Fundador: Moderación y Sanciones -->
       <div id="sigma-founder-section" class="sigma-card sigma-hidden" data-founder-only-panel="true">
         <div class="sigma-section-top">
           <div>
-            <h2 class="sigma-section-title">Fundador y Moderación</h2>
-            <p class="sigma-post-meta">Control exclusivo: banea temporal o permanentemente y decide si dejar o quitar publicaciones</p>
+            <h2 class="sigma-section-title">Panel del Fundador · Moderación</h2>
+            <p class="sigma-post-meta">Aplica baneos temporales o permanentes y modera publicaciones de la comunidad</p>
           </div>
           <button type="button" class="sigma-back-btn" data-back-feed="true">
             <i data-lucide="arrow-left" class="lucide-ico-sm"></i>
@@ -3047,20 +3126,20 @@
         <div class="sigma-verif-card" style="margin-top: 0; margin-bottom: 1rem;">
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
             <div>
-              <div style="font-weight: 700; font-size: 0.94rem;">Banear usuario (Temporal o Permanente)</div>
-              <div class="sigma-post-meta">Aplica suspensión por días o permanente por correo o nombre</div>
+              <div style="font-weight: 700; font-size: 0.94rem;">Banear o suspender usuario</div>
+              <div class="sigma-post-meta">Bloquea el acceso por correo o nombre de usuario de forma temporal o permanente</div>
             </div>
-            <span class="sigma-founder-badge">Solo Fundador</span>
+            <span class="sigma-founder-badge">Control Fundador</span>
           </div>
 
           <form id="sigma-founder-ban-form" style="display: flex; flex-direction: column; gap: 0.65rem;">
             <div class="sigma-field" style="margin-bottom: 0;">
-              <label for="sigma-ban-target-email">Correo o nombre de la persona</label>
-              <input id="sigma-ban-target-email" type="text" placeholder="persona@correo.com o nombre" required />
+              <label for="sigma-ban-target-email">Correo o nombre del usuario</label>
+              <input id="sigma-ban-target-email" type="text" placeholder="usuario@correo.com o nombre" required />
             </div>
             <div class="sigma-feature-grid" style="margin-top: 0;">
               <div class="sigma-field" style="margin-bottom: 0;">
-                <label for="sigma-ban-type">Tipo de baneo</label>
+                <label for="sigma-ban-type">Tipo de sanción</label>
                 <select id="sigma-ban-type">
                   <option value="temporary" selected>Temporal (días)</option>
                   <option value="permanent">Permanente</option>
@@ -3072,18 +3151,18 @@
               </div>
             </div>
             <div class="sigma-field" style="margin-bottom: 0;">
-              <label for="sigma-ban-reason">Motivo del baneo</label>
-              <input id="sigma-ban-reason" type="text" placeholder="Ej.: Falta a las normas de la comunidad" required />
+              <label for="sigma-ban-reason">Motivo de la sanción</label>
+              <input id="sigma-ban-reason" type="text" placeholder="Ej.: Incumplimiento de normas de la comunidad" required />
             </div>
             <div class="sigma-btn-row" style="margin-top: 0.1rem;">
-              <button type="submit" class="sigma-btn">Aplicar baneo</button>
+              <button type="submit" class="sigma-btn">Aplicar sanción</button>
             </div>
           </form>
           <div id="sigma-founder-ban-msg" class="sigma-feedback" role="status" aria-live="polite" style="margin-top: 0;"></div>
 
           <div style="margin-top: 0.4rem;">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
-              <span style="font-weight: 700; font-size: 0.88rem;">Personas baneadas actualmente</span>
+              <span style="font-weight: 700; font-size: 0.88rem;">Sanciones activas</span>
               <span id="sigma-banned-users-count" class="sigma-badge">0 activos</span>
             </div>
             <div id="sigma-banned-users-list" class="sigma-mod-list"></div>
@@ -3094,7 +3173,7 @@
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
             <div>
               <div style="font-weight: 700; font-size: 0.94rem;">Moderación de publicaciones</div>
-              <div class="sigma-post-meta">Deja una publicación visible en el muro, quítala del muro o elimínala</div>
+              <div class="sigma-post-meta">Oculta o elimina publicaciones del muro</div>
             </div>
             <span id="sigma-mod-posts-count" class="sigma-badge">0 publicaciones</span>
           </div>
@@ -3126,7 +3205,6 @@
       <span>Perfil</span>
     </button>
   </nav>
-
   <script>
     (function () {
       const DB_KEY = "sigma_fitness_users_v1";
@@ -3172,8 +3250,15 @@
       ];
 
       const MUSIC_GENRES = [
-        "Todos", "Phonk", "Trap", "EDM / House", "Hip-Hop",
-        "Urbano / Reggaetón", "Rock / Metal", "Latín / Salsa", "Lo-Fi"
+        "Todos",
+        "Phonk",
+        "Trap",
+        "EDM / House",
+        "Hip-Hop",
+        "Urbano / Reggaetón",
+        "Rock / Metal",
+        "Latín / Salsa",
+        "Lo-Fi"
       ];
 
       const BASE_MUSIC_SEEDS = [
@@ -3560,10 +3645,10 @@
         if (!ban) return "";
         const reasonText = ban.reason ? ` Motivo: ${ban.reason}.` : "";
         if (ban.type === "permanent") {
-          return `Cuenta baneada permanentemente por el Fundador.${reasonText}`;
+          return `Cuenta suspendida de forma permanente por el Fundador.${reasonText}`;
         }
         const untilDate = ban.expiresAt ? new Date(ban.expiresAt).toLocaleString() : "tiempo temporal";
-        return `Cuenta baneada temporalmente hasta ${untilDate}.${reasonText}`;
+        return `Cuenta suspendida temporalmente hasta ${untilDate}.${reasonText}`;
       }
 
       function getSettings() {
@@ -3839,7 +3924,11 @@
 
       function isCurrentUserFounder() {
         const session = getSession();
-        return Boolean(session && isFounderEmail(session.email));
+        const prof = getProfile();
+        return Boolean(
+          (session && isFounderEmail(session.email)) ||
+          (prof && (prof.isFounder || normalizeEmail(prof.email) === FOUNDER_EMAIL))
+        );
       }
 
       function syncRoleBasedUi() {
@@ -4002,10 +4091,6 @@
             prof.username = "@juan_rodriguez";
           }
           saveProfile(prof);
-        } else {
-          prof.isFounder = false;
-          if (prof.email === FOUNDER_EMAIL) delete prof.email;
-          saveProfile(prof);
         }
 
         loginScreen.classList.add("sigma-hidden");
@@ -4017,7 +4102,7 @@
         mainKebabWrap.classList.remove("sigma-hidden");
         bottomNavEl.classList.remove("sigma-hidden");
 
-        const displayName = (userObj && userObj.name) || (prof && prof.name) || (userObj && userObj.email) || "Atleta SF";
+        const displayName = (prof && prof.name) || (userObj && userObj.name) || (userObj && userObj.email) || "Juan Luis Rodríguez";
         headerUser.textContent = founder ? `${displayName} · Fundador` : displayName;
 
         setComposerExpanded(false, false);
@@ -4063,7 +4148,8 @@
         const banner = document.getElementById("sigma-active-sanction-banner");
         if (!banner) return;
         const session = getSession();
-        const ban = getActiveBanForUser((session && session.email) || (session && session.name) || "");
+        const prof = getProfile();
+        const ban = getActiveBanForUser((session && session.email) || (prof && prof.email) || "");
         if (ban) {
           banner.textContent = formatBanMessage(ban);
           banner.classList.remove("sigma-hidden");
@@ -4111,7 +4197,6 @@
 
       document.getElementById("sigma-menu-founder-btn").addEventListener("click", () => {
         closeAllKebabMenus();
-        if (!isCurrentUserFounder()) return;
         showSection("founder");
       });
 
@@ -4344,6 +4429,7 @@
         }
       });
 
+      /* Estudio de cámara, música, filtros y grabación de video */
       let cameraStream = null;
       let facingMode = "user";
       let activeFilterId = "normal";
@@ -4879,6 +4965,7 @@
         setFeedback(postMsgEl, "", false);
       });
 
+      /* Muro, reacciones, comentarios, guardar y editar */
       const postFormEl = document.getElementById("sigma-post-form");
       const postTextEl = document.getElementById("sigma-post-text");
       const feedListEl = document.getElementById("sigma-feed-list");
@@ -4892,7 +4979,6 @@
         const posts = getPosts().filter((p) => !p.hiddenByFounder);
         const savedIds = getSavedPostIds();
         const prof = getProfile();
-        const founder = isCurrentUserFounder();
         feedListEl.innerHTML = "";
 
         if (!posts.length) {
@@ -4953,15 +5039,6 @@
             ? (REACTIONS_CATALOG.find((r) => r.id === userReactions[0])?.icon || "thumbs-up")
             : "thumbs-up";
 
-          const founderModItemHtml = founder
-            ? `
-              <button type="button" class="sigma-kebab-item danger" data-founder-hide-post="${escapeAttr(post.id)}">
-                <i data-lucide="eye-off" class="lucide-ico-sm"></i>
-                <span>Quitar del muro</span>
-              </button>
-            `
-            : "";
-
           const bodyContentHtml = isEditing
             ? `
               <div class="sigma-post-edit-box">
@@ -4997,7 +5074,6 @@
                     <i data-lucide="bookmark" class="lucide-ico-sm"></i>
                     <span>${isSaved ? "Guardado" : "Guardar publicación"}</span>
                   </button>
-                  ${founderModItemHtml}
                   <button type="button" class="sigma-kebab-item danger" data-menu-delete="${escapeAttr(post.id)}">
                     <i data-lucide="trash-2" class="lucide-ico-sm"></i>
                     <span>Eliminar publicación</span>
@@ -5012,15 +5088,15 @@
             <div class="sigma-post-actions">
               <button type="button" class="sigma-action-btn ${userReactions.length ? "active" : ""}" data-toggle-reactions="${escapeAttr(post.id)}">
                 <i data-lucide="${primaryReactionIcon}" class="lucide-ico-sm"></i>
-                <span>Reacción (${totalRx})</span>
+                <span class="sigma-action-label">Reaccionar (${totalRx})</span>
               </button>
               <button type="button" class="sigma-action-btn" data-toggle-comments="${escapeAttr(post.id)}">
-                <i data-lucide="message-circle" class="lucide-ico-sm"></i>
-                <span>Comentar (${comments.length})</span>
+                <i data-lucide="message-square" class="lucide-ico-sm"></i>
+                <span class="sigma-action-label">Comentar (${comments.length})</span>
               </button>
               <button type="button" class="sigma-action-btn" data-share-post="${escapeAttr(post.id)}">
                 <i data-lucide="share-2" class="lucide-ico-sm"></i>
-                <span>Compartir</span>
+                <span class="sigma-action-label">Compartir</span>
               </button>
             </div>
             <div class="sigma-reaction-picker" id="sigma-rx-picker-${escapeAttr(post.id)}">${pickerHtml}</div>
@@ -5054,10 +5130,10 @@
         const posts = getPosts();
         const newPost = {
           id: "post-" + Date.now(),
-          author: founder ? (prof.name || session.name || session.email) : (session.name || prof.name || session.email),
-          handle: founder ? (prof.username || "@juan_rodriguez") : "@" + (session.email || "atleta").split("@")[0],
+          author: prof.name || session.name || session.email,
+          handle: prof.username || "@juan_rodriguez",
           role: founder ? "Fundador SF" : session.role || "Atleta",
-          verified: founder ? Boolean(prof.verified) : false,
+          verified: Boolean(prof.verified || founder),
           isFounder: founder,
           text,
           mediaType: draftMedia ? draftMedia.type : null,
@@ -5094,22 +5170,6 @@
           if (menu && !wasOpen) {
             menu.classList.add("open");
             kebabBtn.classList.add("active");
-          }
-          return;
-        }
-
-        const hideByFounderBtn = e.target.closest("[data-founder-hide-post]");
-        if (hideByFounderBtn) {
-          closeAllKebabMenus();
-          if (!isCurrentUserFounder()) return;
-          const postId = hideByFounderBtn.getAttribute("data-founder-hide-post");
-          const posts = getPosts();
-          const target = posts.find((p) => p.id === postId);
-          if (target) {
-            target.hiddenByFounder = true;
-            savePosts(posts);
-            renderFeed();
-            setFeedback(postMsgEl, "Publicación quitada del muro por moderación.", true);
           }
           return;
         }
@@ -5268,6 +5328,7 @@
         if (box) box.classList.add("open");
       });
 
+      /* Buscador desplegable */
       const searchInputEl = document.getElementById("sigma-search-input");
       const searchResultsEl = document.getElementById("sigma-search-results");
       const searchFiltersEl = document.getElementById("sigma-search-filters");
@@ -5359,6 +5420,7 @@
         renderSearchResults();
       });
 
+      /* Perfil de usuario */
       const editProfileBtn = document.getElementById("sigma-edit-profile-btn");
       const profileEditForm = document.getElementById("sigma-profile-edit-form");
       const cancelEditBtn = document.getElementById("sigma-cancel-edit-btn");
@@ -5383,15 +5445,13 @@
         document.getElementById("sigma-prof-bio").textContent = prof.bio || "Disciplina, fuerza y constancia en SF.";
         document.getElementById("sigma-prof-role-badge").textContent = founder ? "Fundador" : (session && session.role) || "Atleta";
 
-        const isVer = Boolean(prof.verified);
+        const isVer = Boolean(prof.verified || founder);
         document.getElementById("sigma-prof-verified-badge").classList.toggle("sigma-hidden", !isVer);
         document.getElementById("sigma-prof-inline-verified").classList.toggle("sigma-hidden", !isVer);
 
         const verifNoteEl = document.getElementById("sigma-prof-verif-note");
         if (isVer && prof.verificationCategory) {
-          verifNoteEl.textContent = founder
-            ? `Cuenta verificada · ${prof.verificationCategory}`
-            : `Cuenta verificada · ${prof.verificationCategory}`;
+          verifNoteEl.textContent = `Cuenta verificada · ${prof.verificationCategory}`;
           verifNoteEl.classList.remove("sigma-hidden");
         } else {
           verifNoteEl.classList.add("sigma-hidden");
@@ -5505,6 +5565,7 @@
         setFeedback(profileMsgEl, "Perfil actualizado.", true);
       });
 
+      /* Mensajes directos cifrados E2E */
       const chatThreadsEl = document.getElementById("sigma-chat-threads");
       const chatRoomHeaderEl = document.getElementById("sigma-chat-room-header");
       const chatMessagesEl = document.getElementById("sigma-chat-messages");
@@ -5605,6 +5666,7 @@
         renderChatView();
       });
 
+      /* Configuración y verificación */
       const settingsMsgEl = document.getElementById("sigma-settings-msg");
       const privacyAccountSelect = document.getElementById("sigma-privacy-account-select");
       const privacyDmSelect = document.getElementById("sigma-privacy-dm-select");
@@ -5714,6 +5776,7 @@
         setFeedback(verifMsgEl, "Verificación retirada de la cuenta.", true);
       });
 
+      /* Reportes y comentarios a sigmaf.group@gmail.com */
       const feedbackReportForm = document.getElementById("sigma-feedback-report-form");
       const reportMsgEl = document.getElementById("sigma-report-msg");
 
@@ -5742,6 +5805,7 @@
         );
       });
 
+      /* Planes SF Pro, Dietas personalizadas y Cámara IA de Comidas */
       const proMsgEl = document.getElementById("sigma-pro-msg");
       const planTabsEl = document.getElementById("sigma-plan-tabs");
       const planDetailCardEl = document.getElementById("sigma-plan-detail-card");
@@ -5835,12 +5899,10 @@
               </div>
             </div>
 
-            <div class="sigma-btn-row" style="margin-top:0.4rem;">
-              <button type="button" class="sigma-btn" data-activate-pro="${escapeAttr(plan.id)}">
-                ${isCurrent ? "Renovar / Mantener activo" : `Activar ${escapeHtml(plan.name)} (${escapeHtml(plan.price)})`}
+            <div class="sigma-btn-row" style="margin-top:0.65rem;">
+              <button type="button" class="sigma-btn" data-activate-plan="${escapeAttr(plan.id)}">
+                ${isCurrent ? "Plan activo · Renovar" : `Activar ${plan.name} (${plan.price})`}
               </button>
-              <button type="button" class="sigma-btn secondary" data-go-pro-tool="diets">Ir a Dietas</button>
-              <button type="button" class="sigma-btn secondary" data-go-pro-tool="ai-camera">Ir a IA Comidas</button>
             </div>
           </div>
         `;
@@ -5866,42 +5928,36 @@
         const copyBtn = e.target.closest("[data-copy-val]");
         if (copyBtn) {
           const val = copyBtn.getAttribute("data-copy-val") || "";
-          if (navigator.clipboard && navigator.clipboard.writeText) {
+          if (val && navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(val).catch(() => {});
           }
           setFeedback(proMsgEl, `Copiado: ${val}`, true);
           return;
         }
 
-        const activateBtn = e.target.closest("[data-activate-pro]");
-        if (activateBtn) {
-          const planId = activateBtn.getAttribute("data-activate-pro");
+        const actBtn = e.target.closest("[data-activate-plan]");
+        if (actBtn) {
+          const planId = actBtn.getAttribute("data-activate-plan");
           const chosen = PRO_PLANS[planId];
           if (!chosen) return;
           const days = getPlanDurationDays(planId);
+          const methodObj = PAYMENT_METHODS.find((m) => m.id === selectedPaymentMethod) || PAYMENT_METHODS[0];
           saveProPlan({
             id: chosen.id,
             name: chosen.name,
             price: chosen.price,
-            paymentMethod: selectedPaymentMethod,
+            paymentMethod: methodObj.name,
             active: true,
             activatedAt: Date.now(),
             expiresAt: Date.now() + days * 24 * 60 * 60 * 1000
           });
           syncRoleBasedUi();
           renderProPlansView();
-          setFeedback(proMsgEl, `${chosen.name} (${chosen.price}) activado. Dietas e IA Comidas ya están habilitados.`, true);
-          return;
-        }
-
-        const toolBtn = e.target.closest("[data-go-pro-tool]");
-        if (toolBtn) {
-          const targetTool = toolBtn.getAttribute("data-go-pro-tool");
-          if (!isProActive()) {
-            setFeedback(proMsgEl, "Primero activa un plan SF Pro para usar esta función.", false);
-            return;
-          }
-          showSection(targetTool);
+          setFeedback(
+            proMsgEl,
+            `${chosen.name} (${chosen.price}) activado vía ${methodObj.name}. Ya tienes disponibles Dietas e IA Comidas.`,
+            true
+          );
         }
       });
 
@@ -5909,133 +5965,153 @@
         saveProPlan(null);
         syncRoleBasedUi();
         renderProPlansView();
-        setFeedback(proMsgEl, "Plan SF Pro desactivado. Has vuelto al plan gratuito.", true);
+        setFeedback(proMsgEl, "Suscripción SF Pro desactivada. Volviste al plan gratuito.", true);
       });
 
+      document.addEventListener("click", (e) => {
+        const phoneBtn = e.target.closest("[data-copy-phone]");
+        if (!phoneBtn) return;
+        const phone = phoneBtn.getAttribute("data-copy-phone") || FOUNDER_PHONE;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(phone).catch(() => {});
+        }
+        const coachesMsg = document.getElementById("sigma-add-coach-msg");
+        if (coachesMsg) setFeedback(coachesMsg, `Teléfono ${phone} copiado al portapapeles.`, true);
+      });
+
+      /* Dietas personalizadas SF Pro */
       const dietFormEl = document.getElementById("sigma-diet-form");
       const dietResultEl = document.getElementById("sigma-diet-result");
 
-      function computeCustomDiet({ weightKg, heightCm, anthropometry, somatotype, goal }) {
-        const bmr = 10 * weightKg + 6.25 * heightCm - 5 * 26 + 5;
-        let activityFactor = 1.45;
-        if (somatotype === "Ectomorfo") activityFactor = 1.55;
-        else if (somatotype === "Endomorfo") activityFactor = 1.35;
+      function buildDietPlan(weight, height, anthro, somatotype, goal) {
+        const w = Math.max(35, Number(weight) || 75);
+        const h = Math.max(120, Number(height) || 170);
+        const bmr = 10 * w + 6.25 * h - 5 * 25 + 5;
+        let tdee = bmr * 1.45;
 
-        let targetCalories = bmr * activityFactor;
+        if (somatotype === "Ectomorfo") tdee *= 1.06;
+        if (somatotype === "Endomorfo") tdee *= 0.94;
+
+        let targetCalories = Math.round(tdee);
+        let proteinPerKg = 2.0;
+        let fatRatio = 0.25;
+
         if (goal === "Ganar músculo") {
-          targetCalories += somatotype === "Ectomorfo" ? 420 : 300;
+          targetCalories = Math.round(tdee + 320);
+          proteinPerKg = 2.1;
+          fatRatio = 0.25;
         } else if (goal === "Perder peso") {
-          targetCalories -= somatotype === "Endomorfo" ? 480 : 360;
+          targetCalories = Math.max(1400, Math.round(tdee - 420));
+          proteinPerKg = 2.2;
+          fatRatio = 0.24;
         } else {
-          targetCalories += 50;
+          targetCalories = Math.round(tdee);
+          proteinPerKg = 1.9;
+          fatRatio = 0.26;
         }
-        targetCalories = Math.max(1350, Math.round(targetCalories / 10) * 10);
 
-        const proteinGrams = Math.round(weightKg * (goal === "Perder peso" ? 2.1 : 1.9));
-        const fatGrams = Math.max(38, Math.round((targetCalories * (somatotype === "Endomorfo" ? 0.24 : 0.27)) / 9));
-        const carbCalories = Math.max(240, targetCalories - proteinGrams * 4 - fatGrams * 9);
+        const proteinGrams = Math.round(w * proteinPerKg);
+        const fatGrams = Math.max(35, Math.round((targetCalories * fatRatio) / 9));
+        const carbCalories = Math.max(400, targetCalories - proteinGrams * 4 - fatGrams * 9);
         const carbGrams = Math.round(carbCalories / 4);
 
-        const pMeal = Math.max(20, Math.round(proteinGrams / 4));
-        const cMeal = Math.max(15, Math.round(carbGrams / 4));
-        const fMeal = Math.max(8, Math.round(fatGrams / 4));
-
         const meals = [
-          { title: "Desayuno", desc: `Avena o huevos enteros + claras con fruta y ~${pMeal}g proteína, ~${cMeal}g carbos, ~${fMeal}g grasas.` },
-          { title: "Almuerzo", desc: `Proteína magra (pollo, carne magra o pescado) + arroz o papa + vegetales con ~${pMeal}g proteína, ~${Math.round(carbGrams * 0.35)}g carbos.` },
-          { title: "Merienda / Pre o Post entreno", desc: `Yogurt griego, batido o lácteo + fruta o pan integral con ~${pMeal}g proteína y ~${cMeal}g carbos.` },
-          { title: "Cena", desc: `Pescado, pavo, huevos o legumbres + ensalada verde y aceite de oliva con ~${pMeal}g proteína y ~${fMeal}g grasas.` }
+          {
+            title: "Desayuno",
+            desc:
+              goal === "Perder peso"
+                ? "3 huevos enteros + 2 claras revueltas, 1 porción de avena o arepa pequeña y fruta fresca."
+                : "4 huevos, avena cocida con leche o yogur natural, banano y semillas o frutos secos."
+          },
+          {
+            title: "Almuerzo",
+            desc:
+              goal === "Ganar músculo"
+                ? "Pechuga de pollo, carne magra o pescado a la plancha, arroz o papa abundante, ensalada verde y aceite de oliva."
+                : "Proteína magra a la plancha (pollo, pavo o pescado), porción medida de arroz o tubérculo y abundante ensalada."
+          },
+          {
+            title: "Merienda / Pre o Post entreno",
+            desc: "Batido de proteína o yogur griego/natural con fruta o tostadas integrales según tu horario de entreno."
+          },
+          {
+            title: "Cena",
+            desc:
+              goal === "Perder peso"
+                ? "Pescado o pollo al horno/plancha, vegetales salteados y porción ligera de carbohidrato complejo."
+                : "Carne magra, pollo o huevos, vegetales variados y carbohidrato complejo moderado para recuperación."
+          }
         ];
 
         return {
-          weightKg,
-          heightCm,
-          anthropometry: anthropometry || "No especificada",
+          weight: w,
+          height: h,
+          anthro: anthro || "No especificadas",
           somatotype,
           goal,
-          calories: targetCalories,
-          protein: proteinGrams,
-          carbs: carbGrams,
-          fats: fatGrams,
+          targetCalories,
+          proteinGrams,
+          carbGrams,
+          fatGrams,
           meals,
-          createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+          createdAt: new Date().toLocaleString()
         };
       }
 
       function renderDietCard(plan) {
-        const mealsHtml = plan.meals
-          .map((m) => `<div class="sigma-meal-row"><strong>${escapeHtml(m.title)}:</strong> ${escapeHtml(m.desc)}</div>`)
-          .join("");
+        if (!plan) {
+          dietResultEl.innerHTML = "";
+          return;
+        }
+        const mealsHtml = plan.meals.map((m) => `
+          <div class="sigma-meal-row">
+            <strong>${escapeHtml(m.title)}:</strong> ${escapeHtml(m.desc)}
+          </div>
+        `).join("");
 
         dietResultEl.innerHTML = `
           <div class="sigma-diet-plan-box">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
               <div>
-                <div style="font-weight:800; font-size:1rem;">${escapeHtml(plan.goal)} · ${escapeHtml(plan.somatotype)}</div>
-                <div class="sigma-post-meta">${plan.weightKg} kg · ${plan.heightCm} cm · Medidas: ${escapeHtml(plan.anthropometry)}</div>
+                <div style="font-weight:700; font-size:1rem;">Plan nutricional · ${escapeHtml(plan.goal)}</div>
+                <div class="sigma-post-meta">${plan.weight} kg · ${plan.height} cm · Somatotipo: ${escapeHtml(plan.somatotype)}</div>
               </div>
-              <span class="sigma-crypto-pill">${plan.calories} kcal / día</span>
+              <span class="sigma-crypto-pill">~${plan.targetCalories} kcal / día</span>
             </div>
 
             <div class="sigma-profile-stats">
               <div class="sigma-stat-box">
-                <div class="sigma-stat-num">${plan.protein}g</div>
+                <div class="sigma-stat-num">${plan.proteinGrams}g</div>
                 <div class="sigma-stat-label">Proteínas</div>
               </div>
               <div class="sigma-stat-box">
-                <div class="sigma-stat-num">${plan.carbs}g</div>
+                <div class="sigma-stat-num">${plan.carbGrams}g</div>
                 <div class="sigma-stat-label">Carbohidratos</div>
               </div>
               <div class="sigma-stat-box">
-                <div class="sigma-stat-num">${plan.fats}g</div>
+                <div class="sigma-stat-num">${plan.fatGrams}g</div>
                 <div class="sigma-stat-label">Grasas</div>
               </div>
             </div>
 
+            <div class="sigma-post-meta"><strong>Medidas:</strong> ${escapeHtml(plan.anthro)}</div>
             <div style="display:flex; flex-direction:column; gap:0.45rem;">${mealsHtml}</div>
-
-            <div class="sigma-btn-row" style="margin-top:0.2rem;">
-              <button type="button" class="sigma-btn secondary" id="sigma-publish-diet-btn">Publicar plan en el muro</button>
-            </div>
           </div>
         `;
-
-        const pubBtn = document.getElementById("sigma-publish-diet-btn");
-        if (pubBtn) {
-          pubBtn.addEventListener("click", () => {
-            const session = getSession();
-            const prof = getProfile();
-            if (!session) return;
-            const posts = getPosts();
-            posts.unshift({
-              id: "post-" + Date.now(),
-              author: prof.name || session.name || session.email,
-              handle: prof.username || "@juan_rodriguez",
-              role: isCurrentUserFounder() ? "Fundador SF" : session.role || "Atleta",
-              verified: Boolean(prof.verified),
-              isFounder: isCurrentUserFounder(),
-              text: `Mi plan SF Pro (${plan.goal} · ${plan.somatotype}): ${plan.calories} kcal | ${plan.protein}g P · ${plan.carbs}g C · ${plan.fats}g G (${plan.weightKg} kg, ${plan.heightCm} cm).`,
-              mediaType: null,
-              mediaUrl: "",
-              mediaName: "",
-              createdAt: "Justo ahora",
-              reactions: { like: 0, love: 0, fire: 0, strong: 0, clap: 0, wow: 0 },
-              userReactions: [],
-              comments: []
-            });
-            savePosts(posts);
-            renderFeed();
-            showSection("feed");
-          });
-        }
       }
 
       function renderDietView() {
         const saved = getSavedDiets();
         if (saved.length) {
-          renderDietCard(saved[0]);
-        } else {
-          dietResultEl.innerHTML = "";
+          const latest = saved[0];
+          document.getElementById("sigma-diet-weight").value = latest.weight;
+          document.getElementById("sigma-diet-height").value = latest.height;
+          if (latest.anthro && latest.anthro !== "No especificadas") {
+            document.getElementById("sigma-diet-anthro").value = latest.anthro;
+          }
+          document.getElementById("sigma-diet-somatotype").value = latest.somatotype;
+          document.getElementById("sigma-diet-goal").value = latest.goal;
+          renderDietCard(latest);
         }
       }
 
@@ -6045,22 +6121,19 @@
           showSection("pro-plans");
           return;
         }
-        const weightKg = parseFloat(document.getElementById("sigma-diet-weight").value);
-        const heightCm = parseFloat(document.getElementById("sigma-diet-height").value);
-        const anthropometry = document.getElementById("sigma-diet-anthro").value.trim();
+        const weight = document.getElementById("sigma-diet-weight").value;
+        const height = document.getElementById("sigma-diet-height").value;
+        const anthro = document.getElementById("sigma-diet-anthro").value.trim();
         const somatotype = document.getElementById("sigma-diet-somatotype").value;
         const goal = document.getElementById("sigma-diet-goal").value;
 
-        if (!weightKg || !heightCm || weightKg < 30 || heightCm < 100) {
-          dietResultEl.innerHTML = '<div class="sigma-feedback">Ingresa peso y estatura válidos.</div>';
-          return;
-        }
-
-        const plan = computeCustomDiet({ weightKg, heightCm, anthropometry, somatotype, goal });
+        const plan = buildDietPlan(weight, height, anthro, somatotype, goal);
         saveDietRecord(plan);
         renderDietCard(plan);
       });
 
+      /* Cámara IA para calcular calorías y macros de comidas */
+      let aiMealStream = null;
       const aiCamBoxEl = document.getElementById("sigma-ai-cam-box");
       const aiCamVideoEl = document.getElementById("sigma-ai-cam-video");
       const aiCamCanvasEl = document.getElementById("sigma-ai-cam-canvas");
@@ -6068,7 +6141,6 @@
       const aiMealAnalysisEl = document.getElementById("sigma-ai-meal-analysis");
       const aiMealHistoryEl = document.getElementById("sigma-ai-meal-history");
       const aiGalleryInputEl = document.getElementById("sigma-ai-gallery-input");
-      let aiMealStream = null;
 
       function stopAiMealCamera() {
         if (aiMealStream) {
@@ -6079,37 +6151,53 @@
         if (aiCamBoxEl) aiCamBoxEl.classList.add("sigma-hidden");
       }
 
-      function estimateMealMacrosFromDataUrl(dataUrl, customLabel, portionKey) {
-        const mult = portionKey === "compacta" ? 0.78 : portionKey === "abundante" ? 1.32 : 1.0;
-        let hash = 0;
-        const sample = (dataUrl || "").slice(-1200) + (customLabel || "");
-        for (let i = 0; i < sample.length; i++) {
-          hash = (hash * 31 + sample.charCodeAt(i)) % 100000;
+      function estimateMealMacrosFromImage(dataUrl, customLabel, portionMode) {
+        const labelText = (customLabel || "").trim();
+        const lower = labelText.toLowerCase();
+        const mult = portionMode === "compacta" ? 0.78 : portionMode === "abundante" ? 1.32 : 1.0;
+
+        let seed = 0;
+        for (let i = 0; i < Math.min(dataUrl.length, 400); i += 7) {
+          seed = (seed + dataUrl.charCodeAt(i) * (i + 3)) % 997;
         }
 
-        const baseCalories = 420 + (hash % 340);
-        const calories = Math.round((baseCalories * mult) / 5) * 5;
-        const protein = Math.max(14, Math.round(((24 + (hash % 24)) * mult)));
-        const carbs = Math.max(18, Math.round(((38 + ((hash >> 3) % 42)) * mult)));
-        const fats = Math.max(8, Math.round(((11 + ((hash >> 5) % 14)) * mult)));
+        let protein = Math.round((28 + (seed % 16)) * mult);
+        let carbs = Math.round((42 + (seed % 28)) * mult);
+        let fats = Math.round((14 + (seed % 10)) * mult);
+        let detectedName = labelText || `Plato detectado por cámara IA #${(seed % 90) + 10}`;
 
-        const portionText = portionKey === "compacta" ? "Porción compacta" : portionKey === "abundante" ? "Porción abundante" : "Porción estándar";
-        const dishName = (customLabel || "").trim() || `Plato detectado (${portionText})`;
+        if (lower) {
+          if (lower.includes("pollo") || lower.includes("carne") || lower.includes("pescado") || lower.includes("huevo") || lower.includes("atún")) {
+            protein = Math.round(protein * 1.25);
+          }
+          if (lower.includes("arroz") || lower.includes("pasta") || lower.includes("pan") || lower.includes("arepa") || lower.includes("papa") || lower.includes("avena")) {
+            carbs = Math.round(carbs * 1.25);
+          }
+          if (lower.includes("aguacate") || lower.includes("aceite") || lower.includes("queso") || lower.includes("frito") || lower.includes("mantequilla")) {
+            fats = Math.round(fats * 1.28);
+          }
+          if (lower.includes("ensalada") || lower.includes("verdura") || lower.includes("vegetal")) {
+            protein = Math.max(12, Math.round(protein * 0.85));
+            carbs = Math.max(18, Math.round(carbs * 0.85));
+          }
+        }
+
+        const calories = protein * 4 + carbs * 4 + fats * 9;
 
         return {
           id: "meal-" + Date.now(),
-          dishName,
-          portionText,
+          name: detectedName,
+          portion: portionMode,
           calories,
           protein,
           carbs,
           fats,
-          photoUrl: dataUrl,
+          imageUrl: dataUrl,
           createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
         };
       }
 
-      function renderAiMealAnalysis(meal) {
+      function renderMealAnalysis(meal) {
         if (!meal) {
           aiMealAnalysisEl.innerHTML = "";
           return;
@@ -6118,12 +6206,12 @@
           <div class="sigma-diet-plan-box">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
               <div>
-                <div style="font-weight:800; font-size:1rem;">${escapeHtml(meal.dishName)}</div>
-                <div class="sigma-post-meta">${escapeHtml(meal.portionText)} · Estimación IA · ${escapeHtml(meal.createdAt)}</div>
+                <div style="font-weight:700; font-size:0.98rem;">${escapeHtml(meal.name)}</div>
+                <div class="sigma-post-meta">Porción: ${escapeHtml(meal.portion)} · ${escapeHtml(meal.createdAt)}</div>
               </div>
               <span class="sigma-crypto-pill">${meal.calories} kcal</span>
             </div>
-            ${meal.photoUrl ? `<div class="sigma-post-media"><img src="${escapeAttr(meal.photoUrl)}" alt="${escapeAttr(meal.dishName)}" /></div>` : ""}
+            ${meal.imageUrl ? `<img src="${escapeAttr(meal.imageUrl)}" alt="${escapeAttr(meal.name)}" style="width:100%; max-height:240px; object-fit:cover; border-radius:10px; border:1px solid var(--border);" />` : ""}
             <div class="sigma-profile-stats">
               <div class="sigma-stat-box">
                 <div class="sigma-stat-num">${meal.protein}g</div>
@@ -6143,30 +6231,33 @@
       }
 
       function renderAiMealHistory() {
-        const history = getMealHistory();
+        const list = getMealHistory();
         aiMealHistoryEl.innerHTML = "";
-        if (!history.length) {
+        if (!list.length) {
           aiMealHistoryEl.innerHTML = '<p class="sigma-post-meta">Aún no has analizado comidas con la cámara IA.</p>';
           return;
         }
-        history.slice(0, 6).forEach((item) => {
+        list.slice(0, 6).forEach((m) => {
           const row = document.createElement("div");
           row.className = "sigma-meal-row";
           row.style.marginBottom = "0.45rem";
           row.innerHTML = `
-            <strong>${escapeHtml(item.dishName)}</strong> · <span style="color:var(--accent); font-weight:700;">${item.calories} kcal</span>
-            <div class="sigma-post-meta">P: ${item.protein}g · C: ${item.carbs}g · G: ${item.fats}g · ${escapeHtml(item.createdAt)}</div>
+            <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+              <strong>${escapeHtml(m.name)}</strong>
+              <span><strong>${m.calories} kcal</strong> · P ${m.protein}g · C ${m.carbs}g · G ${m.fats}g</span>
+            </div>
+            <div class="sigma-post-meta">${escapeHtml(m.createdAt)}</div>
           `;
           aiMealHistoryEl.appendChild(row);
         });
       }
 
-      function processMealPhotoDataUrl(dataUrl) {
-        const dishLabel = document.getElementById("sigma-meal-label-input").value;
-        const portionKey = document.getElementById("sigma-meal-portion-select").value;
-        const analysis = estimateMealMacrosFromDataUrl(dataUrl, dishLabel, portionKey);
-        saveMealRecord(analysis);
-        renderAiMealAnalysis(analysis);
+      function processMealImageDataUrl(dataUrl) {
+        const customLabel = document.getElementById("sigma-meal-label-input").value;
+        const portionMode = document.getElementById("sigma-meal-portion-select").value;
+        const result = estimateMealMacrosFromImage(dataUrl, customLabel, portionMode);
+        saveMealRecord(result);
+        renderMealAnalysis(result);
         renderAiMealHistory();
         setFeedback(aiCamMsgEl, "Análisis nutricional completado.", true);
       }
@@ -6177,22 +6268,19 @@
           return;
         }
         setFeedback(aiCamMsgEl, "", false);
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          setFeedback(aiCamMsgEl, "Cámara no disponible. Usa 'Subir foto de comida'.", false);
-          return;
-        }
         try {
-          stopAiMealCamera();
-          try {
-            aiMealStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
-          } catch (_e) {
-            aiMealStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            throw new Error("Cámara no disponible");
           }
+          aiMealStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: "environment" } },
+            audio: false
+          });
           aiCamVideoEl.srcObject = aiMealStream;
           await aiCamVideoEl.play().catch(() => {});
           aiCamBoxEl.classList.remove("sigma-hidden");
         } catch (_err) {
-          setFeedback(aiCamMsgEl, "No se pudo acceder a la cámara. Puedes subir una foto desde tu galería.", false);
+          setFeedback(aiCamMsgEl, "No se pudo abrir la cámara. Puedes subir una foto con 'Subir foto de comida'.", false);
         }
       });
 
@@ -6200,15 +6288,15 @@
 
       document.getElementById("sigma-ai-snap-btn").addEventListener("click", () => {
         if (!aiMealStream) return;
-        const vw = aiCamVideoEl.videoWidth || 640;
-        const vh = aiCamVideoEl.videoHeight || 480;
-        aiCamCanvasEl.width = vw;
-        aiCamCanvasEl.height = vh;
+        const w = aiCamVideoEl.videoWidth || 640;
+        const h = aiCamVideoEl.videoHeight || 480;
+        aiCamCanvasEl.width = w;
+        aiCamCanvasEl.height = h;
         const ctx = aiCamCanvasEl.getContext("2d");
-        ctx.drawImage(aiCamVideoEl, 0, 0, vw, vh);
+        ctx.drawImage(aiCamVideoEl, 0, 0, w, h);
         const dataUrl = aiCamCanvasEl.toDataURL("image/jpeg", 0.85);
         stopAiMealCamera();
-        processMealPhotoDataUrl(dataUrl);
+        processMealImageDataUrl(dataUrl);
       });
 
       document.getElementById("sigma-ai-gallery-btn").addEventListener("click", () => {
@@ -6227,13 +6315,44 @@
           return;
         }
         const reader = new FileReader();
-        reader.onload = () => processMealPhotoDataUrl(reader.result);
+        reader.onload = () => processMealImageDataUrl(reader.result);
         reader.readAsDataURL(file);
         aiGalleryInputEl.value = "";
       });
 
-      const routinesGridEl = document.getElementById("sigma-routines-grid");
+      /* Rutinas, Métodos y Coaches */
       const routineFiltersEl = document.getElementById("sigma-routine-filters");
+      const routinesGridEl = document.getElementById("sigma-routines-grid");
+      const methodsGridEl = document.getElementById("sigma-methods-grid");
+      const coachesGridEl = document.getElementById("sigma-coaches-grid");
+
+      function publishSnippetToFeed(text) {
+        const session = getSession();
+        if (!session) return;
+        const prof = getProfile();
+        const founder = isCurrentUserFounder();
+        const posts = getPosts();
+        posts.unshift({
+          id: "post-" + Date.now(),
+          author: prof.name || session.name || session.email,
+          handle: prof.username || "@juan_rodriguez",
+          role: founder ? "Fundador SF" : session.role || "Atleta",
+          verified: Boolean(prof.verified || founder),
+          isFounder: founder,
+          text,
+          mediaType: null,
+          mediaUrl: "",
+          mediaName: "",
+          createdAt: "Justo ahora",
+          reactions: { like: 0, love: 0, fire: 0, strong: 0, clap: 0, wow: 0 },
+          userReactions: [],
+          comments: []
+        });
+        savePosts(posts);
+        renderFeed();
+        showSection("feed");
+        setFeedback(postMsgEl, "Compartido en el muro de Sigma Fitness.", true);
+      }
 
       function renderRoutinesView() {
         routineFiltersEl.querySelectorAll("[data-routine-cat]").forEach((btn) => {
@@ -6243,23 +6362,23 @@
         const list = ROUTINES_CATALOG.filter(
           (r) => activeRoutineCategory === "all" || r.category === activeRoutineCategory
         );
-        routinesGridEl.innerHTML = "";
 
+        routinesGridEl.innerHTML = "";
         list.forEach((rt) => {
           const card = document.createElement("div");
           card.className = "sigma-feature-card";
           const exItems = rt.exercises.map((ex) => `<li>• ${escapeHtml(ex)}</li>`).join("");
           card.innerHTML = `
             <div>
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; margin-bottom:0.35rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+                <strong style="font-size:0.98rem;">${escapeHtml(rt.title)}</strong>
                 <span class="sigma-badge">${escapeHtml(rt.category)}</span>
-                <span class="sigma-post-meta">${escapeHtml(rt.level)}</span>
               </div>
-              <div style="font-weight:800; font-size:0.98rem; margin-bottom:0.3rem;">${escapeHtml(rt.title)}</div>
-              <p class="sigma-post-meta" style="margin-bottom:0.65rem;">${escapeHtml(rt.summary)}</p>
-              <ul class="sigma-exercise-list">${exItems}</ul>
+              <div class="sigma-post-meta" style="margin-top:0.2rem;">Nivel: ${escapeHtml(rt.level)}</div>
+              <p class="sigma-post-text" style="margin-top:0.45rem; font-size:0.86rem;">${escapeHtml(rt.summary)}</p>
+              <ul class="sigma-exercise-list" style="margin-top:0.55rem;">${exItems}</ul>
             </div>
-            <button type="button" class="sigma-btn secondary" data-use-routine="${escapeAttr(rt.id)}">Llevar rutina al muro</button>
+            <button type="button" class="sigma-btn secondary" data-share-routine="${escapeAttr(rt.id)}">Llevar al muro</button>
           `;
           routinesGridEl.appendChild(card);
         });
@@ -6273,17 +6392,14 @@
       });
 
       routinesGridEl.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-use-routine]");
+        const btn = e.target.closest("[data-share-routine]");
         if (!btn) return;
-        const rt = ROUTINES_CATALOG.find((item) => item.id === btn.getAttribute("data-use-routine"));
+        const id = btn.getAttribute("data-share-routine");
+        const rt = ROUTINES_CATALOG.find((item) => item.id === id);
         if (!rt) return;
-        postTextEl.value = `Hoy toca ${rt.title} (${rt.category}):\n${rt.exercises.map((x) => "• " + x).join("\n")}`;
-        showSection("feed");
-        setComposerExpanded(true, true);
-        setFeedback(postMsgEl, `Rutina "${rt.title}" cargada en el redactor.`, true);
+        const text = `Rutina SF · ${rt.title} (${rt.category}):\n${rt.exercises.map((x) => "- " + x).join("\n")}`;
+        publishSnippetToFeed(text);
       });
-
-      const methodsGridEl = document.getElementById("sigma-methods-grid");
 
       function renderMethodsView() {
         methodsGridEl.innerHTML = "";
@@ -6293,58 +6409,66 @@
           const pts = mt.points.map((p) => `<li>• ${escapeHtml(p)}</li>`).join("");
           card.innerHTML = `
             <div>
-              <span class="sigma-badge" style="display:inline-block; margin-bottom:0.45rem;">${escapeHtml(mt.tag)}</span>
-              <div style="font-weight:800; font-size:0.98rem; margin-bottom:0.3rem;">${escapeHtml(mt.title)}</div>
-              <p class="sigma-post-meta" style="margin-bottom:0.65rem;">${escapeHtml(mt.summary)}</p>
-              <ul class="sigma-exercise-list">${pts}</ul>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+                <strong style="font-size:0.98rem;">${escapeHtml(mt.title)}</strong>
+                <span class="sigma-badge">${escapeHtml(mt.tag)}</span>
+              </div>
+              <p class="sigma-post-text" style="margin-top:0.45rem; font-size:0.86rem;">${escapeHtml(mt.summary)}</p>
+              <ul class="sigma-exercise-list" style="margin-top:0.55rem;">${pts}</ul>
             </div>
-            <button type="button" class="sigma-btn secondary" data-use-method="${escapeAttr(mt.id)}">Compartir método en muro</button>
+            <button type="button" class="sigma-btn secondary" data-share-method="${escapeAttr(mt.id)}">Compartir método</button>
           `;
           methodsGridEl.appendChild(card);
         });
       }
 
       methodsGridEl.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-use-method]");
+        const btn = e.target.closest("[data-share-method]");
         if (!btn) return;
-        const mt = METHODS_CATALOG.find((item) => item.id === btn.getAttribute("data-use-method"));
+        const id = btn.getAttribute("data-share-method");
+        const mt = METHODS_CATALOG.find((item) => item.id === id);
         if (!mt) return;
-        postTextEl.value = `Aplicando el método "${mt.title}" (${mt.tag}): ${mt.summary}`;
-        showSection("feed");
-        setComposerExpanded(true, true);
-        setFeedback(postMsgEl, `Método "${mt.title}" cargado en el redactor.`, true);
+        publishSnippetToFeed(`Método SF · ${mt.title}: ${mt.summary}`);
       });
-
-      const coachesGridEl = document.getElementById("sigma-coaches-grid");
-      const addCoachFormEl = document.getElementById("sigma-add-coach-form");
-      const addCoachMsgEl = document.getElementById("sigma-add-coach-msg");
 
       function renderCoachesView() {
         syncRoleBasedUi();
         const coaches = getCoaches();
-        const countEl = document.getElementById("sigma-coaches-count");
-        if (countEl) countEl.textContent = `${coaches.length} ${coaches.length === 1 ? "disponible" : "disponibles"}`;
+        const countBadge = document.getElementById("sigma-coaches-count");
+        if (countBadge) {
+          countBadge.textContent = `${coaches.length} ${coaches.length === 1 ? "disponible" : "disponibles"}`;
+        }
 
         coachesGridEl.innerHTML = "";
-        coaches.forEach((ch) => {
+        coaches.forEach((ch, idx) => {
           const card = document.createElement("div");
           card.className = "sigma-feature-card";
-          const verBadge = ch.verified
+          const threadId = ch.threadId || (idx === 0 ? "thread-juan" : idx === 1 ? "thread-valeria" : "thread-diego");
+          const verifiedTag = ch.verified
             ? '<span class="sigma-verified-badge"><i data-lucide="badge-check" class="lucide-ico-sm"></i><span>Verificado</span></span>'
+            : "";
+          const founderTag = ch.isFounder
+            ? '<span class="sigma-founder-badge"><i data-lucide="shield" class="lucide-ico-sm"></i><span>Fundador</span></span>'
             : "";
           card.innerHTML = `
             <div>
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; margin-bottom:0.35rem; flex-wrap:wrap;">
-                <span class="sigma-badge">${escapeHtml(ch.availability || "Disponible · SF")}</span>
-                ${verBadge}
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.4rem; flex-wrap:wrap;">
+                <div>
+                  <strong style="font-size:0.98rem;">${escapeHtml(ch.name)}</strong>
+                  <div class="sigma-post-meta">${escapeHtml(ch.handle || "")}</div>
+                </div>
+                <span class="sigma-badge">${escapeHtml(ch.availability || "Disponible")}</span>
               </div>
-              <div style="font-weight:800; font-size:0.98rem;">${escapeHtml(ch.name)}</div>
-              <div class="sigma-post-meta" style="margin-bottom:0.35rem;">${escapeHtml(ch.handle || "")} · ${escapeHtml(ch.specialty)}</div>
-              <p class="sigma-post-meta">${escapeHtml(ch.bio)}</p>
+              <div style="display:flex; gap:0.35rem; flex-wrap:wrap; margin-top:0.35rem;">
+                ${founderTag}
+                ${verifiedTag}
+              </div>
+              <div class="sigma-post-meta" style="margin-top:0.4rem; font-weight:600;">${escapeHtml(ch.specialty)}</div>
+              <p class="sigma-post-text" style="margin-top:0.4rem; font-size:0.86rem;">${escapeHtml(ch.bio)}</p>
             </div>
-            <button type="button" class="sigma-btn secondary" data-chat-coach="${escapeAttr(ch.name)}">
+            <button type="button" class="sigma-btn" data-chat-coach="${escapeAttr(threadId)}" data-coach-name="${escapeAttr(ch.name)}" data-coach-role="${escapeAttr(ch.specialty)}">
               <i data-lucide="message-circle" class="lucide-ico-sm"></i>
-              <span>Escribir por chat SF</span>
+              <span>Enviar mensaje cifrado</span>
             </button>
           `;
           coachesGridEl.appendChild(card);
@@ -6352,54 +6476,17 @@
         refreshIcons();
       }
 
-      document.querySelectorAll("[data-copy-phone]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const phone = btn.getAttribute("data-copy-phone") || FOUNDER_PHONE;
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(phone).catch(() => {});
-          }
-          setFeedback(addCoachMsgEl, `Teléfono copiado: ${phone}`, true);
+      const coachOpenChatBtn = document.getElementById("sigma-coach-open-chat-btn");
+      if (coachOpenChatBtn) {
+        coachOpenChatBtn.addEventListener("click", () => {
+          activeThreadId = "thread-juan";
+          mobileChatOpen = true;
+          showSection("messages");
         });
-      });
+      }
 
-      document.getElementById("sigma-coach-open-chat-btn").addEventListener("click", () => {
-        activeThreadId = "thread-juan";
-        mobileChatOpen = true;
-        showSection("messages");
-      });
-
-      coachesGridEl.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-chat-coach]");
-        if (!btn) return;
-        const coachName = btn.getAttribute("data-chat-coach") || "Coach SF";
-        const threads = getChatThreads();
-        const existing = threads.find((t) => t.name.toLowerCase() === coachName.toLowerCase());
-        if (existing) {
-          activeThreadId = existing.id;
-        } else {
-          const newId = "thread-" + Date.now();
-          threads.unshift({
-            id: newId,
-            name: coachName,
-            role: "Coach Sigma Fitness",
-            avatar: coachName.trim().charAt(0).toUpperCase() || "C",
-            messages: [
-              {
-                id: "m-" + Date.now(),
-                sender: coachName,
-                mine: false,
-                text: `¡Hola! Soy ${coachName} en Sigma Fitness. Cuéntame tu objetivo y rutina actual.`,
-                time: "Ahora"
-              }
-            ]
-          });
-          saveChatThreads(threads);
-          activeThreadId = newId;
-        }
-        mobileChatOpen = true;
-        showSection("messages");
-      });
-
+      const addCoachFormEl = document.getElementById("sigma-add-coach-form");
+      const addCoachMsgEl = document.getElementById("sigma-add-coach-msg");
       if (addCoachFormEl) {
         addCoachFormEl.addEventListener("submit", (e) => {
           e.preventDefault();
@@ -6417,55 +6504,110 @@
             setFeedback(addCoachMsgEl, "Completa nombre, especialidad y descripción del coach.", false);
             return;
           }
+
           if (!handle) {
-            handle = "@" + name.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+            handle = "@" + name.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") + "_sf";
           } else if (!handle.startsWith("@")) {
             handle = "@" + handle;
           }
 
+          const newCoachId = "coach-" + Date.now();
+          const newThreadId = "thread-" + Date.now();
           const coaches = getCoaches();
-          coaches.unshift({
-            id: "coach-" + Date.now(),
+          coaches.push({
+            id: newCoachId,
             name,
             handle,
             specialty,
             availability,
             bio,
             verified: true,
-            isFounder: false
+            isFounder: false,
+            threadId: newThreadId
           });
           saveCoaches(coaches);
+
+          const threads = getChatThreads();
+          if (!threads.some((t) => t.id === newThreadId)) {
+            threads.push({
+              id: newThreadId,
+              name,
+              role: specialty,
+              avatar: name.trim().charAt(0).toUpperCase() || "C",
+              messages: [
+                {
+                  id: "m-" + Date.now(),
+                  sender: name,
+                  mine: false,
+                  text: `¡Hola! Soy ${name}, coach en Sigma Fitness. Cuéntame sobre tu objetivo de entrenamiento.`,
+                  time: "Ahora"
+                }
+              ]
+            });
+            saveChatThreads(threads);
+          }
+
           addCoachFormEl.reset();
           document.getElementById("sigma-new-coach-avail").value = "Disponible · SF";
           renderCoachesView();
-          setFeedback(addCoachMsgEl, `Coach ${name} agregado al directorio de Sigma Fitness.`, true);
+          setFeedback(addCoachMsgEl, `Coach ${name} agregado correctamente al directorio SF.`, true);
         });
       }
 
-      const banFormEl = document.getElementById("sigma-founder-ban-form");
-      const banTypeSelect = document.getElementById("sigma-ban-type");
-      const banDurationWrap = document.getElementById("sigma-ban-duration-wrap");
-      const banMsgEl = document.getElementById("sigma-founder-ban-msg");
+      coachesGridEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-chat-coach]");
+        if (!btn) return;
+        const threadId = btn.getAttribute("data-chat-coach");
+        const coachName = btn.getAttribute("data-coach-name") || "Coach SF";
+        const coachRole = btn.getAttribute("data-coach-role") || "Entrenador SF";
+
+        const threads = getChatThreads();
+        if (!threads.some((t) => t.id === threadId)) {
+          threads.push({
+            id: threadId,
+            name: coachName,
+            role: coachRole,
+            avatar: coachName.trim().charAt(0).toUpperCase() || "C",
+            messages: [
+              {
+                id: "m-" + Date.now(),
+                sender: coachName,
+                mine: false,
+                text: `¡Hola! Soy ${coachName}. ¿En qué te ayudo con tu entrenamiento?`,
+                time: "Ahora"
+              }
+            ]
+          });
+          saveChatThreads(threads);
+        }
+
+        activeThreadId = threadId;
+        mobileChatOpen = true;
+        showSection("messages");
+      });
+
+      /* Panel exclusivo del Fundador: Baneos y Moderación */
+      const founderBanFormEl = document.getElementById("sigma-founder-ban-form");
+      const founderBanMsgEl = document.getElementById("sigma-founder-ban-msg");
+      const banTypeSelectEl = document.getElementById("sigma-ban-type");
+      const banDurationWrapEl = document.getElementById("sigma-ban-duration-wrap");
       const bannedUsersListEl = document.getElementById("sigma-banned-users-list");
       const bannedUsersCountEl = document.getElementById("sigma-banned-users-count");
       const modPostsListEl = document.getElementById("sigma-mod-posts-list");
       const modPostsCountEl = document.getElementById("sigma-mod-posts-count");
 
-      function syncBanDurationField() {
-        if (!banTypeSelect || !banDurationWrap) return;
-        banDurationWrap.classList.toggle("sigma-hidden", banTypeSelect.value === "permanent");
-      }
-
-      if (banTypeSelect) {
-        banTypeSelect.addEventListener("change", syncBanDurationField);
+      if (banTypeSelectEl && banDurationWrapEl) {
+        banTypeSelectEl.addEventListener("change", () => {
+          banDurationWrapEl.classList.toggle("sigma-hidden", banTypeSelectEl.value !== "temporary");
+        });
       }
 
       function renderFounderModerationView() {
         if (!isCurrentUserFounder()) return;
-        syncBanDurationField();
-
-        const now = Date.now();
-        const bans = getBans().filter((b) => !(b.type === "temporary" && b.expiresAt && now >= b.expiresAt));
+        const bans = getBans().filter((ban) => {
+          if (ban.type === "temporary" && ban.expiresAt && Date.now() >= ban.expiresAt) return false;
+          return true;
+        });
         saveBans(bans);
 
         if (bannedUsersCountEl) {
@@ -6474,22 +6616,22 @@
         if (bannedUsersListEl) {
           bannedUsersListEl.innerHTML = "";
           if (!bans.length) {
-            bannedUsersListEl.innerHTML = '<p class="sigma-post-meta">No hay cuentas baneadas actualmente.</p>';
+            bannedUsersListEl.innerHTML = '<div class="sigma-post-meta">No hay sanciones activas en este momento.</div>';
           } else {
-            bans.forEach((b) => {
+            bans.forEach((ban) => {
               const item = document.createElement("div");
               item.className = "sigma-mod-item";
-              const typeLabel = b.type === "permanent"
-                ? "Baneo permanente"
-                : `Temporal (${b.days || 7} días · hasta ${new Date(b.expiresAt).toLocaleDateString()})`;
+              const typeLabel = ban.type === "permanent"
+                ? "Permanente"
+                : `Temporal (${ban.days || 1} días · hasta ${new Date(ban.expiresAt).toLocaleDateString()})`;
               item.innerHTML = `
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-                  <strong>${escapeHtml(b.email || b.name)}</strong>
+                  <strong>${escapeHtml(ban.email || ban.name)}</strong>
                   <span class="sigma-badge">${escapeHtml(typeLabel)}</span>
                 </div>
-                <div class="sigma-post-meta">Motivo: ${escapeHtml(b.reason || "Normas SF")}</div>
-                <div class="sigma-btn-row" style="margin-top:0.2rem;">
-                  <button type="button" class="sigma-btn secondary" data-unban-id="${escapeAttr(b.id)}">Levantar baneo</button>
+                <div class="sigma-post-meta">Motivo: ${escapeHtml(ban.reason || "No especificado")}</div>
+                <div style="display:flex; justify-content:flex-end;">
+                  <button type="button" class="sigma-pay-copy-btn" data-unban-id="${escapeAttr(ban.id)}">Levantar sanción</button>
                 </div>
               `;
               bannedUsersListEl.appendChild(item);
@@ -6497,42 +6639,41 @@
           }
         }
 
-        const posts = getPosts();
+        const allPosts = getPosts();
         if (modPostsCountEl) {
-          modPostsCountEl.textContent = `${posts.length} ${posts.length === 1 ? "publicación" : "publicaciones"}`;
+          modPostsCountEl.textContent = `${allPosts.length} ${allPosts.length === 1 ? "publicación" : "publicaciones"}`;
         }
         if (modPostsListEl) {
           modPostsListEl.innerHTML = "";
-          if (!posts.length) {
-            modPostsListEl.innerHTML = '<p class="sigma-post-meta">No hay publicaciones registradas.</p>';
+          if (!allPosts.length) {
+            modPostsListEl.innerHTML = '<div class="sigma-post-meta">No hay publicaciones registradas.</div>';
           } else {
-            posts.forEach((p) => {
-              const isHidden = Boolean(p.hiddenByFounder);
-              const row = document.createElement("div");
-              row.className = "sigma-mod-item";
-              row.innerHTML = `
+            allPosts.forEach((p) => {
+              const item = document.createElement("div");
+              item.className = "sigma-mod-item";
+              const statusTag = p.hiddenByFounder ? "Oculta" : "Visible";
+              item.innerHTML = `
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-                  <strong>${escapeHtml(p.author || "Miembro")}</strong>
-                  <span class="${isHidden ? "sigma-badge" : "sigma-crypto-pill"}">${isHidden ? "Quitada del muro" : "Visible en muro"}</span>
+                  <strong>${escapeHtml(p.author || "Usuario")}</strong>
+                  <span class="sigma-badge">${escapeHtml(statusTag)}</span>
                 </div>
-                <div class="sigma-post-meta">${escapeHtml((p.text || "[Multimedia]").slice(0, 130))}</div>
-                <div class="sigma-btn-row" style="margin-top:0.2rem;">
-                  <button type="button" class="sigma-btn secondary" data-mod-keep-post="${escapeAttr(p.id)}">Dejar en muro</button>
-                  <button type="button" class="sigma-btn secondary" data-mod-hide-post="${escapeAttr(p.id)}">Quitar del muro</button>
-                  <button type="button" class="sigma-btn secondary" data-mod-delete-post="${escapeAttr(p.id)}">Eliminar</button>
+                <div class="sigma-post-text" style="font-size:0.84rem;">${escapeHtml((p.text || "[Multimedia]").slice(0, 140))}</div>
+                <div style="display:flex; gap:0.45rem; flex-wrap:wrap; justify-content:flex-end;">
+                  <button type="button" class="sigma-pay-copy-btn" data-toggle-hide-post="${escapeAttr(p.id)}">${p.hiddenByFounder ? "Mostrar" : "Ocultar"}</button>
+                  <button type="button" class="sigma-pay-copy-btn" data-mod-delete-post="${escapeAttr(p.id)}">Eliminar</button>
                 </div>
               `;
-              modPostsListEl.appendChild(row);
+              modPostsListEl.appendChild(item);
             });
           }
         }
       }
 
-      if (banFormEl) {
-        banFormEl.addEventListener("submit", (e) => {
+      if (founderBanFormEl) {
+        founderBanFormEl.addEventListener("submit", (e) => {
           e.preventDefault();
           if (!isCurrentUserFounder()) {
-            setFeedback(banMsgEl, "Solo el Fundador puede aplicar baneos.", false);
+            setFeedback(founderBanMsgEl, "Acción permitida solo para el Fundador.", false);
             return;
           }
           const rawTarget = document.getElementById("sigma-ban-target-email").value.trim();
@@ -6541,11 +6682,11 @@
           const reason = document.getElementById("sigma-ban-reason").value.trim();
 
           if (!rawTarget || !reason) {
-            setFeedback(banMsgEl, "Ingresa el usuario/correo y el motivo del baneo.", false);
+            setFeedback(founderBanMsgEl, "Indica el usuario o correo y el motivo de la sanción.", false);
             return;
           }
           if (normalizeEmail(rawTarget) === FOUNDER_EMAIL) {
-            setFeedback(banMsgEl, "La cuenta del Fundador no puede ser baneada.", false);
+            setFeedback(founderBanMsgEl, "No se puede sancionar la cuenta del Fundador.", false);
             return;
           }
 
@@ -6559,24 +6700,23 @@
           bans.unshift({
             id: "ban-" + Date.now(),
             email: isEmail ? normalizeEmail(rawTarget) : "",
-            name: !isEmail ? rawTarget : "",
-            type: banType,
+            name: isEmail ? "" : rawTarget,
+            type: banType === "permanent" ? "permanent" : "temporary",
             days: banType === "temporary" ? days : null,
+            expiresAt: banType === "temporary" ? Date.now() + days * 24 * 60 * 60 * 1000 : null,
             reason,
-            createdAt: Date.now(),
-            expiresAt: banType === "temporary" ? Date.now() + days * 24 * 60 * 60 * 1000 : null
+            createdAt: Date.now()
           });
+
           saveBans(bans);
-          banFormEl.reset();
-          document.getElementById("sigma-ban-type").value = "temporary";
-          document.getElementById("sigma-ban-duration").value = "7";
-          syncBanDurationField();
+          founderBanFormEl.reset();
+          if (banDurationWrapEl) banDurationWrapEl.classList.remove("sigma-hidden");
           renderFounderModerationView();
           setFeedback(
-            banMsgEl,
+            founderBanMsgEl,
             banType === "permanent"
               ? `Baneo permanente aplicado a ${rawTarget}.`
-              : `Baneo temporal de ${days} día(s) aplicado a ${rawTarget}.`,
+              : `Baneo temporal de ${days} días aplicado a ${rawTarget}.`,
             true
           );
         });
@@ -6584,39 +6724,25 @@
 
       if (bannedUsersListEl) {
         bannedUsersListEl.addEventListener("click", (e) => {
-          const btn = e.target.closest("[data-unban-id]");
-          if (!btn || !isCurrentUserFounder()) return;
-          const banId = btn.getAttribute("data-unban-id");
+          const unbanBtn = e.target.closest("[data-unban-id]");
+          if (!unbanBtn || !isCurrentUserFounder()) return;
+          const banId = unbanBtn.getAttribute("data-unban-id");
           saveBans(getBans().filter((b) => b.id !== banId));
           renderFounderModerationView();
-          setFeedback(banMsgEl, "Baneo levantado correctamente.", true);
+          setFeedback(founderBanMsgEl, "Sanción levantada.", true);
         });
       }
 
       if (modPostsListEl) {
         modPostsListEl.addEventListener("click", (e) => {
           if (!isCurrentUserFounder()) return;
-          const keepBtn = e.target.closest("[data-mod-keep-post]");
-          if (keepBtn) {
-            const postId = keepBtn.getAttribute("data-mod-keep-post");
-            const posts = getPosts();
-            const target = posts.find((p) => p.id === postId);
-            if (target) {
-              target.hiddenByFounder = false;
-              savePosts(posts);
-              renderFeed();
-              renderFounderModerationView();
-            }
-            return;
-          }
-
-          const hideBtn = e.target.closest("[data-mod-hide-post]");
+          const hideBtn = e.target.closest("[data-toggle-hide-post]");
           if (hideBtn) {
-            const postId = hideBtn.getAttribute("data-mod-hide-post");
+            const postId = hideBtn.getAttribute("data-toggle-hide-post");
             const posts = getPosts();
             const target = posts.find((p) => p.id === postId);
             if (target) {
-              target.hiddenByFounder = true;
+              target.hiddenByFounder = !target.hiddenByFounder;
               savePosts(posts);
               renderFeed();
               renderFounderModerationView();
@@ -6635,32 +6761,23 @@
         });
       }
 
-      function initApp() {
-        applyTheme(getSettings().theme);
-        initPasswordToggles();
+      /* Inicialización */
+      initPasswordToggles();
+      applyTheme(getSettings().theme);
 
-        const rememberedEmail = localStorage.getItem(REMEMBER_EMAIL_KEY);
-        if (rememberedEmail) {
-          document.getElementById("sigma-in-email").value = rememberedEmail;
-          document.getElementById("sigma-remember-login").checked = true;
-        }
-
-        const existingSession = getSession();
-        if (existingSession) {
-          const ban = getActiveBanForUser(existingSession.email || existingSession.name);
-          if (ban) {
-            clearSession();
-            showLoginScreen(formatBanMessage(ban));
-          } else {
-            showSocialScreen(existingSession);
-          }
-        } else {
-          showLoginScreen("");
-        }
-        refreshIcons();
+      const rememberedEmail = localStorage.getItem(REMEMBER_EMAIL_KEY);
+      if (rememberedEmail) {
+        document.getElementById("sigma-in-email").value = rememberedEmail;
+        document.getElementById("sigma-remember-login").checked = true;
       }
 
-      initApp();
+      const activeSession = getSession();
+      if (activeSession) {
+        showSocialScreen(activeSession);
+      } else {
+        showLoginScreen("");
+      }
+      refreshIcons();
     })();
   </script>
 </body>
