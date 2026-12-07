@@ -1421,6 +1421,96 @@
       gap: 0.45rem;
     }
 
+    .sigma-bottom-nav {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .sigma-header {
+        padding: 0.55rem 0.75rem;
+        flex-wrap: nowrap;
+      }
+
+      .sigma-header-left .sigma-sf-chip,
+      .sigma-header-left .sigma-founder-pill,
+      .sigma-header-left .sigma-pro-pill,
+      .sigma-header-left .sigma-nav-chips,
+      .sigma-header-actions .sigma-user-pill,
+      .sigma-header-actions #sigma-header-messages-btn,
+      .sigma-header-actions #sigma-header-profile-btn {
+        display: none !important;
+      }
+
+      .sigma-brand {
+        font-size: 1.05rem;
+      }
+
+      .sigma-icon-btn,
+      .sigma-kebab-btn {
+        width: 34px;
+        height: 34px;
+      }
+
+      main#sigma-social-screen {
+        padding: 0.85rem 0.75rem 5.25rem;
+      }
+
+      .sigma-card {
+        padding: 1rem;
+        border-radius: 12px;
+        margin-bottom: 0.9rem;
+      }
+
+      .sigma-bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 35;
+        background-color: var(--bg-surface);
+        border-top: 1px solid var(--border);
+        padding: 0.35rem 0.35rem calc(0.35rem + env(safe-area-inset-bottom));
+        justify-content: space-around;
+        align-items: center;
+        gap: 0.2rem;
+      }
+
+      .sigma-bottom-tab {
+        flex: 1;
+        min-width: 0;
+        background: transparent;
+        border: none;
+        border-radius: 10px;
+        padding: 0.35rem 0.2rem;
+        color: var(--text-secondary);
+        font-size: 0.7rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.15rem;
+        line-height: 1.15;
+      }
+
+      .sigma-bottom-tab span:first-child {
+        font-size: 1.05rem;
+      }
+
+      .sigma-bottom-tab.active {
+        color: var(--accent);
+        background-color: rgba(225, 29, 72, 0.12);
+        font-weight: 700;
+      }
+
+      .sigma-bottom-tab.pro-tab.active {
+        color: var(--pro-gold);
+        background-color: rgba(245, 158, 11, 0.14);
+      }
+    }
+
     @media (max-width: 600px) {
       .sigma-chat-shell {
         grid-template-columns: 1fr;
@@ -1499,6 +1589,14 @@
             <span>🛡️</span>
             <span>Panel de Fundador y Moderación</span>
           </button>
+          <button type="button" class="sigma-kebab-item" id="sigma-menu-methods-btn">
+            <span>⚡</span>
+            <span>Métodos de entrenamiento</span>
+          </button>
+          <button type="button" class="sigma-kebab-item" id="sigma-menu-coaches-btn">
+            <span>🥇</span>
+            <span>Coach</span>
+          </button>
           <button type="button" class="sigma-kebab-item pro-option" id="sigma-menu-pro-btn">
             <span>👑</span>
             <span id="sigma-menu-pro-label">Pasarte a SF Pro</span>
@@ -1520,6 +1618,7 @@
       </div>
     </div>
   </header>
+
   <!-- PANTALLA 1: ACCESO -->
   <section class="sigma-login-screen" id="sigma-login-screen">
     <div class="sigma-login-box">
@@ -2424,6 +2523,33 @@
       </section>
     </div>
   </main>
+
+  <nav class="sigma-bottom-nav sigma-hidden" id="sigma-bottom-nav" aria-label="Navegación móvil">
+    <button type="button" class="sigma-bottom-tab active" data-bottom-view="feed">
+      <span>🏠</span>
+      <span>Muro</span>
+    </button>
+    <button type="button" class="sigma-bottom-tab" data-bottom-view="routines">
+      <span>🏋️</span>
+      <span>Rutinas</span>
+    </button>
+    <button type="button" class="sigma-bottom-tab pro-tab sigma-hidden" data-pro-only-nav data-bottom-view="diets">
+      <span>🥗</span>
+      <span>Dietas</span>
+    </button>
+    <button type="button" class="sigma-bottom-tab pro-tab sigma-hidden" data-pro-only-nav data-bottom-view="ai-camera">
+      <span>📸</span>
+      <span>IA</span>
+    </button>
+    <button type="button" class="sigma-bottom-tab" data-bottom-view="messages">
+      <span>✉️</span>
+      <span>Mensajes</span>
+    </button>
+    <button type="button" class="sigma-bottom-tab" data-bottom-view="profile">
+      <span>👤</span>
+      <span>Perfil</span>
+    </button>
+  </nav>
   <script>
     (function () {
       const STORAGE_KEY = "sigma_fitness_users_v1";
@@ -3518,6 +3644,10 @@
           chip.classList.toggle("active", chip.getAttribute("data-nav-view") === viewName);
         });
 
+        document.querySelectorAll(".sigma-bottom-tab[data-bottom-view]").forEach((tab) => {
+          tab.classList.toggle("active", tab.getAttribute("data-bottom-view") === viewName);
+        });
+
         const msgBtn = document.getElementById("sigma-header-messages-btn");
         if (msgBtn) msgBtn.classList.toggle("active", viewName === "messages");
 
@@ -4282,8 +4412,10 @@
 
         const loginScreen = document.getElementById("sigma-login-screen");
         const socialScreen = document.getElementById("sigma-social-screen");
+        const bottomNav = document.getElementById("sigma-bottom-nav");
         if (loginScreen) loginScreen.classList.add("sigma-hidden");
         if (socialScreen) socialScreen.classList.remove("sigma-hidden");
+        if (bottomNav) bottomNav.classList.remove("sigma-hidden");
 
         syncProNavigation();
         syncFounderUiAccess();
@@ -4305,7 +4437,9 @@
 
         const loginScreen = document.getElementById("sigma-login-screen");
         const socialScreen = document.getElementById("sigma-social-screen");
+        const bottomNav = document.getElementById("sigma-bottom-nav");
         if (socialScreen) socialScreen.classList.add("sigma-hidden");
+        if (bottomNav) bottomNav.classList.add("sigma-hidden");
         if (loginScreen) loginScreen.classList.remove("sigma-hidden");
 
         const savedEmail = localStorage.getItem(REMEMBER_KEY) || FOUNDER_EMAIL;
@@ -5049,6 +5183,13 @@
         });
       });
 
+      document.querySelectorAll(".sigma-bottom-tab[data-bottom-view]").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const targetView = tab.getAttribute("data-bottom-view");
+          if (targetView) setView(targetView);
+        });
+      });
+
       document.getElementById("sigma-header-profile-btn")?.addEventListener("click", () => {
         setView("profile");
       });
@@ -5073,6 +5214,16 @@
         if (isCurrentUserFounder()) {
           setView("founder");
         }
+      });
+
+      document.getElementById("sigma-menu-methods-btn")?.addEventListener("click", () => {
+        closeMainMenu();
+        setView("methods");
+      });
+
+      document.getElementById("sigma-menu-coaches-btn")?.addEventListener("click", () => {
+        closeMainMenu();
+        setView("coaches");
       });
 
       document.getElementById("sigma-menu-pro-btn")?.addEventListener("click", () => {
