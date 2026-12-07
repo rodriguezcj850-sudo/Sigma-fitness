@@ -82,7 +82,7 @@
     .sigma-header-left {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.65rem;
       min-width: 0;
       flex-wrap: wrap;
     }
@@ -104,23 +104,6 @@
       font-weight: 700;
       padding: 0.15rem 0.45rem;
       border-radius: 999px;
-    }
-
-    .sigma-sf-mark {
-      background: transparent;
-      color: var(--text-primary);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.22rem 0.6rem;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .sigma-sf-mark:hover {
-      border-color: var(--accent);
-      color: var(--accent);
     }
 
     .sigma-nav-chips {
@@ -326,7 +309,6 @@
       padding: 1.5rem 1rem 2.5rem;
     }
 
-    /* Estudio de Cámara tipo Instagram / TikTok */
     .sigma-camera-studio {
       position: fixed;
       inset: 0;
@@ -579,7 +561,6 @@
       50% { transform: scale(1.07); }
     }
 
-    /* Mensajes en dos pantallas limpias en móvil */
     .sigma-messages-layout {
       display: grid;
       grid-template-columns: 270px 1fr;
@@ -1915,13 +1896,7 @@
         <span>SigmaFitness</span>
         <span class="sigma-brand-badge">APP</span>
       </div>
-      <button type="button" class="sigma-sf-mark sigma-hidden" id="sigma-header-sf-brand" title="Ir al muro principal de Sigma Fitness">
-        SF
-      </button>
-      <nav class="sigma-nav-chips" aria-label="Navegación rápida SF">
-        <button type="button" class="sigma-nav-chip active" data-nav-view="feed">Muro</button>
-        <button type="button" class="sigma-nav-chip" data-nav-view="routines">Rutinas</button>
-        <button type="button" class="sigma-nav-chip" data-nav-view="methods">Métodos</button>
+      <nav id="sigma-nav-chips" class="sigma-nav-chips sigma-hidden" aria-label="Navegación rápida SF">
         <button type="button" class="sigma-nav-chip" data-nav-view="coaches">Coach</button>
         <button type="button" class="sigma-nav-chip sigma-hidden" data-nav-view="diets" data-pro-only-nav="true">Dietas</button>
         <button type="button" class="sigma-nav-chip sigma-hidden" data-nav-view="ai-camera" data-pro-only-nav="true">IA Comidas</button>
@@ -1972,14 +1947,6 @@
           <button type="button" class="sigma-kebab-item pro-option sigma-hidden" id="sigma-menu-founder-btn" data-founder-only-nav="true">
             <span>🛡️</span>
             <span>Panel del Fundador</span>
-          </button>
-          <button type="button" class="sigma-kebab-item" id="sigma-menu-methods-btn">
-            <span>⚡</span>
-            <span>Métodos</span>
-          </button>
-          <button type="button" class="sigma-kebab-item" id="sigma-menu-coaches-btn">
-            <span>🏋️</span>
-            <span>Coach</span>
           </button>
           <button type="button" class="sigma-kebab-item pro-option" id="sigma-menu-pro-btn">
             <span>👑</span>
@@ -2299,7 +2266,7 @@
         </div>
       </div>
 
-      <!-- Vista de Mensajes Cifrados (dos pantallas limpias en móvil) -->
+      <!-- Vista de Mensajes Cifrados -->
       <div id="sigma-messages-section" class="sigma-card sigma-hidden">
         <div class="sigma-section-top">
           <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
@@ -2752,9 +2719,9 @@
       <span class="sigma-bottom-icon">🏋️</span>
       <span>Rutinas</span>
     </button>
-    <button type="button" class="sigma-bottom-tab" data-bottom-view="messages">
-      <span class="sigma-bottom-icon">✉️</span>
-      <span>Mensajes</span>
+    <button type="button" class="sigma-bottom-tab" data-bottom-view="methods">
+      <span class="sigma-bottom-icon">⚡</span>
+      <span>Métodos</span>
     </button>
     <button type="button" class="sigma-bottom-tab" data-bottom-view="profile">
       <span class="sigma-bottom-icon">👤</span>
@@ -3454,8 +3421,8 @@
 
       const loginScreen = document.getElementById("sigma-login-screen");
       const socialScreen = document.getElementById("sigma-social-screen");
+      const navChipsEl = document.getElementById("sigma-nav-chips");
       const headerUser = document.getElementById("sigma-header-user");
-      const headerSfBrandBtn = document.getElementById("sigma-header-sf-brand");
       const headerMessagesBtn = document.getElementById("sigma-header-messages-btn");
       const headerProfileBtn = document.getElementById("sigma-header-profile-btn");
       const searchToggleBtn = document.getElementById("sigma-search-toggle");
@@ -3541,14 +3508,12 @@
         });
         document.querySelectorAll(".sigma-bottom-tab").forEach((tab) => {
           const tabView = tab.getAttribute("data-bottom-view");
-          const isActive =
-            tabView === viewName ||
-            (tabView === "routines" && (viewName === "methods" || viewName === "coaches"));
-          tab.classList.toggle("active", isActive);
+          tab.classList.toggle("active", tabView === viewName);
         });
       }
 
       function showSection(sectionName) {
+        if (!getSession()) return;
         closeAllKebabMenus();
         syncRoleBasedUi();
 
@@ -3631,7 +3596,7 @@
 
         loginScreen.classList.add("sigma-hidden");
         socialScreen.classList.remove("sigma-hidden");
-        headerSfBrandBtn.classList.remove("sigma-hidden");
+        if (navChipsEl) navChipsEl.classList.remove("sigma-hidden");
         headerMessagesBtn.classList.remove("sigma-hidden");
         headerProfileBtn.classList.remove("sigma-hidden");
         searchToggleBtn.classList.remove("sigma-hidden");
@@ -3655,7 +3620,7 @@
         mobileChatOpen = false;
         loginScreen.classList.remove("sigma-hidden");
         socialScreen.classList.add("sigma-hidden");
-        headerSfBrandBtn.classList.add("sigma-hidden");
+        if (navChipsEl) navChipsEl.classList.add("sigma-hidden");
         headerMessagesBtn.classList.add("sigma-hidden");
         headerProfileBtn.classList.add("sigma-hidden");
         searchToggleBtn.classList.add("sigma-hidden");
@@ -3692,12 +3657,9 @@
         }
       }
 
-      document.getElementById("sigma-header-sf-brand").addEventListener("click", () => {
-        showSection("feed");
-      });
-
       document.querySelectorAll("[data-nav-view]").forEach((chip) => {
         chip.addEventListener("click", () => {
+          if (!getSession()) return;
           const targetView = chip.getAttribute("data-nav-view");
           if (targetView) showSection(targetView);
         });
@@ -3705,6 +3667,7 @@
 
       document.querySelectorAll("[data-bottom-view]").forEach((tab) => {
         tab.addEventListener("click", () => {
+          if (!getSession()) return;
           const targetView = tab.getAttribute("data-bottom-view");
           if (targetView) showSection(targetView);
         });
@@ -3729,16 +3692,6 @@
       document.getElementById("sigma-menu-founder-btn").addEventListener("click", () => {
         closeAllKebabMenus();
         showSection("founder");
-      });
-
-      document.getElementById("sigma-menu-methods-btn").addEventListener("click", () => {
-        closeAllKebabMenus();
-        showSection("methods");
-      });
-
-      document.getElementById("sigma-menu-coaches-btn").addEventListener("click", () => {
-        closeAllKebabMenus();
-        showSection("coaches");
       });
 
       document.getElementById("sigma-menu-pro-btn").addEventListener("click", () => {
