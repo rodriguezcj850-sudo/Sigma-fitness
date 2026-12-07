@@ -51,6 +51,10 @@
       padding: 0;
     }
 
+    html {
+      overflow-x: clip;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background-color: var(--bg-app);
@@ -60,6 +64,8 @@
       flex-direction: column;
       transition: background-color 0.2s ease, color 0.2s ease;
       padding-bottom: 5.2rem;
+      overflow-x: clip;
+      max-width: 100vw;
     }
 
     .sigma-hidden {
@@ -77,6 +83,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
+      max-width: 100%;
     }
 
     .sigma-header-left {
@@ -306,7 +313,10 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 1.5rem 1rem 2.5rem;
+      padding: 1.25rem 0.85rem 2.5rem;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
     }
 
     .sigma-camera-studio {
@@ -563,10 +573,24 @@
 
     .sigma-messages-layout {
       display: grid;
-      grid-template-columns: 270px 1fr;
+      grid-template-columns: 270px minmax(0, 1fr);
       gap: 1rem;
       margin-top: 0.85rem;
       min-height: 430px;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .sigma-chat-sidebar,
+    .sigma-chat-room {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .sigma-thread-btn {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .sigma-chat-mobile-back {
@@ -585,8 +609,8 @@
 
     @media (max-width: 768px) {
       .sigma-messages-layout {
-        grid-template-columns: 1fr;
-        min-height: 62vh;
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 58vh;
         gap: 0.65rem;
       }
 
@@ -679,6 +703,8 @@
     .sigma-field select,
     .sigma-field textarea {
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -758,6 +784,7 @@
 
     .sigma-btn {
       width: 100%;
+      max-width: 100%;
       background: var(--accent);
       color: #fff;
       border: none;
@@ -792,11 +819,12 @@
       gap: 0.5rem;
       flex-wrap: wrap;
       margin-top: 0.65rem;
+      max-width: 100%;
     }
 
     .sigma-btn-row .sigma-btn {
       flex: 1;
-      min-width: 130px;
+      min-width: 120px;
     }
 
     .sigma-biometric-box {
@@ -833,6 +861,7 @@
       font-size: 0.86rem;
       min-height: 1.2rem;
       color: var(--danger);
+      word-break: break-word;
     }
 
     .sigma-feedback.ok {
@@ -842,6 +871,7 @@
     .sigma-social-shell {
       width: 100%;
       max-width: 680px;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       gap: 1.1rem;
@@ -851,8 +881,12 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 1.25rem;
+      padding: 1.15rem;
       box-shadow: var(--shadow);
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
     }
 
     .sigma-search-panel {
@@ -869,10 +903,12 @@
       display: flex;
       gap: 0.5rem;
       align-items: center;
+      min-width: 0;
     }
 
     .sigma-search-top input {
       flex: 1;
+      min-width: 0;
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -918,6 +954,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .sigma-result-item > div {
+      min-width: 0;
+      flex: 1;
+      word-break: break-word;
     }
 
     .sigma-badge {
@@ -929,6 +973,7 @@
       color: var(--text-secondary);
       border: 1px solid var(--border);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .sigma-verified-badge {
@@ -984,6 +1029,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
+      flex-shrink: 0;
     }
 
     .sigma-media-btn:hover {
@@ -1017,17 +1063,21 @@
       display: flex;
       flex-direction: column;
       gap: 1rem;
+      min-width: 0;
+      width: 100%;
     }
 
     .sigma-post-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1rem;
+      padding: 0.95rem;
       display: flex;
       flex-direction: column;
       gap: 0.7rem;
+      width: 100%;
       max-width: 100%;
+      min-width: 0;
       overflow: hidden;
     }
 
@@ -1036,6 +1086,12 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 0.5rem;
+      min-width: 0;
+    }
+
+    .sigma-post-header > div:first-child {
+      min-width: 0;
+      flex: 1;
     }
 
     .sigma-post-author {
@@ -1045,17 +1101,20 @@
       align-items: center;
       gap: 0.4rem;
       flex-wrap: wrap;
+      word-break: break-word;
     }
 
     .sigma-post-meta {
       font-size: 0.78rem;
       color: var(--text-secondary);
+      word-break: break-word;
     }
 
     .sigma-post-text {
       font-size: 0.94rem;
       line-height: 1.48;
       white-space: pre-wrap;
+      overflow-wrap: anywhere;
       word-break: break-word;
     }
 
@@ -1235,15 +1294,18 @@
       border-radius: 10px;
       padding: 0.5rem 0.7rem;
       font-size: 0.84rem;
+      overflow-wrap: anywhere;
     }
 
     .sigma-comment-form {
       display: flex;
       gap: 0.45rem;
+      min-width: 0;
     }
 
     .sigma-comment-form input {
       flex: 1;
+      min-width: 0;
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 9px;
@@ -1261,15 +1323,17 @@
       width: auto;
       padding: 0.5rem 0.85rem;
       font-size: 0.84rem;
+      flex-shrink: 0;
     }
 
     .sigma-section-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
       margin-bottom: 1rem;
+      min-width: 0;
     }
 
     .sigma-section-title {
@@ -1286,6 +1350,7 @@
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .sigma-back-btn:hover {
@@ -1314,7 +1379,7 @@
     .sigma-profile-main-row {
       display: flex;
       align-items: center;
-      gap: 1.1rem;
+      gap: 1rem;
       flex-wrap: wrap;
     }
 
@@ -1365,18 +1430,20 @@
 
     .sigma-profile-stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.6rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.55rem;
       flex: 1;
-      min-width: 210px;
+      min-width: 0;
+      width: 100%;
     }
 
     .sigma-stat-box {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 0.65rem 0.5rem;
+      padding: 0.65rem 0.45rem;
       text-align: center;
+      min-width: 0;
     }
 
     .sigma-stat-num {
@@ -1415,6 +1482,7 @@
       color: var(--text-primary);
       line-height: 1.45;
       white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
 
     .sigma-profile-edit-form {
@@ -1435,7 +1503,7 @@
 
     .sigma-profile-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.45rem;
       margin-top: 0.75rem;
     }
@@ -1470,20 +1538,27 @@
     .sigma-chat-sidebar {
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.55rem;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
     }
 
     .sigma-thread-btn {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 0.7rem 0.8rem;
+      padding: 0.7rem 0.75rem;
       color: var(--text-primary);
       text-align: left;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 0.65rem;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
@@ -1509,12 +1584,16 @@
     .sigma-thread-info {
       min-width: 0;
       flex: 1;
+      overflow: hidden;
     }
 
     .sigma-thread-name {
       font-weight: 700;
       font-size: 0.9rem;
       display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .sigma-thread-sub {
@@ -1530,11 +1609,15 @@
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 0.9rem;
+      padding: 0.85rem;
       display: flex;
       flex-direction: column;
       gap: 0.75rem;
       min-height: 380px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
     }
 
     .sigma-chat-room-header {
@@ -1545,6 +1628,7 @@
       border-bottom: 1px solid var(--border);
       padding-bottom: 0.65rem;
       flex-wrap: wrap;
+      min-width: 0;
     }
 
     .sigma-crypto-pill {
@@ -1555,6 +1639,7 @@
       background: rgba(16, 185, 129, 0.14);
       color: var(--success);
       border: 1px solid rgba(16, 185, 129, 0.35);
+      white-space: nowrap;
     }
 
     .sigma-chat-messages {
@@ -1565,14 +1650,16 @@
       max-height: 290px;
       overflow-y: auto;
       padding-right: 0.2rem;
+      min-width: 0;
     }
 
     .sigma-msg-bubble {
-      max-width: 82%;
+      max-width: 86%;
       border-radius: 12px;
       padding: 0.55rem 0.75rem;
       font-size: 0.88rem;
       line-height: 1.4;
+      overflow-wrap: anywhere;
       word-break: break-word;
     }
 
@@ -1596,15 +1683,19 @@
       display: flex;
       align-items: center;
       gap: 0.3rem;
+      flex-wrap: wrap;
     }
 
     .sigma-chat-form {
       display: flex;
       gap: 0.5rem;
+      min-width: 0;
+      width: 100%;
     }
 
     .sigma-chat-form input {
       flex: 1;
+      min-width: 0;
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -1620,7 +1711,8 @@
 
     .sigma-chat-form .sigma-btn {
       width: auto;
-      padding: 0.6rem 1rem;
+      padding: 0.6rem 0.95rem;
+      flex-shrink: 0;
     }
 
     .sigma-settings-list {
@@ -1633,23 +1725,32 @@
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 0.9rem 1rem;
+      padding: 0.85rem 0.95rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
       flex-wrap: wrap;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .sigma-setting-row > div:first-child {
+      min-width: 0;
+      flex: 1;
     }
 
     .sigma-setting-title {
       font-weight: 700;
       font-size: 0.94rem;
+      word-break: break-word;
     }
 
     .sigma-setting-desc {
       font-size: 0.8rem;
       color: var(--text-secondary);
       margin-top: 0.15rem;
+      word-break: break-word;
     }
 
     .sigma-setting-row .sigma-btn {
@@ -1666,34 +1767,40 @@
       color: var(--text-primary);
       font-size: 0.85rem;
       outline: none;
+      max-width: 100%;
     }
 
     .sigma-verif-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 0.95rem 1rem;
+      padding: 0.9rem;
       display: flex;
       flex-direction: column;
       gap: 0.75rem;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .sigma-feature-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 0.85rem;
       margin-top: 0.5rem;
+      width: 100%;
     }
 
     .sigma-feature-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1rem;
+      padding: 0.95rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 0.75rem;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .sigma-feature-card.selected-plan {
@@ -1709,7 +1816,7 @@
 
     .sigma-pay-methods-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.55rem;
       margin-top: 0.75rem;
     }
@@ -1725,6 +1832,7 @@
       display: flex;
       flex-direction: column;
       gap: 0.2rem;
+      min-width: 0;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
@@ -1764,6 +1872,7 @@
       gap: 0.5rem;
       font-size: 0.84rem;
       flex-wrap: wrap;
+      overflow-wrap: anywhere;
     }
 
     .sigma-pay-copy-btn {
@@ -1775,6 +1884,7 @@
       font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .sigma-pay-copy-btn:hover {
@@ -1797,6 +1907,7 @@
       margin-top: 0.55rem;
       font-size: 0.88rem;
       line-height: 1.45;
+      overflow-wrap: anywhere;
     }
 
     .sigma-exercise-list {
@@ -1823,6 +1934,8 @@
       display: flex;
       flex-direction: column;
       gap: 0.45rem;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .sigma-bottom-nav {
@@ -1833,7 +1946,7 @@
       background: var(--bg-elevated);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       padding: 0.35rem 0.4rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
       z-index: 45;
       box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
@@ -1868,7 +1981,16 @@
 
     @media (max-width: 520px) {
       .sigma-header {
-        padding: 0.75rem 0.85rem;
+        padding: 0.7rem 0.75rem;
+      }
+
+      .sigma-main {
+        padding: 0.85rem 0.6rem 5.4rem;
+      }
+
+      .sigma-card {
+        padding: 0.9rem;
+        border-radius: 14px;
       }
 
       .sigma-nav-chips {
@@ -2147,7 +2269,7 @@
       </div>
 
       <!-- Vista principal: Muro -->
-      <div id="sigma-feed-view" style="display: flex; flex-direction: column; gap: 1.1rem;">
+      <div id="sigma-feed-view" style="display: flex; flex-direction: column; gap: 1.1rem; min-width: 0; max-width: 100%;">
         <div class="sigma-card">
           <h2 class="sigma-composer-title">¿Qué estás pensando o entrenando hoy?</h2>
           <form id="sigma-post-form">
@@ -2183,7 +2305,7 @@
         <div class="sigma-profile-hero">
           <div class="sigma-profile-topbar">
             <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-              <span id="sigma-prof-handle-title" class="sigma-profile-handle-title">@usuario_sf</span>
+              <span id="sigma-prof-handle-title" class="sigma-profile-handle-title">@juan_rodriguez</span>
               <span id="sigma-prof-role-badge" class="sigma-badge">Fundador</span>
               <span id="sigma-prof-verified-badge" class="sigma-verified-badge sigma-hidden">✓ Verificado</span>
             </div>
@@ -2223,10 +2345,10 @@
 
           <div class="sigma-profile-bio-block">
             <div class="sigma-profile-name">
-              <span id="sigma-prof-name">Usuario</span>
+              <span id="sigma-prof-name">Juan Luis Rodríguez</span>
               <span id="sigma-prof-inline-verified" class="sigma-verified-badge sigma-hidden">✓ Verificado</span>
             </div>
-            <div id="sigma-prof-username" class="sigma-profile-handle">@usuario_sf</div>
+            <div id="sigma-prof-username" class="sigma-profile-handle">@juan_rodriguez</div>
             <div id="sigma-prof-bio" class="sigma-profile-bio">Disciplina, fuerza y constancia en SF.</div>
             <div id="sigma-prof-verif-note" class="sigma-post-meta sigma-hidden"></div>
           </div>
@@ -2242,7 +2364,7 @@
             </div>
             <div class="sigma-field" style="margin-bottom: 0;">
               <label for="sigma-edit-username">Nombre de usuario (@usuario)</label>
-              <input id="sigma-edit-username" type="text" placeholder="@tu_usuario" />
+              <input id="sigma-edit-username" type="text" placeholder="@juan_rodriguez" />
             </div>
             <div class="sigma-field" style="margin-bottom: 0;">
               <label for="sigma-edit-bio">Biografía</label>
@@ -2269,7 +2391,7 @@
       <!-- Vista de Mensajes Cifrados -->
       <div id="sigma-messages-section" class="sigma-card sigma-hidden">
         <div class="sigma-section-top">
-          <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; min-width: 0;">
             <button type="button" id="sigma-chat-mobile-back" class="sigma-chat-mobile-back">← Chats</button>
             <h2 class="sigma-section-title">Mensajes SF</h2>
             <span class="sigma-crypto-pill">🔒 Cifrado E2E</span>
@@ -2953,7 +3075,7 @@
         {
           id: "coach-1",
           name: "Juan Luis Rodríguez",
-          handle: "@juanluis_sf",
+          handle: "@juan_rodriguez",
           specialty: "Fuerza, hipertrofia y reprogramación física",
           availability: "Disponible · SF",
           bio: "Fundador de Sigma Fitness. Acompañamiento práctico en fuerza, composición corporal y hábitos sostenibles.",
@@ -2984,7 +3106,7 @@
 
       const DEFAULT_PROFILE = {
         name: "Juan Luis Rodríguez",
-        username: "@juanluis_sf",
+        username: "@juan_rodriguez",
         bio: "Fundador de Sigma Fitness · Disciplina, fuerza y constancia real.",
         avatarUrl: "",
         followers: 5500,
@@ -3053,7 +3175,7 @@
         {
           id: "post-seed-1",
           author: "Juan Luis Rodríguez",
-          handle: "@juanluis_sf",
+          handle: "@juan_rodriguez",
           role: "Entrenador",
           verified: true,
           isFounder: true,
@@ -3271,9 +3393,11 @@
         if (session && !saved) {
           if (session.name) base.name = session.name;
           if (session.email) {
-            const handleBase = session.email.split("@")[0].replace(/[^a-zA-Z0-9_]/g, "_").toLowerCase();
-            base.username = "@" + (handleBase || "atleta_sf");
+            base.username = isFounderEmail(session.email) ? "@juan_rodriguez" : "@juan_rodriguez";
           }
+        }
+        if (!base.username || base.username.toLowerCase() === "@atleta" || base.username.toLowerCase() === "@atleta_sf") {
+          base.username = "@juan_rodriguez";
         }
         return base;
       }
@@ -3488,7 +3612,7 @@
         if (prof.avatarUrl) {
           btn.innerHTML = `<img src="${escapeAttr(prof.avatarUrl)}" alt="${escapeAttr(prof.name)}" />`;
         } else {
-          const initial = (prof.name || "U").trim().charAt(0).toUpperCase() || "👤";
+          const initial = (prof.name || "J").trim().charAt(0).toUpperCase() || "👤";
           btn.textContent = initial;
         }
       }
@@ -3591,6 +3715,9 @@
           prof.isFounder = true;
           prof.email = FOUNDER_EMAIL;
           if (!prof.name) prof.name = "Juan Luis Rodríguez";
+          if (!prof.username || prof.username.toLowerCase() === "@atleta" || prof.username.toLowerCase() === "@atleta_sf") {
+            prof.username = "@juan_rodriguez";
+          }
           saveProfile(prof);
         }
 
@@ -3603,7 +3730,7 @@
         mainKebabWrap.classList.remove("sigma-hidden");
         bottomNavEl.classList.remove("sigma-hidden");
 
-        const displayName = (prof && prof.name) || (userObj && userObj.name) || (userObj && userObj.email) || "Usuario";
+        const displayName = (prof && prof.name) || (userObj && userObj.name) || (userObj && userObj.email) || "Juan Luis Rodríguez";
         headerUser.textContent = founder ? `${displayName} · Fundador` : displayName;
 
         syncRoleBasedUi();
@@ -3852,7 +3979,7 @@
         const emailInput =
           normalizeEmail(document.getElementById("sigma-in-email").value) ||
           normalizeEmail(localStorage.getItem(REMEMBER_EMAIL_KEY)) ||
-          "atleta@sigmafitness.app";
+          FOUNDER_EMAIL;
 
         const ban = getActiveBanForUser(emailInput);
         if (ban) {
@@ -3942,7 +4069,7 @@
           const matchedUser = users.find((u) => normalizeEmail(u.email) === normalizeEmail(savedCred.email));
           const sessionUser = matchedUser
             ? { name: matchedUser.name, email: matchedUser.email, role: matchedUser.role || "Atleta" }
-            : { name: "Atleta SF", email: savedCred.email, role: "Atleta" };
+            : { name: "Juan Luis Rodríguez", email: savedCred.email, role: "Atleta" };
 
           const banByName = getActiveBanForUser(sessionUser.name);
           if (banByName) {
@@ -4458,8 +4585,8 @@
         const session = getSession();
         const prof = getProfile();
         const founder = isCurrentUserFounder();
-        const authorName = (prof && prof.name) || (session && session.name) || "Usuario SF";
-        const authorHandle = (prof && prof.username) || "@usuario_sf";
+        const authorName = (prof && prof.name) || (session && session.name) || "Juan Luis Rodríguez";
+        const authorHandle = (prof && prof.username) || "@juan_rodriguez";
         const authorRole = founder ? "Fundador" : (session && session.role) || "Atleta";
         const isVerified = founder ? true : Boolean(prof && prof.verified);
 
@@ -4866,7 +4993,7 @@
 
         const session = getSession();
         const prof = getProfile();
-        const commenterName = (prof && prof.name) || (session && session.name) || "Usuario SF";
+        const commenterName = (prof && prof.name) || (session && session.name) || "Juan Luis Rodríguez";
 
         posts[idx].comments = Array.isArray(posts[idx].comments) ? posts[idx].comments : [];
         posts[idx].comments.push({
@@ -4993,13 +5120,13 @@
         const myPosts = getUserPosts(prof);
         const mediaPosts = myPosts.filter((p) => p.mediaUrl);
 
-        const cleanHandle = (prof.username || "@usuario_sf").startsWith("@")
+        const cleanHandle = (prof.username || "@juan_rodriguez").startsWith("@")
           ? prof.username
-          : "@" + (prof.username || "usuario_sf");
+          : "@" + (prof.username || "juan_rodriguez");
 
         profHandleTitleEl.textContent = cleanHandle;
         profUsernameEl.textContent = cleanHandle;
-        profNameEl.textContent = prof.name || "Usuario";
+        profNameEl.textContent = prof.name || "Juan Luis Rodríguez";
         profBioEl.textContent = prof.bio || "Disciplina, fuerza y constancia en SF.";
         profRoleBadgeEl.textContent = founder ? "Fundador" : (session && session.role) || "Atleta";
 
@@ -5021,7 +5148,7 @@
         if (prof.avatarUrl) {
           profAvatarBoxEl.innerHTML = `<img src="${escapeAttr(prof.avatarUrl)}" alt="${escapeAttr(prof.name)}" />`;
         } else {
-          const initial = (prof.name || "U").trim().charAt(0).toUpperCase() || "👤";
+          const initial = (prof.name || "J").trim().charAt(0).toUpperCase() || "👤";
           profAvatarBoxEl.textContent = initial;
         }
 
@@ -5058,7 +5185,7 @@
       editProfileBtn.addEventListener("click", () => {
         const prof = getProfile();
         editNameInput.value = prof.name || "";
-        editUsernameInput.value = prof.username || "@usuario_sf";
+        editUsernameInput.value = prof.username || "@juan_rodriguez";
         editBioInput.value = prof.bio || "";
         editProfileForm.classList.remove("sigma-hidden");
         setFeedback(profileMsgEl, "", false);
@@ -5077,7 +5204,7 @@
           setFeedback(profileMsgEl, "El nombre no puede estar vacío.", false);
           return;
         }
-        if (!nextUsername) nextUsername = "@usuario_sf";
+        if (!nextUsername) nextUsername = "@juan_rodriguez";
         if (!nextUsername.startsWith("@")) nextUsername = "@" + nextUsername;
 
         const nextBio = editBioInput.value.trim();
@@ -5195,8 +5322,8 @@
         if (!currentThread) return;
 
         chatRoomHeaderEl.innerHTML = `
-          <div>
-            <div style="font-weight: 700; font-size: 0.96rem;">${escapeHtml(currentThread.name)}</div>
+          <div style="min-width:0; flex:1;">
+            <div style="font-weight: 700; font-size: 0.96rem; overflow-wrap:anywhere;">${escapeHtml(currentThread.name)}</div>
             <div class="sigma-post-meta">${escapeHtml(currentThread.role || "Comunidad SF")}</div>
           </div>
           <span class="sigma-crypto-pill">🔒 Canal cifrado</span>
