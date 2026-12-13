@@ -18,7 +18,7 @@ window.SigmaConfig = (function () {
   const BANS_KEY = "sigma_fitness_bans_v1";
   const BIO_CRED_KEY = "sigma_fitness_biometric_cred_v1";
 
-  const FOUNDER_EMAIL = "sigmaf.group@gmail.com";
+  const FOUNDER_EMAIL = "rodriguezcj850@gmail.com";
   const FOUNDER_PHONE = "0414-5574866";
   const VERIFIED_TRAINER_LABEL = "Verificado entrenador";
 
