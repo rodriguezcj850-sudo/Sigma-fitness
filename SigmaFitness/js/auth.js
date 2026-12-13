@@ -210,7 +210,7 @@ window.SigmaAuth = (function () {
     return C.VERIFIED_TRAINER_LABEL;
   }
 
-  function syncHeaderAndNavigation(session) {
+function syncHeaderAndNavigation(session) {
     const userLabel = document.getElementById("sigma-header-user");
     const authSection = document.getElementById("sigma-auth-section");
     const appSection = document.getElementById("sigma-app-section");
@@ -220,34 +220,38 @@ window.SigmaAuth = (function () {
 
     if (session && session.email) {
       const founder = C.isFounderEmail(session.email);
-      userLabel.textContent = session.name || session.email;
-      userLabel.classList.remove("sigma-hidden");
-      logoutBtn.classList.remove("sigma-hidden");
-      authSection.classList.add("sigma-hidden");
-      appSection.classList.remove("sigma-hidden");
-      bottomNav.classList.remove("sigma-hidden");
+      if (userLabel) {
+        userLabel.textContent = session.name || session.email;
+        userLabel.classList.remove("sigma-hidden");
+      }
+      if (logoutBtn) logoutBtn.classList.remove("sigma-hidden");
+      if (authSection) authSection.classList.add("sigma-hidden");
+      if (appSection) appSection.classList.remove("sigma-hidden");
+      if (bottomNav) bottomNav.classList.remove("sigma-hidden");
       if (modMenuItem) {
         modMenuItem.classList.toggle("sigma-hidden", !founder);
       }
       renderBiometricStatus();
     } else {
-      userLabel.textContent = "";
-      userLabel.classList.add("sigma-hidden");
-      logoutBtn.classList.add("sigma-hidden");
-      authSection.classList.remove("sigma-hidden");
-      appSection.classList.add("sigma-hidden");
-      bottomNav.classList.add("sigma-hidden");
+      if (userLabel) {
+        userLabel.textContent = "";
+        userLabel.classList.add("sigma-hidden");
+      }
+      if (logoutBtn) logoutBtn.classList.add("sigma-hidden");
+      if (authSection) authSection.classList.remove("sigma-hidden");
+      if (appSection) appSection.classList.add("sigma-hidden");
+      if (bottomNav) bottomNav.classList.add("sigma-hidden");
       if (modMenuItem) {
         modMenuItem.classList.add("sigma-hidden");
       }
-      const savedEmail = localStorage.getItem(C.REMEMBER_EMAIL_KEY);
+      const savedEmail = localStorage.getItem(C.REMEMBER_EMAIL_KEY) || C.FOUNDER_EMAIL;
       const emailInput = document.getElementById("sigma-email");
       const rememberCheck = document.getElementById("sigma-remember-me");
-      if (savedEmail && emailInput && !emailInput.value) {
+      if (emailInput && !emailInput.value && savedEmail) {
         emailInput.value = savedEmail;
       }
-      if (rememberCheck && savedEmail) {
-        rememberCheck.checked = true;
+      if (rememberCheck) {
+        rememberCheck.checked = Boolean(localStorage.getItem(C.REMEMBER_EMAIL_KEY));
       }
       renderBiometricStatus();
     }
