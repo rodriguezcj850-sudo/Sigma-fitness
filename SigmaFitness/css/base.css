@@ -1,1 +1,890 @@
+:root {
+  --bg-app: #09090b;
+  --bg-card: rgba(20, 20, 24, 0.88);
+  --bg-card-solid: #141418;
+  --bg-elevated: #1b1b20;
+  --bg-input: #111115;
+  --surface-2: #222229;
+  --surface-3: #2b2b34;
+  --text-primary: #f4f4f6;
+  --text-secondary: #a1a1aa;
+  --accent: #e11d48;
+  --accent-hover: #be123c;
+  --accent-soft: rgba(225, 29, 72, 0.16);
+  --accent-border: rgba(225, 29, 72, 0.34);
+  --accent-glow: rgba(225, 29, 72, 0.28);
+  --gold: #fbbf24;
+  --gold-soft: rgba(251, 191, 36, 0.14);
+  --gold-border: rgba(251, 191, 36, 0.32);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --danger: #f87171;
+  --success: #34d399;
+  --radius-xl: 24px;
+  --radius-lg: 20px;
+  --radius-md: 15px;
+  --radius-sm: 11px;
+  --shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.42);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.28);
+  --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --font-display: "Barlow Condensed", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body.sigma-theme-light {
+  --bg-app: #f4f4f7;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-solid: #ffffff;
+  --bg-elevated: #f8f8fb;
+  --bg-input: #f1f1f5;
+  --surface-2: #ececf2;
+  --surface-3: #e2e2ea;
+  --text-primary: #111115;
+  --text-secondary: #52525b;
+  --accent: #e11d48;
+  --accent-hover: #be123c;
+  --accent-soft: rgba(225, 29, 72, 0.11);
+  --accent-border: rgba(225, 29, 72, 0.28);
+  --accent-glow: rgba(225, 29, 72, 0.22);
+  --gold: #b45309;
+  --gold-soft: rgba(245, 158, 11, 0.14);
+  --gold-border: rgba(217, 119, 6, 0.32);
+  --border: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --danger: #dc2626;
+  --success: #059669;
+  --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.07);
+  --shadow-sm: 0 3px 10px rgba(15, 23, 42, 0.05);
+  --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-app);
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(225, 29, 72, 0.14), transparent 70%),
+    radial-gradient(ellipse 55% 35% at 88% 12%, rgba(251, 191, 36, 0.06), transparent 65%);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: clip;
+  padding-bottom: 84px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+body.sigma-theme-light {
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(225, 29, 72, 0.08), transparent 70%);
+}
+
+.lucide-ico {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.85;
+  flex-shrink: 0;
+}
+
+.lucide-ico-sm {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.9;
+  flex-shrink: 0;
+}
+
+.lucide-ico-lg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.85;
+  flex-shrink: 0;
+}
+
+.sigma-hidden {
+  display: none !important;
+}
+
+.sigma-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.1rem;
+  padding: 0.85rem 1.35rem;
+  background: rgba(11, 11, 14, 0.78);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-bottom: 1px solid var(--border);
+}
+
+body.sigma-theme-light .sigma-header {
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.sigma-header-left {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+.sigma-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.45rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  padding-top: 2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sigma-brand-badge {
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 0.18rem 0.45rem;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  color: #ffffff;
+  box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+.sigma-nav-chips {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.sigma-nav-chip {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.36rem 0.76rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.sigma-nav-chip:hover {
+  background: var(--surface-3);
+  color: var(--text-primary);
+}
+
+.sigma-nav-chip.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.sigma-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  flex-shrink: 0;
+}
+
+.sigma-header-user {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  max-width: 175px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 0.15rem;
+}
+
+.sigma-icon-btn,
+.sigma-kebab-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  box-shadow: var(--inner-highlight);
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+  padding: 0;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.sigma-icon-btn:hover,
+.sigma-kebab-btn:hover {
+  background: var(--surface-3);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.sigma-icon-btn.active,
+.sigma-kebab-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.sigma-kebab-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.sigma-kebab-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 215px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  padding: 0.35rem;
+  display: none;
+  flex-direction: column;
+  gap: 0.15rem;
+  z-index: 60;
+  animation: sigmaPopIn 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sigma-kebab-menu.open {
+  display: flex;
+}
+
+@keyframes sigmaPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sigma-kebab-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.56rem 0.72rem;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.52rem;
+  text-align: left;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.sigma-kebab-item:hover {
+  background: var(--surface-2);
+}
+
+.sigma-kebab-item.pro-option {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.sigma-kebab-item.pro-option:hover {
+  background: var(--gold-soft);
+}
+
+.sigma-kebab-item.saved {
+  color: var(--success);
+}
+
+.sigma-kebab-item.danger {
+  color: var(--danger);
+}
+
+.sigma-kebab-item.danger:hover {
+  background: rgba(248, 113, 113, 0.12);
+}
+
+.sigma-kebab-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0.25rem 0.35rem;
+}
+
+.sigma-bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: rgba(12, 12, 16, 0.84);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-top: 1px solid var(--border);
+  padding: 0.34rem 0.25rem calc(0.42rem + env(safe-area-inset-bottom));
+}
+
+body.sigma-theme-light .sigma-bottom-nav {
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.sigma-bottom-tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 0.36rem 0.15rem;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.22rem;
+  min-width: 0;
+  transition: color 0.15s ease, transform 0.14s ease;
+}
+
+.sigma-bottom-tab span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.sigma-bottom-tab.active {
+  color: var(--accent);
+}
+
+.sigma-bottom-tab.active::before {
+  content: "";
+  position: absolute;
+  top: -0.34rem;
+  width: 24px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), #fb7185);
+  box-shadow: 0 2px 10px var(--accent-glow);
+}
+
+.sigma-main {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 1.35rem 1rem 1.75rem;
+  min-width: 0;
+}
+
+.sigma-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.2rem 1.2rem;
+  box-shadow: var(--shadow-md), var(--inner-highlight);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.sigma-composer-trigger {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem 0.45rem 0.48rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: var(--inner-highlight);
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.sigma-composer-trigger:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+
+.sigma-composer-trigger-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.sigma-composer-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), #f59e0b);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.sigma-composer-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sigma-composer-prompt {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sigma-composer-trigger-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.sigma-composer-body {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  animation: sigmaPopIn 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sigma-workout-attach-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.sigma-workout-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.sigma-workout-chip-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  flex-wrap: wrap;
+}
+
+.sigma-composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.15rem;
+}
+
+.sigma-subtle-media-group {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: nowrap;
+}
+
+.sigma-subtle-media-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.sigma-subtle-media-btn.labeled {
+  width: auto;
+  height: auto;
+  padding: 0.4rem 0.68rem;
+  border-radius: 999px;
+  gap: 0.35rem;
+}
+
+.sigma-subtle-media-btn:hover,
+.sigma-subtle-media-btn.active {
+  background: var(--surface-2);
+  color: var(--text-primary);
+  border-color: var(--accent-border);
+}
+
+.sigma-remove-media-btn {
+  border: 1px solid rgba(248, 113, 113, 0.28);
+  background: rgba(248, 113, 113, 0.1);
+  color: var(--danger);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.36rem 0.58rem;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+
+.sigma-remove-media-btn:hover {
+  background: rgba(248, 113, 113, 0.18);
+}
+
+.sigma-btn-publish {
+  border: none;
+  border-radius: 999px;
+  padding: 0.52rem 1.15rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.36rem;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px var(--accent-glow), var(--inner-highlight);
+  transition: filter 0.16s ease, transform 0.13s ease;
+}
+
+.sigma-btn-publish:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+.sigma-auth-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 2rem 1.75rem;
+  box-shadow: var(--shadow), var(--inner-highlight);
+  max-width: 440px;
+  margin: 1.5rem auto;
+  backdrop-filter: blur(12px);
+}
+
+.sigma-auth-title {
+  font-family: var(--font-display);
+  font-size: 2.05rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.08;
+  padding-top: 2px;
+  margin-bottom: 0.45rem;
+}
+
+.sigma-auth-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.35rem;
+  line-height: 1.48;
+}
+
+.sigma-auth-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+  background: var(--bg-elevated);
+  padding: 0.3rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1.35rem;
+  border: 1px solid var(--border);
+}
+
+.sigma-auth-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.52rem 0.4rem;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.sigma-auth-tab.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  color: #ffffff;
+  box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+.sigma-field {
+  margin-bottom: 0.85rem;
+}
+
+.sigma-field label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 0.36rem;
+}
+
+.sigma-field input,
+.sigma-field textarea,
+.sigma-field select {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.72rem 0.88rem;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.94rem;
+  outline: none;
+  box-shadow: var(--inner-highlight);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.sigma-field input:focus,
+.sigma-field textarea:focus,
+.sigma-field select:focus {
+  border-color: var(--accent);
+  background: var(--bg-card-solid);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.sigma-field textarea {
+  min-height: 92px;
+  resize: vertical;
+  line-height: 1.48;
+}
+
+.sigma-password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sigma-password-wrap input {
+  padding-right: 2.8rem;
+}
+
+.sigma-password-toggle {
+  position: absolute;
+  right: 0.55rem;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.sigma-password-toggle:hover {
+  color: var(--text-primary);
+  background: var(--surface-2);
+}
+
+.sigma-auth-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+}
+
+.sigma-remember-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sigma-remember-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.sigma-btn {
+  width: 100%;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.72rem 0.95rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  box-shadow: 0 8px 20px var(--accent-glow), var(--inner-highlight);
+  transition: filter 0.16s ease, transform 0.13s ease;
+  text-decoration: none;
+}
+
+.sigma-btn:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+.sigma-btn.secondary {
+  background: var(--surface-2);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  box-shadow: var(--inner-highlight);
+}
+
+.sigma-btn.secondary:hover {
+  background: var(--surface-3);
+  border-color: var(--border-strong);
+}
+
+.sigma-btn.compact-ico-btn {
+  width: 42px;
+  flex: 0 0 42px;
+  padding: 0.72rem 0;
+}
+
+.sigma-btn-row {
+  display: flex;
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+  align-items: stretch;
+}
+
+.sigma-btn-row > .sigma-btn:not(.compact-ico-btn) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sigma-biometric-box {
+  margin-top: 1.05rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.sigma-biometric-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sigma-biometric-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.sigma-biometric-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.sigma-feedback {
+  margin-top: 0.75rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  min-height: 1.1em;
+  color: var(--danger);
+}
+
+.sigma-feedback.ok {
+  color: var(--success);
+}
+
+.sigma-ban-notice {
+  background: rgba(248, 113, 113, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.34);
+  color: var(--danger);
+  border-radius: var(--radius-md);
+  padding: 0.8rem 0.95rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.45;
+  margin-bottom: 1rem;
+}
 
