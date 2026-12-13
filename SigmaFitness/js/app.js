@@ -84,136 +84,89 @@
       });
     }
 
-    const authForm = document.getElementById("sigma-auth-form");
-    if (authForm) {
-      authForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const mode = A.getAuthMode();
-        const email = C.normalizeEmail(document.getElementById("sigma-email")?.value || "");
-        const nameInput = document.getElementById("sigma-name");
-        const passwordInput = document.getElementById("sigma-password");
-        const remember = Boolean(document.getElementById("sigma-remember-me")?.checked);
-        const feedback = document.getElementById("sigma-auth-feedback");
+  const loginForm =
+  document.getElementById("sigma-form-login") ||
+  document.getElementById("sigma-auth-form");
 
-        if (!email) {
-          C.setFeedback(feedback, "Ingresa tu correo electrónico.", false);
-          return;
-        }
+if (loginForm) {
+  loginForm.addEventListener("submit", (e) => {
+    e.preventDefault();
 
-        const banRecord = A.isUserBanned(email);
-        if (banRecord) {
-          const msg = banRecord.permanent
-            ? `Cuenta restringida de forma permanente. Motivo: ${banRecord.reason || "Normas SF"}.`
-            : `Cuenta restringida temporalmente. Motivo: ${banRecord.reason || "Normas SF"}.`;
-          C.setFeedback(feedback, msg, false);
-          return;
-        }
+    const mode = loginForm.id === "sigma-form-login"
+      ? "login"
+      : (typeof A.getAuthMode === "function" ? A.getAuthMode() : "login");
 
-        const users = A.getUsers();
+    const emailEl =
+      document.getElementById("sigma-in-email") ||
+      document.getElementById("sigma-email");
+    const passwordEl =
+      document.getElementById("sigma-in-password") ||
+      document.getElementById("sigma-password");
+    const nameEl = document.getElementById("sigma-name");
+    const rememberEl = document.getElementById("sigma-remember-me");
+    const feedback = document.getElementById("sigma-auth-feedback");
 
-        if (mode === "register") {
-          const name = (nameInput?.value || "").trim();
-          const password = String(passwordInput?.value || "");
-          if (!name) {
-            C.setFeedback(feedback, "Ingresa tu nombre completo.", false);
-            return;
-          }
-          if (password.length < 4) {
-            C.setFeedback(feedback, "La contraseña debe tener al menos 4 caracteres.", false);
-            return;
-          }
-          const existing = users.find((u) => C.normalizeEmail(u.email) === email);
-          if (existing) {
-            C.setFeedback(feedback, "Ese correo ya está registrado. Inicia sesión.", false);
-            return;
-          }
+    const email = C.normalizeEmail(emailEl?.value || "");
+    const password = passwordEl?.value || "";
+    const remember = Boolean(rememberEl?.checked);
 
-          const salt = `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
-          const newUser = {
-            id: `usr-${Date.now()}`,
-            name,
-            email,
-            passwordSalt: salt,
-            passwordHash: A.hashPassword(password, salt),
-            isFounder: C.isFounderEmail(email)
-          };
-          users.push(newUser);
+    if (!email) {
+      C.setFeedback(feedback, "Ingresa tu correo electrónico.", false);
+      return;
+    }
+
+    const banRecord = typeof A.isUserBanned === "function" ? A.isUserBanned(email) : null;
+    if (banRecord) {
+      C.setFeedback(feedback, "Esta cuenta está suspendida.", false);
+      return;
+    }
+
+    if (mode === "login") {
+      const users = typeof A.getUsers === "function" ? A.getUsers() : [];
+      let matched = users.find((u) => C.normalizeEmail(u.email || "") === email);
+
+      if (!matched && typeof C.isFounderEmail === "function" && C.isFounderEmail(email) && password === "Rodriguez0210") {
+        const salt = `sigma_${Date.now()}`;
+        matched = {
+          id: `user_${Date.now()}`,
+          name: "Juan Rodríguez",
+          email: C.FOUNDER_EMAIL,
+          role: "founder",
+          isFounder: true,
+          isModerator: true,
+          isVerifiedTrainer: true,
+          passwordSalt: salt,
+          passwordHash: A.hashPassword(password, salt)
+        };
+        users.push(matched);
+        if (typeof A.saveUsers === "function") {
           A.saveUsers(users);
-
-          const prof = F.getProfile();
-          prof.name = name;
-          if (C.isFounderEmail(email)) {
-            prof.verified = true;
-            prof.verificationStatus = "verified";
-            prof.verificationCategory = C.VERIFIED_TRAINER_LABEL;
-          }
-          F.saveProfile(prof);
-
-          const sessionObj = { id: newUser.id, name: newUser.name, email: newUser.email };
-          A.setSession(sessionObj, remember);
-          C.setFeedback(feedback, "¡Cuenta creada! Entrando a Sigma Fitness...", true);
-          A.syncHeaderAndNavigation(sessionObj);
-          navigateToTab("feed");
-          return;
         }
+      }
 
-        if (mode === "recover") {
-          const found = users.find((u) => C.normalizeEmail(u.email) === email);
-          if (!found) {
-            C.setFeedback(feedback, "No encontramos una cuenta con ese correo.", false);
-            return;
-          }
-          const tempPass = "SigmaSF2026";
-          const salt = `${Date.now().toString(36)}_rec`;
-          found.passwordSalt = salt;
-          found.passwordHash = A.hashPassword(tempPass, salt);
-          delete found.password;
-          A.saveUsers(users);
-          if (passwordInput) {
-            passwordInput.value = tempPass;
-            passwordInput.type = "text";
-          }
-          A.setAuthMode("login");
-          C.setFeedback(document.getElementById("sigma-auth-feedback"), `Clave temporal asignada: ${tempPass} (puedes cambiarla al entrar).`, true);
-          return;
-        }
+      const isValidPwd =
+        matched &&
+        (typeof A.verifyPasswordRecord === "function"
+          ? A.verifyPasswordRecord(matched, password)
+          : String(matched.password || "") === password);
 
-        const password = String(passwordInput?.value || "");
-        const matched = users.find((u) => C.normalizeEmail(u.email) === email);
+      if (!matched || !isValidPwd) {
+        C.setFeedback(feedback, "Correo o contraseña incorrectos.", false);
+        return;
+      }
 
-        if (matched) {
-          if (!A.verifyPasswordRecord(matched, password)) {
-            C.setFeedback(feedback, "Contraseña incorrecta.", false);
-            return;
-          }
-          const sessionObj = { id: matched.id, name: matched.name, email: matched.email };
-          A.setSession(sessionObj, remember);
-          A.syncHeaderAndNavigation(sessionObj);
-          navigateToTab("feed");
-          return;
-        }
-
-        if (C.isFounderEmail(email) && password.length >= 4) {
-          const salt = `${Date.now().toString(36)}_founder`;
-          const founderUser = {
-            id: "usr-founder",
-            name: "Juan Luis Rodríguez",
-            email: C.FOUNDER_EMAIL,
-            passwordSalt: salt,
-            passwordHash: A.hashPassword(password, salt),
-            isFounder: true
-          };
-          users.push(founderUser);
-          A.saveUsers(users);
-          const sessionObj = { id: founderUser.id, name: founderUser.name, email: founderUser.email };
-          A.setSession(sessionObj, remember);
-          A.syncHeaderAndNavigation(sessionObj);
-          navigateToTab("feed");
-          return;
-        }
-
-        C.setFeedback(feedback, "Usuario no encontrado. Crea una cuenta en la pestaña Registro.", false);
-      });
+      A.setSession(matched, remember);
+      if (typeof A.syncHeaderAndNavigation === "function") {
+        A.syncHeaderAndNavigation(matched);
+      }
+      if (typeof navigateToTab === "function") {
+        navigateToTab("feed");
+      } else if (typeof renderApp === "function") {
+        renderApp();
+      }
+    }
+  });
+}
     }
 
     const bioAuthBtn = document.getElementById("sigma-bio-auth-btn");
