@@ -167,7 +167,6 @@ if (loginForm) {
     }
   });
 }
-    }
 
     const bioAuthBtn = document.getElementById("sigma-bio-auth-btn");
     const bioRegBtn = document.getElementById("sigma-bio-register-btn");
