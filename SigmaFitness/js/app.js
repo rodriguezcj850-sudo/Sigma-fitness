@@ -44,12 +44,8 @@
   function navigateToTab(tabName, opts = {}) {
     const targetTab = SECTION_MAP[tabName] ? tabName : "feed";
     currentTab = targetTab;
-  function navigateToTab(tabName, opts = {}) {
-    const targetTab = SECTION_MAP[tabName] ? tabName : "feed";
-    currentTab = targetTab;
     showSocialShellAndHideLogin();
 
-    Object.entries(SECTION_MAP).forEach(([key, secId]) => {
     Object.entries(SECTION_MAP).forEach(([key, secId]) => {
       const el = document.getElementById(secId);
       if (el) el.classList.toggle("sigma-hidden", key !== targetTab);
